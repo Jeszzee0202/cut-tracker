@@ -1,0 +1,68 @@
+# Jesse Adams — Personal Records (SugarWOD), pulled Nov 19, 2026
+Profile: joined Nov 29, 2023; 293 workouts, 235 active days, 64 PRs. The PR list on SugarWOD only showed back to Aug 2025, so older PRs may be missing.
+Format: name | date | result | notes
+
+- 3 Position Clean 10x1 | 2026-11-19 | 200 lb | Tried at 205 for rep 9 1/2/X
+- Overhead Squat 7x1 | 2026-11-09 | 115 lb
+- Overhead Squat 7x2 | 2026-11-02 | 105 lb
+- Fran | 2026-10-26 | 4:51 | INT weight and reps, jumping pull-ups
+- Bench Press 5x1 | 2026-10-23 | 245 lb | Efff yea!
+- Power Clean 3-3-2-2-1-1-1-1 | 2026-10-21 | 190 lb (also 185)
+- Grace | 2026-10-15 | 4:46 | RX
+- Run 1 mile | 2026-10-13 | 8:22
+- Deadlift 5x3 | 2026-10-12 | 295 lb
+- Box Jump Max Height | 2026-10-12 | 30 in
+- DANIEL | 2026-10-07 | 19:46 | INT reps, jumping pull-ups, 65 lb thrusters
+- Push Press 5x5 | 2026-09-28 | 160 lb
+- Snatch 10x1 | 2026-09-10 | 135 lb | Did 135 for 3
+- Power + Squat Snatch Complex 10x1 | 2026-09-03 | 85 lb | Tried 95, could snatch it easily, squatting not so much
+- 3 Position Power Snatch 10x1 | 2026-08-27 | 125 lb
+- Linda | 2026-08-24 | 17:24 | RX reps, 125 DL / 95 BP / 65 SC
+- Box Squat 5x1 | 2026-08-17 | 265 lb
+- Power Clean 5x3 | 2026-08-13 | 165 lb
+- Box Squat 5x5 | 2026-08-03 | 185 lb
+- Front Squat 7x1 | 2026-07-27 | 265 lb
+- Fight Gone Bad | 2026-07-22 | 193
+- Front Squat 7x2 | 2026-07-20 | 250 lb
+- GLEN | 2026-07-04 | 42:28 | Partner Lizzie, RX reps/distance, 135 lb C&J, rope pull-ups
+- Push Jerk 5x1 | 2026-06-26 | 185 lb
+- Squat Clean 7x1 | 2026-06-22 | 190 lb
+- Push Jerk 5x5 | 2026-06-12 | 155 lb | From the floor
+- Squat Clean 7x3 | 2026-06-08 | 175 lb
+- MURPH | 2026-05-25 | 85:35 | 1st Murph, no vest, jumping pull-ups, knee push-ups, RX squats, 2 miles
+- Shoulder Press 5x1 | 2026-05-15 | 155 lb
+- Deadlift 7x1 | 2026-05-11 | 330 lb (also 325)
+- Shoulder Press 5x3 | 2026-05-08 | 140 lb
+- Row 2000m | 2026-05-07 | 8:47
+- 3 Position Snatch 5x1 | 2026-05-06 | 105 lb
+- Deadlift 5x5 | 2026-04-27 | 280 lb
+- Hang Power Clean 5x1 | 2026-04-22 | 175 lb
+- Back Squat 10x1 | 2026-04-21 | 310 lb
+- Hang Power Clean 5x2 | 2026-04-17 | 165 lb
+- Back Squat 7x2 | 2026-04-14 | 280 lb
+- Hang Power Clean 5x3 | 2026-04-10 | 150 lb
+- Back Squat 5x3 | 2026-04-07 | 285 lb | 285 was for 2
+- Ski 2000m | 2026-04-03 | 8:49
+- Sumo Deadlift 7x1 | 2026-03-30 | 330 lb
+- Sumo Deadlift 7x2 | 2026-03-23 | 305 lb
+- Bench Press 7x3 | 2026-03-20 | 205 lb
+- Sumo Deadlift 7x3 | 2026-03-16 | 285 lb
+- Front Squat 5x3 | 2026-02-23 | 225 lb
+- Front Squat 5x5 | 2026-02-16 | 200 lb
+- Bench Press 5x2 | 2026-01-28 | 225 lb | Only 1 rep at 225 both times
+- Tempo Back Squat (21X1) 5x3 | 2026-01-19 | 175 lb
+- Bench Press 5x4 | 2026-01-14 | 155 lb | 70% of 225
+- Nancy | 2026-01-08 | 19:46 | 50 lb, 500m row
+- Bench Press 5x5 | 2026-01-07 | 215 lb | 4/5 at 215; 225 is a goal
+- Tempo Back Squat (32X1) 5x5 | 2026-01-05 | 155 lb | Partner w/ Dereck & Bobby
+- Clean & Jerk 5x1 | 2025-12-23 | 180 lb
+- Clean & Jerk 3-2-1-2-2-1-1-1-1 | 2025-12-09 | 165 lb (and 145) | Tried for 170, more technique drills needed
+- Buddy's wind | 2025-11-27 | 4+17 | Solo'd
+- Clean & Jerk 3-2-1-3-2-1-2-1-1 | 2025-11-25 | 145 lb (and 125)
+- CHAD | 2025-11-11 | 60:00 | 750 step-ups on 1 ft step, no weight
+- Clean 1x1 | 2025-09-10 | 170 lb (and 155)
+- Run 5k | 2025-09-06 | 45:53 | with running partner Piper
+- Echo Bike 30 Calories | 2025-09-03 | 1:58
+- Skill EMOM Pistols 5 min | 2025-08-28 | 6 | Assisted ring pistols
+- Thruster 5x1 | 2025-08-22 | 135 lb
+- Hang Power Snatch 7x1 | 2025-08-20 | 85 lb | 75 was previous PR

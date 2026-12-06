@@ -1,0 +1,25 @@
+{
+  "name": "cut-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/parse-sugarwod.mjs && node scripts/make-icons.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pretest": "node scripts/parse-sugarwod.mjs",
+    "test": "node --test test/**/*.test.js",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.2.7",
+    "fflate": "^0.8.3",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "vite": "^7.2.7"
+  }
+}

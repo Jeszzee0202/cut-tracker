@@ -1,0 +1,170 @@
+import { useMemo, useState } from "react";
+import { WorkoutCard } from "../components/WorkoutCard.jsx";
+import { useCut } from "../context.js";
+import seed from "../data/sugarwod.json";
+import { prKind } from "../lib/sugarwod-parse.js";
+import {
+  allWorkouts,
+  annotateRepeats,
+  fmt,
+  formatMonth,
+  formatPretty,
+  SOURCES,
+} from "../lib/model.js";
+
+export function Train() {
+  const { state, openWorkout, openDay, loadSugarwod, today } = useCut();
+  const [query, setQuery] = useState("");
+  const [scale, setScale] = useState("all");
+  const [source, setSource] = useState("all");
+  const [panel, setPanel] = useState("log");
+  const [openId, setOpenId] = useState(null);
+  const [prQuery, setPrQuery] = useState("");
+
+  const workouts = useMemo(() => annotateRepeats(allWorkouts(state)), [state]);
+  const filtered = workouts.filter((workout) => {
+    if (scale !== "all" && workout.scaling !== scale) return false;
+    if (source !== "all" && workout.source !== source) return false;
+    const needle = query.trim().toLowerCase();
+    if (!needle) return true;
+    return `${workout.title} ${workout.description} ${workout.notes} ${workout.score}`.toLowerCase().includes(needle);
+  });
+  const groups = query.trim() ? [{ label: `${filtered.length} results`, items: filtered }] : groupMonths(filtered);
+  const sugarCount = workouts.filter((workout) => workout.origin === "sugarwod").length;
+  const month = seed.months?.[0];
+  const prs = seed.prs.filter((pr) => {
+    const needle = prQuery.trim().toLowerCase();
+    if (!needle) return true;
+    return `${pr.name} ${pr.notes} ${pr.result}`.toLowerCase().includes(needle);
+  });
+  const benchmarks = prs.filter((pr) => prKind(pr) === "benchmark");
+  const lifts = prs.filter((pr) => prKind(pr) === "lift");
+
+  return (
+    <div className="screen">
+      <header className="page-head">
+        <div>
+          <h1>Train</h1>
+          <p>{workouts.length} workouts · {seed.dateStart ? `${formatPretty(seed.dateStart)} – ${formatPretty(seed.dateEnd)}` : "No history yet"}</p>
+        </div>
+      </header>
+      <div className="seg">
+        <button type="button" className={panel === "log" ? "on training" : ""} onClick={() => setPanel("log")}>Log</button>
+        <button type="button" className={panel === "prs" ? "on rest" : ""} onClick={() => setPanel("prs")}>PRs</button>
+      </div>
+      {panel === "log" ? (
+        <>
+          <div className="action-row">
+            <button type="button" className="btn primary" onClick={() => openWorkout(today)}>Log workout</button>
+            <a className="btn ghost" href="https://www.crossfit.com/wod" target="_blank" rel="noreferrer">CrossFit.com</a>
+          </div>
+          {sugarCount === 0 ? (
+            <button type="button" className="btn ghost wide" onClick={loadSugarwod}>Load SugarWOD history</button>
+          ) : (
+            <p className="fine">{sugarCount} CrossFit Excel workouts loaded from SugarWOD.</p>
+          )}
+          {month?.movements?.length ? (
+            <div className="move-row">
+              <span>{month.label}</span>
+              {month.movements.slice(0, 8).map((item) => (
+                <em key={item.name}>{item.name} {item.count}</em>
+              ))}
+            </div>
+          ) : null}
+          <label className="field search-field">
+            <span>Search workouts</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Fran, back squat, Murph" />
+          </label>
+          <div className="chips">
+            {[["all", "All"], ["rx", "RX"], ["scaled", "Scaled"]].map(([id, label]) => (
+              <button type="button" key={id} className={scale === id ? "chip on" : "chip"} onClick={() => setScale(id)}>{label}</button>
+            ))}
+            <button type="button" className={source === "all" ? "chip on" : "chip"} onClick={() => setSource("all")}>Any source</button>
+            {SOURCES.filter((item) => item.id !== "apple").map((item) => (
+              <button type="button" key={item.id} className={source === item.id ? "chip on" : "chip"} style={source === item.id ? { background: item.color, color: "#102033", borderColor: item.color } : undefined} onClick={() => setSource(item.id)}>{item.short}</button>
+            ))}
+          </div>
+          {filtered.length === 0 ? <p className="empty">No workouts match that search.</p> : null}
+          {groups.map((group) => (
+            <section key={group.label}>
+              <h2 className="month-label">{group.label}</h2>
+              {group.items.map((workout) => (
+                <WorkoutCard
+                  key={workout.id}
+                  workout={workout}
+                  expanded={openId === workout.id}
+                  onToggle={() => setOpenId(openId === workout.id ? null : workout.id)}
+                  onOpenDay={openDay}
+                  onEdit={() => openWorkout(workout.date, workout)}
+                />
+              ))}
+            </section>
+          ))}
+        </>
+      ) : (
+        <>
+          <label className="field search-field">
+            <span>Search PRs</span>
+            <input value={prQuery} onChange={(event) => setPrQuery(event.target.value)} placeholder="Deadlift, Fran, mile" />
+          </label>
+          <section className="card">
+            <div className="card-title">Barbell maxes</div>
+            <div className="table-wrap">
+              <table className="max-table">
+                <thead>
+                  <tr><th>Lift</th><th>1RM</th><th>2RM</th><th>3RM</th><th>5RM</th></tr>
+                </thead>
+                <tbody>
+                  {seed.barbellMaxes.filter((lift) => !prQuery.trim() || lift.lift.toLowerCase().includes(prQuery.trim().toLowerCase())).map((lift) => (
+                    <tr key={lift.lift}>
+                      <td>{lift.lift}</td>
+                      <td>{cell(lift.rm1)}</td>
+                      <td>{cell(lift.rm2)}</td>
+                      <td>{cell(lift.rm3)}</td>
+                      <td>{cell(lift.rm5)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <PrList title="Benchmarks" items={benchmarks} />
+          <PrList title="Lift PRs" items={lifts} />
+        </>
+      )}
+    </div>
+  );
+}
+
+function cell(value) {
+  return value == null ? "—" : fmt(value);
+}
+
+function groupMonths(list) {
+  const groups = [];
+  for (const item of list) {
+    const label = formatMonth(item.date);
+    const last = groups[groups.length - 1];
+    if (!last || last.label !== label) groups.push({ label, items: [item] });
+    else last.items.push(item);
+  }
+  return groups;
+}
+
+function PrList({ title, items }) {
+  if (!items.length) return null;
+  return (
+    <section className="card">
+      <div className="card-title">{title}</div>
+      {items.map((pr) => (
+        <article className="pr" key={`${pr.name}-${pr.date}-${pr.result}`}>
+          <div>
+            <h3>{pr.name}</h3>
+            <p>{formatPretty(pr.date)}{pr.notes ? ` · ${pr.notes}` : ""}</p>
+          </div>
+          <b className="display">{pr.result}</b>
+        </article>
+      ))}
+    </section>
+  );
+}
