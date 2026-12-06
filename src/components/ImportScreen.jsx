@@ -12,9 +12,10 @@ import {
   sugarwodPrsFromTable,
   sugarwodWorkoutsFromTable,
 } from "../lib/importers.js";
+import { FRESH } from "../lib/brand.js";
 import { addDays, fmt, todayISO } from "../lib/model.js";
 
-const OPTIONS = [
+const SUGAR_OPTIONS = [
   {
     id: "sugarwod",
     title: "SugarWOD workouts",
@@ -29,6 +30,10 @@ const OPTIONS = [
     accept: ".csv,.tsv,.txt,text/csv",
     fields: ["prName", "date", "notes", "prResult"],
   },
+];
+
+const OPTIONS = [
+  ...(FRESH ? [] : SUGAR_OPTIONS),
   {
     id: "health",
     title: "Apple Health",
@@ -52,16 +57,20 @@ const OPTIONS = [
   },
   {
     id: "generic-workout",
-    title: "Workout spreadsheet",
-    tip: "Use a CSV with one workout per row. You'll match date, name, score, and notes.",
+    title: FRESH ? "Workouts CSV" : "Workout spreadsheet",
+    tip: FRESH
+      ? "Export a CSV from your gym app or a spreadsheet, save it in Files, then match date, name, score, and notes."
+      : "Use a CSV with one workout per row. You'll match date, name, score, and notes.",
     accept: ".csv,.tsv,.txt,text/csv",
     fields: ["date", "title", "score", "notes"],
     map: true,
   },
   {
     id: "json",
-    title: "Cut Tracker backup",
-    tip: "Choose a JSON file from Settings → Export JSON on this app. Import merges it and skips rows already here.",
+    title: FRESH ? "Macro Tracker backup" : "Cut Tracker backup",
+    tip: FRESH
+      ? "Choose a JSON file from Settings → Export JSON in Macro Tracker. Import merges it and skips rows already here."
+      : "Choose a JSON file from Settings → Export JSON on this app. Import merges it and skips rows already here.",
     accept: ".json,application/json",
   },
 ];
@@ -296,33 +305,6 @@ function jsonLines(summary) {
     `${count(summary.customFoods, "custom food")}`,
     `${count(summary.foodDuplicates + summary.workoutDuplicates, "duplicate")} skipped`,
   ];
-}
-
-export function Onboarding({ onImport, onDone }) {
-  const [step, setStep] = useState(0);
-  if (step === 1) return <ImportScreen onClose={onDone} />;
-  return (
-    <div className="import-screen">
-      <header className="page-head">
-        <div>
-          <h1>Cut Tracker</h1>
-          <p>Macros, weigh-ins, and workouts stay on this phone.</p>
-        </div>
-      </header>
-      <section className="card">
-        <div className="card-title">Training day</div>
-        <p className="stat-value display" style={{ color: "var(--orange)" }}>2,850</p>
-        <p className="fine">200p · 345c · 75f. Rest days are 2,400.</p>
-      </section>
-      <section className="card">
-        <div className="card-title">Bring your history</div>
-        <p className="fine">SugarWOD, Apple Health, MyFitnessPal, or a spreadsheet. Parsing happens here, then you can skip anything you don't have.</p>
-      </section>
-      <button type="button" className="btn primary wide" onClick={() => setStep(1)}>Import data</button>
-      <button type="button" className="btn ghost wide" onClick={onDone}>Skip for now</button>
-      <p className="fine">Today is {todayISO()}. The 7-day average is the weekly check-in, and the goal starts at 225 lb.</p>
-    </div>
-  );
 }
 
 export function since90() {

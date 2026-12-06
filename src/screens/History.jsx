@@ -7,10 +7,12 @@ import {
   fmt,
   fmtFlex,
   formatPretty,
+  FRESH,
   formatShort,
   weeklySummary,
   windowRows,
 } from "../lib/model.js";
+import { fromLb, weightSuffix } from "../lib/units.js";
 
 export function History() {
   const { state, today, notify, openDay } = useCut();
@@ -25,7 +27,12 @@ export function History() {
     label: String(Number(row.iso.slice(-2))),
     caption: formatPretty(row.iso),
   }));
-  const weightPoints = chartRows.map((row) => ({ key: row.key, label: row.label, caption: row.caption, value: row.weight }));
+  const weightPoints = chartRows.map((row) => ({
+    key: row.key,
+    label: row.label,
+    caption: row.caption,
+    value: row.weight == null ? null : fromLb(row.weight, state.settings),
+  }));
   const hrPoints = chartRows.map((row) => ({ key: row.key, label: row.label, caption: row.caption, value: row.restingHr }));
   const workouts = chartRows.flatMap((row) => row.workouts.map((workout) => ({ ...workout, date: row.iso })));
 
@@ -52,7 +59,7 @@ export function History() {
           <p>Last {days} days</p>
         </div>
         <div className="goal-badge">
-          <div className="goal-num display">{summary.avgWeight == null ? "—" : fmt(summary.avgWeight, 1)}</div>
+          <div className="goal-num display">{summary.avgWeight == null ? "—" : fmt(fromLb(summary.avgWeight, state.settings), 1)}</div>
           <div className="goal-label">7-day avg</div>
         </div>
       </header>
@@ -67,8 +74,8 @@ export function History() {
         <div className="summary-grid">
           <article className="stat" style={{ "--accent": "var(--lime)" }}>
             <div className="stat-label">Avg weight</div>
-            <div className="stat-value display lime">{summary.avgWeight == null ? "—" : fmt(summary.avgWeight, 1)}</div>
-            <div className="stat-sub">{summary.avgWeight == null ? "No weigh-ins" : `${fmt(Math.max(0, summary.avgWeight - summary.goal), 1)} lb to ${fmt(summary.goal, 0)}`}</div>
+            <div className="stat-value display lime">{summary.avgWeight == null ? "—" : fmt(fromLb(summary.avgWeight, state.settings), 1)}</div>
+            <div className="stat-sub">{summary.avgWeight == null ? "No weigh-ins" : !FRESH ? `${fmt(Math.max(0, summary.avgWeight - summary.goal), 1)} lb to ${fmt(summary.goal, 0)}` : historyGap(summary, state.settings)}</div>
           </article>
           <article className="stat" style={{ "--accent": "var(--orange)" }}>
             <div className="stat-label">Avg calories</div>
@@ -114,7 +121,7 @@ export function History() {
 
       <section className="card">
         <div className="card-title">Weight</div>
-        <LineTrend points={weightPoints} goal={state.settings.goalWeight} goalLabel={String(state.settings.goalWeight)} format={(value) => fmtFlex(value, 1)} empty="Log a morning weigh-in to see the trend." />
+        <LineTrend points={weightPoints} goal={fromLb(state.settings.goalWeight, state.settings)} goalLabel={fmt(fromLb(state.settings.goalWeight, state.settings), 0)} format={(value) => fmtFlex(value, 1)} empty="Log a morning weigh-in to see the trend." />
       </section>
       <section className="card">
         <div className="card-title">Steps</div>
@@ -144,4 +151,13 @@ export function History() {
       </section>
     </div>
   );
+}
+
+function historyGap(summary, settings) {
+  const unit = weightSuffix(settings);
+  const delta = fromLb(summary.avgWeight - summary.goal, settings);
+  const goal = fromLb(summary.goal, settings);
+  const amount = fmt(Math.abs(delta), 1);
+  const goalText = fmt(goal, Math.abs(goal % 1) > 0.05 ? 1 : 0);
+  return delta < -0.05 ? `${amount} ${unit} to gain` : `${amount} ${unit} to ${goalText}`;
 }

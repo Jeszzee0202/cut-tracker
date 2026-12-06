@@ -23,6 +23,8 @@ npm run preview
 
 GitHub Pages is set up in `.github/workflows/pages.yml`. Push `main` to a public GitHub repo named `cut-tracker`, then enable Pages with the GitHub Actions source. The site is served at `https://<user>.github.io/cut-tracker/`.
 
+The same build also publishes a fresh app at `https://<user>.github.io/cut-tracker/start/`. It is the same code with `vite build --mode fresh`. That copy has its own manifest, service worker, and `macro-tracker-v1` storage key, and it does not include the SugarWOD history. `npm run build:pages` writes both into `dist/`.
+
 Any other static host works too. Build command `npm run build`, publish directory `dist`. Asset URLs are relative, so the folder can live at a domain root or a subpath.
 
 The service worker and home-screen install need HTTPS. On iPhone, open the site in Safari, tap Share, then Add to Home Screen. The first visit caches the app so later opens work offline.

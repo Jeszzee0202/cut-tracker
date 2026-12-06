@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { kcal, MEALS, SCORE_TYPES, SOURCES, WORKOUT_TYPES, fmt } from "../lib/model.js";
+import { FRESH, kcal, MEALS, SCORE_TYPES, SOURCES, WORKOUT_TYPES, fmt } from "../lib/model.js";
 
 export function Sheet({ title, onClose, children }) {
   useEffect(() => {
@@ -104,8 +104,8 @@ export function WorkoutForm({ workout, date, onSave, onDelete, onClose }) {
   const editing = Boolean(workout);
   const [form, setForm] = useState({
     date: date,
-    source: workout?.source && workout.source !== "apple" ? workout.source : workout?.source || "sugarwod",
-    type: workout?.type || "crossfit",
+    source: workout?.source && workout.source !== "apple" ? workout.source : workout?.source || (FRESH ? "gym" : "sugarwod"),
+    type: workout?.type || (FRESH ? "strength" : "crossfit"),
     typeTouched: Boolean(workout),
     title: workout?.title || "",
     description: workout?.description || "",
@@ -128,6 +128,7 @@ export function WorkoutForm({ workout, date, onSave, onDelete, onClose }) {
       const next = { ...current, source: id };
       if (!current.typeTouched) {
         if (id === "hyrox") next.type = "hyrox";
+        else if (id === "gym") next.type = "strength";
         else if (id === "sugarwod" || id === "crossfit.com") next.type = "crossfit";
       }
       return next;

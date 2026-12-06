@@ -1,4 +1,4 @@
-const CACHE = "cut-tracker-v5";
+const CACHE = "cut-tracker-v6";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope).href;
@@ -14,7 +14,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))),
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("cut-tracker-") && key !== CACHE).map((key) => caches.delete(key)))),
   );
   self.clients.claim();
 });
@@ -24,6 +24,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/start") || url.pathname.includes("/start/")) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {

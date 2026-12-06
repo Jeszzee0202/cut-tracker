@@ -1,6 +1,7 @@
 import { Donut, LineTrend, StackedBar } from "../components/Charts.jsx";
 import { useCut } from "../context.js";
 import {
+  FRESH,
   fmt,
   formatRate,
   kcal,
@@ -38,6 +39,8 @@ export function Plan() {
   const current = roll.avg ?? settings.startWeight;
   const loss = weeklyLossLbs(settings);
   const weeks = weeksToGoal(current, settings.goalWeight, loss);
+  const trainDays = settings.profile?.trainingDays ?? 5;
+  const restDays = 7 - trainDays;
   const training = planDay("training");
   const rest = planDay("rest");
   const [pPct, cPct, fPct] = macroPercents(settings.training.p, settings.training.c, settings.training.f);
@@ -48,7 +51,9 @@ export function Plan() {
           key: `w${index}`,
           label: String(Math.round(week)),
           caption: `Week ${Math.round(week)}`,
-          value: Math.max(settings.goalWeight, current - loss * week),
+          value: settings.goalWeight >= current
+            ? Math.min(settings.goalWeight, current - loss * week)
+            : Math.max(settings.goalWeight, current - loss * week),
         };
       })
     : [];
@@ -57,7 +62,7 @@ export function Plan() {
     <div className="screen">
       <header className="page-head">
         <div>
-          <h1>Cut Plan</h1>
+          <h1>{FRESH ? "Your plan" : "Cut Plan"}</h1>
           <p>{fmt(current, 1)} lb → {fmt(settings.goalWeight, 0)} · {weeks ? `~${Math.round(weeks)} weeks` : "estimate"}</p>
         </div>
         <div className="goal-badge">
@@ -75,12 +80,12 @@ export function Plan() {
         <article className="stat" style={{ "--accent": "var(--orange)" }}>
           <div className="stat-label">Training day</div>
           <div className="stat-value display" style={{ color: "var(--orange)" }}>{fmt(settings.training.kcal)}</div>
-          <div className="stat-sub">kcal · 5 days a week</div>
+          <div className="stat-sub">kcal · {trainDays} {trainDays === 1 ? "day" : "days"} a week</div>
         </article>
         <article className="stat" style={{ "--accent": "var(--cyan)" }}>
           <div className="stat-label">Rest day</div>
           <div className="stat-value display" style={{ color: "var(--cyan)" }}>{fmt(settings.rest.kcal)}</div>
-          <div className="stat-sub">kcal · 2 days a week</div>
+          <div className="stat-sub">kcal · {restDays} {restDays === 1 ? "day" : "days"} a week</div>
         </article>
         <article className="stat" style={{ "--accent": "var(--lime)" }}>
           <div className="stat-label">Weekly rate</div>
@@ -88,7 +93,7 @@ export function Plan() {
           <div className="stat-sub">lb / week · ~{weeks ? Math.round(weeks) : "—"} weeks</div>
         </article>
       </div>
-      <p className="fine">5 training and 2 rest days. Weekly rate assumes about 3,500 kcal per pound. Estimates only.</p>
+      <p className="fine">{trainDays} training and {restDays} rest days. Weekly rate assumes about 3,500 kcal per pound. Estimates only.</p>
 
       <section className="card">
         <div className="card-title">Training-day macros</div>
@@ -117,6 +122,14 @@ export function Plan() {
         </section>
       ) : null}
 
+      {FRESH ? (
+        <section className="card">
+          <div className="card-title">How the split works</div>
+          <p>Protein stays the same on both days, about {settings.profile?.goal === "gain" ? "0.8" : settings.profile?.goal === "maintain" ? "0.9" : "1"} g per pound of goal weight. Fat is about a quarter of calories. Carbs make up the rest, and training days get a few more of them.</p>
+          <p className="fine">Quick-add meals are examples. They will not add up to your exact target. Change the targets any time in Settings.</p>
+        </section>
+      ) : (
+        <>
       <DayBreakdown title="Training day — carbs and fat" note="Same protein every day. Carbs come from breakfast, lunch, the pre-WOD snack, and dinner." rows={training} target={settings.training} />
       <DayBreakdown title="Rest day — carbs and fat" note="Carbs come down mostly from rice and potatoes. Fat stays in the same ballpark. No pre-WOD snack." rows={rest} target={settings.rest} />
 
@@ -145,6 +158,8 @@ export function Plan() {
         ))}
       </section>
       <p className="fine">Estimates only, not medical advice. Change one thing at a time and give it two weeks.</p>
+        </>
+      )}
     </div>
   );
 }

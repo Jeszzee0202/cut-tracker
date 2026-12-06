@@ -16,8 +16,11 @@ import {
   rollingAverage,
   sumEntries,
   targetsFor,
+  APP_NAME,
+  FRESH,
   uid,
 } from "../lib/model.js";
+import { fromLb, toLb, usesMetric, weightSuffix } from "../lib/units.js";
 
 function MacroCard({ label, eaten, target, unit, color }) {
   const over = eaten > target + 0.05;
@@ -74,7 +77,9 @@ export function Today() {
   const [pPct, cPct, fPct] = macroPercents(splitSource.p, splitSource.c, splitSource.f);
   const settings = state.settings;
   const isToday = date === today;
-  const weightShown = weightText == null ? (day.weight ?? "") : weightText;
+  const metric = usesMetric(settings);
+  const weightUnit = weightSuffix(settings);
+  const weightShown = weightText == null ? (day.weight == null ? "" : String(fromLb(day.weight, settings))) : weightText;
   const workoutKcal = (day.workouts || []).reduce((sum, workout) => sum + (workout.activeKcal || 0), 0);
 
   function stepHealth(field, delta, fromNull) {
@@ -90,7 +95,8 @@ export function Today() {
     }
     const parsed = Number(text);
     if (!Number.isFinite(parsed)) return;
-    commit({ type: "set-weight", date, weight: Math.round(parsed * 10) / 10 });
+    const pounds = toLb(parsed, settings);
+    commit({ type: "set-weight", date, weight: Math.round(pounds * 10) / 10 });
   }
 
   function addPreset(preset) {
@@ -114,11 +120,11 @@ export function Today() {
     <div className="screen">
       <header className="page-head">
         <div>
-          <h1>Cut Tracker</h1>
-          <p>{isToday ? "Today" : formatPretty(date)} · {day.type === "training" ? "Training day" : "Rest day"}</p>
+          <h1>{APP_NAME}</h1>
+          <p>{settings.profile?.name ? `${settings.profile.name} · ` : ""}{isToday ? "Today" : formatPretty(date)} · {day.type === "training" ? "Training day" : "Rest day"}</p>
         </div>
         <div className="goal-badge">
-          <div className="goal-num display">{fmt(settings.goalWeight, settings.goalWeight % 1 ? 1 : 0)}</div>
+          <div className="goal-num display">{fmt(fromLb(settings.goalWeight, settings), fromLb(settings.goalWeight, settings) % 1 ? 1 : 0)}</div>
           <div className="goal-label">Goal weight</div>
         </div>
       </header>
@@ -178,19 +184,19 @@ export function Today() {
               <input
                 inputMode="decimal"
                 value={weightShown}
-                placeholder="240.0"
-                aria-label="Morning weight in pounds"
+                placeholder={metric ? "80.0" : FRESH ? "180.0" : "240.0"}
+                aria-label={metric ? "Morning weight in kilograms" : "Morning weight in pounds"}
                 onFocus={() => setWeightText(day.weight ?? "")}
                 onChange={(event) => setWeightText(event.target.value)}
                 onBlur={commitWeight}
               />
-              <em>lb</em>
+              <em>{weightUnit}</em>
             </div>
           </label>
           <div className="avg-block">
             <div className="stat-label">7-day average</div>
             <div className="stat-value display lime">{roll.avg == null ? "—" : fmt(roll.avg, 1)}</div>
-            <div className="stat-sub">{roll.avg == null ? "No weigh-ins yet" : `${fmt(Math.max(0, roll.avg - settings.goalWeight), 1)} lb to ${fmt(settings.goalWeight, 0)} · ${roll.count}/7`}</div>
+            <div className="stat-sub">{roll.avg == null ? "No weigh-ins yet" : !FRESH ? `${fmt(Math.max(0, roll.avg - settings.goalWeight), 1)} lb to ${fmt(settings.goalWeight, 0)} · ${roll.count}/7` : weightGap(roll, settings)}</div>
           </div>
         </div>
         <p className="fine">The weekly check-in uses this average, not a single morning.</p>
@@ -333,4 +339,14 @@ export function Today() {
       </section>
     </div>
   );
+}
+
+function weightGap(roll, settings) {
+  const unit = weightSuffix(settings);
+  const delta = fromLb(roll.avg - settings.goalWeight, settings);
+  const goal = fromLb(settings.goalWeight, settings);
+  const amount = fmt(Math.abs(delta), 1);
+  const goalText = fmt(goal, Math.abs(goal % 1) > 0.05 ? 1 : 0);
+  const phrase = delta < -0.05 ? `${amount} ${unit} to gain` : `${amount} ${unit} to ${goalText}`;
+  return `${phrase} · ${roll.count}/7`;
 }

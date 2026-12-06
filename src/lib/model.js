@@ -1,4 +1,10 @@
-export const STORAGE_KEY = "cut-tracker-v1";
+import { PRESETS } from "../data/presets.js";
+import { SOURCES, WORKOUT_TYPES } from "../data/sources.js";
+import { APP_ID, APP_NAME, FRESH, STORAGE_KEY } from "./brand.js";
+import { productDefaults } from "./product-defaults.js";
+import { fromLb, weightSuffix } from "./units.js";
+
+export { APP_NAME, FRESH, PRESETS, SOURCES, STORAGE_KEY, WORKOUT_TYPES };
 
 export const MEALS = [
   { id: "breakfast", label: "Breakfast", color: "#ff7a1a" },
@@ -15,76 +21,6 @@ export const PLAN_GROUPS = [
   { id: "cappuccino", label: "Cappuccino", color: "#a78bfa" },
   { id: "smoothie", label: "Smoothie", color: "#f472b6" },
   { id: "dinner", label: "Dinner", color: "#ffd23f" },
-];
-
-export const PRESETS = [
-  {
-    id: "yogurt-bowl",
-    name: "Yogurt bowl",
-    detail: "3/4 cup 0% Greek yogurt, 1/2 cup ancient grains, 1 cup berries, 1 tbsp PB",
-    p: 29, c: 61, f: 12, meal: "breakfast", planGroup: "breakfast", days: "both",
-  },
-  {
-    id: "lunch-train",
-    name: "Lunch chicken & rice",
-    detail: "5 oz chicken, 2 cups cooked rice, 1/3 avocado, 2 tsp olive oil",
-    p: 54, c: 93, f: 22, meal: "lunch", planGroup: "lunch", days: "training",
-  },
-  {
-    id: "lunch-rest",
-    name: "Lunch rest-day",
-    detail: "6 oz chicken, 1 cup rice, 1/3 avocado, 2 tsp oil",
-    p: 58, c: 49, f: 23, meal: "lunch", planGroup: "lunch", days: "rest",
-  },
-  {
-    id: "prewod",
-    name: "Pre-WOD banana + rice cakes",
-    detail: "1 banana + 3 rice cakes",
-    p: 3, c: 49, f: 1, meal: "prewod", planGroup: "prewod", days: "training",
-  },
-  {
-    id: "cappuccino",
-    name: "Extra-dry cappuccino",
-    detail: "8 oz",
-    p: 2, c: 4, f: 2, meal: "snack", planGroup: "cappuccino", days: "both",
-  },
-  {
-    id: "smoothie",
-    name: "Protein smoothie",
-    detail: "2 scoops plant protein, 3/4 cup Greek yogurt, 1 cup berries, creatine",
-    p: 60, c: 32, f: 5, meal: "snack", planGroup: "smoothie", days: "both",
-  },
-  {
-    id: "dinner-train",
-    name: "Dinner training",
-    detail: "5 oz chicken, 1 cup rice, large potato, green beans, 2 tbsp olive oil",
-    p: 57, c: 107, f: 33, meal: "dinner", planGroup: "dinner", days: "training",
-  },
-  {
-    id: "dinner-rest",
-    name: "Dinner rest",
-    detail: "5 oz chicken, 1 cup rice, medium potato, green beans, 1 tbsp + 2 tsp oil",
-    p: 56, c: 97, f: 29, meal: "dinner", planGroup: "dinner", days: "rest",
-  },
-];
-
-export const SOURCES = [
-  { id: "sugarwod", label: "CrossFit Excel (SugarWOD)", short: "Excel", color: "#ff7a1a" },
-  { id: "sugarwod-csv", label: "SugarWOD", short: "SugarWOD", color: "#ff9a4a" },
-  { id: "crossfit.com", label: "CrossFit.com WOD", short: "CF.com", color: "#22d3ee" },
-  { id: "home", label: "Home program", short: "Home", color: "#c6f531" },
-  { id: "hyrox", label: "HYROX", short: "HYROX", color: "#ffd23f" },
-  { id: "other", label: "Other", short: "Other", color: "#a78bfa" },
-  { id: "apple", label: "Apple Health", short: "Health", color: "#f472b6" },
-];
-
-export const WORKOUT_TYPES = [
-  { id: "crossfit", label: "CrossFit class" },
-  { id: "hyrox", label: "HYROX / sim" },
-  { id: "run", label: "Run" },
-  { id: "strength", label: "Strength" },
-  { id: "erg", label: "Row/Ski/Bike" },
-  { id: "other", label: "Other" },
 ];
 
 export const SCORE_TYPES = [
@@ -164,9 +100,12 @@ export function formatMonth(iso) {
   return parseISO(iso).toLocaleDateString("en-US", { month: "long", year: "numeric" }).toUpperCase();
 }
 
-export function defaultDayType(iso) {
+export function defaultDayType(iso, trainingDays) {
   const day = parseISO(iso).getDay();
-  return day === 0 || day === 6 ? "rest" : "training";
+  if (trainingDays == null || trainingDays === "") return day === 0 || day === 6 ? "rest" : "training";
+  const count = Math.min(7, Math.max(0, Math.round(Number(trainingDays))));
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  return order.indexOf(day) < count ? "training" : "rest";
 }
 
 function clamp(value, min, max) {
@@ -180,29 +119,16 @@ function cleanNumber(value, min, max, fallback = null) {
 }
 
 export function defaultSettings() {
-  return {
-    goalWeight: 225,
-    startWeight: 240,
-    maintenance: 3140,
-    training: { kcal: 2850, p: 200, c: 345, f: 75 },
-    rest: { kcal: 2400, p: 200, c: 240, f: 70 },
-    stepsLow: 8000,
-    stepsHigh: 10000,
-    waterLow: 120,
-    waterHigh: 140,
-    sleepGoal: 8,
-    usdaApiKey: "",
-    customFoods: [],
-  };
+  return productDefaults();
 }
 
 export function emptyHealth() {
   return { steps: null, water: null, sleep: null, restingHr: null, activeCals: null, manual: {} };
 }
 
-export function emptyDay(iso) {
+export function emptyDay(iso, trainingDays) {
   return {
-    type: defaultDayType(iso),
+    type: defaultDayType(iso, trainingDays),
     typeLock: false,
     weight: null,
     weightSource: null,
@@ -214,7 +140,7 @@ export function emptyDay(iso) {
 
 export function defaultState() {
   return {
-    app: "cut-tracker",
+    app: APP_ID,
     version: 2,
     settings: defaultSettings(),
     days: {},
@@ -237,7 +163,7 @@ function cleanMacros(source, fallback) {
 function sanitizeSettings(input) {
   const base = defaultSettings();
   const settings = input && typeof input === "object" ? input : {};
-  return {
+  const next = {
     goalWeight: cleanNumber(settings.goalWeight, 50, 700, base.goalWeight),
     startWeight: cleanNumber(settings.startWeight, 50, 700, base.startWeight),
     maintenance: Math.round(cleanNumber(settings.maintenance, 800, 8000, base.maintenance)),
@@ -252,6 +178,28 @@ function sanitizeSettings(input) {
     customFoods: Array.isArray(settings.customFoods)
       ? settings.customFoods.slice(0, 80).map(sanitizeFood).filter(Boolean)
       : [],
+  };
+  if (FRESH) next.profile = sanitizeProfile(settings.profile, base.profile);
+  return next;
+}
+
+function sanitizeProfile(input, fallback) {
+  const source = input && typeof input === "object" ? input : {};
+  const base = fallback || {};
+  const units = source.units === "metric" ? "metric" : "us";
+  const goal = ["cut", "maintain", "gain"].includes(source.goal) ? source.goal : (base.goal || "cut");
+  return {
+    name: String(source.name || "").trim().slice(0, 40),
+    sex: source.sex === "female" ? "female" : "male",
+    age: Math.round(cleanNumber(source.age, 15, 90, base.age || 30)),
+    units,
+    heightCm: cleanNumber(source.heightCm, 120, 230, base.heightCm || 178),
+    weightLb: cleanNumber(source.weightLb, 80, 500, base.weightLb || 170),
+    activity: ["sedentary", "light", "moderate", "active", "extra"].includes(source.activity) ? source.activity : (base.activity || "moderate"),
+    trainingDays: Math.round(cleanNumber(source.trainingDays, 0, 7, base.trainingDays ?? 4)),
+    goal,
+    goalWeightLb: cleanNumber(source.goalWeightLb, 80, 500, base.goalWeightLb || 160),
+    rateLb: goal === "maintain" ? 0 : cleanNumber(source.rateLb, 0.1, 2, base.rateLb || 0.5),
   };
 }
 
@@ -358,7 +306,7 @@ function sanitizeDay(iso, day) {
 }
 
 export function sanitize(input) {
-  if (!input || typeof input !== "object" || input.app !== "cut-tracker") return null;
+  if (!input || typeof input !== "object" || input.app !== APP_ID) return null;
   const days = {};
   const sourceDays = input.days && typeof input.days === "object" ? input.days : {};
   for (const [iso, day] of Object.entries(sourceDays)) {
@@ -367,7 +315,7 @@ export function sanitize(input) {
     if (clean) days[iso] = clean;
   }
   return {
-    app: "cut-tracker",
+    app: APP_ID,
     version: 2,
     settings: sanitizeSettings(input.settings),
     days,
@@ -430,15 +378,16 @@ export function loadInitial(seed) {
   try {
     if (typeof localStorage === "undefined") return defaultState();
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return mergeSugarwod(defaultState(), seed).state;
-    return sanitize(JSON.parse(raw)) || mergeSugarwod(defaultState(), seed).state;
+    const blank = () => (FRESH ? defaultState() : mergeSugarwod(defaultState(), seed).state);
+    if (!raw) return blank();
+    return sanitize(JSON.parse(raw)) || blank();
   } catch {
     return defaultState();
   }
 }
 
 export function getDay(state, iso) {
-  return state.days[iso] || emptyDay(iso);
+  return state.days[iso] || emptyDay(iso, state.settings?.profile?.trainingDays);
 }
 
 export function sumEntries(entries) {
@@ -507,16 +456,25 @@ export function metricAverage(days, endISO, field, window = 7) {
 }
 
 export function weeklyLossLbs(settings) {
+  const trainDays = settings.profile?.trainingDays ?? 5;
+  const restDays = 7 - trainDays;
   const deficit =
-    5 * (settings.maintenance - settings.training.kcal) + 2 * (settings.maintenance - settings.rest.kcal);
+    trainDays * (settings.maintenance - settings.training.kcal) + restDays * (settings.maintenance - settings.rest.kcal);
   return deficit / 3500;
 }
 
 export function weeksToGoal(weight, goal, lossPerWeek) {
-  if (weight == null || lossPerWeek <= 0.05) return null;
+  if (weight == null) return null;
   const delta = weight - goal;
-  if (delta <= 0) return 0;
-  return delta / lossPerWeek;
+  if (lossPerWeek > 0.05) {
+    if (delta <= 0) return 0;
+    return delta / lossPerWeek;
+  }
+  if (lossPerWeek < -0.05) {
+    if (delta >= 0) return 0;
+    return (goal - weight) / Math.abs(lossPerWeek);
+  }
+  return null;
 }
 
 export function formatRate(lossPerWeek) {
@@ -548,7 +506,7 @@ function updateDay(state, iso, fn) {
         workouts: [...state.days[iso].workouts],
         health: { ...state.days[iso].health, manual: { ...state.days[iso].health.manual } },
       }
-    : emptyDay(iso);
+    : emptyDay(iso, state.settings?.profile?.trainingDays);
   return { ...state, days: { ...state.days, [iso]: fn(current) } };
 }
 
@@ -596,7 +554,7 @@ export function mergeSugarwod(state, seed) {
           workouts: [...(existing.workouts || [])],
           health: existing.health || emptyHealth(),
         }
-      : emptyDay(raw.date);
+      : emptyDay(raw.date, state.settings?.profile?.trainingDays);
     day.workouts.push(workout);
     if (!day.typeLock) day.type = "training";
     days[raw.date] = day;
@@ -651,7 +609,7 @@ export function mergeHealth(state, payload) {
   }
 
   const ensure = (iso) => {
-    if (!days[iso]) days[iso] = emptyDay(iso);
+    if (!days[iso]) days[iso] = emptyDay(iso, state.settings?.profile?.trainingDays);
     else {
       days[iso] = {
         ...days[iso],
@@ -862,6 +820,20 @@ export function reducer(state, action) {
       return sanitize(action.state) || state;
     case "set-onboarded":
       return { ...state, onboarded: true };
+    case "finish-onboarding": {
+      const settings = sanitizeSettings({ ...state.settings, ...action.settings });
+      const days = { ...state.days };
+      if (action.weighIn?.date && action.weighIn.weight != null) {
+        const iso = action.weighIn.date;
+        const day = days[iso]
+          ? { ...days[iso], health: days[iso].health, entries: days[iso].entries, workouts: days[iso].workouts }
+          : emptyDay(iso, settings.profile?.trainingDays);
+        day.weight = cleanNumber(action.weighIn.weight, 50, 700, null);
+        day.weightSource = "manual";
+        if (day.weight != null) days[iso] = day;
+      }
+      return { ...state, onboarded: true, settings, days };
+    }
     case "reset":
       return defaultState();
     default:
@@ -906,6 +878,11 @@ export function adherence(rows) {
   };
 }
 
+function summaryWeight(lb, settings) {
+  if (lb == null) return null;
+  return fromLb(lb, settings);
+}
+
 export function weeklySummary(state, endISO) {
   const dates = lastNDates(endISO, 7);
   const rows = windowRows(state, endISO, 7);
@@ -934,20 +911,31 @@ export function weeklySummary(state, endISO) {
     stepsDays: steps.length,
     avgSleep: sleep.length ? sleep.reduce((sum, value) => sum + value, 0) / sleep.length : null,
     sleepDays: sleep.length,
+    unit: weightSuffix(state.settings),
+    displayWeight: summaryWeight(weight.avg, state.settings),
+    displayGoal: summaryWeight(state.settings.goalWeight, state.settings),
+    displayGap: summaryWeight(weight.avg == null ? null : Math.abs(weight.avg - state.settings.goalWeight), state.settings),
   };
   summary.text = summaryText(summary);
   return summary;
 }
 
 function summaryText(summary) {
+  const unit = summary.unit || "lb";
   const lines = [
-    `Cut Tracker check-in · ${formatPretty(summary.start)} – ${formatPretty(summary.end)}`,
+    `${APP_NAME} check-in · ${formatPretty(summary.start)} – ${formatPretty(summary.end)}`,
   ];
   if (summary.avgWeight == null) lines.push("Weight avg: no weigh-ins");
-  else {
+  else if (!FRESH) {
     const toGo = Math.max(0, summary.avgWeight - summary.goal);
     lines.push(
       `Weight avg: ${fmt(summary.avgWeight, 1)} lb (goal ${fmt(summary.goal, summary.goal % 1 ? 1 : 0)}, ${fmt(toGo, 1)} lb to go)`,
+    );
+  } else {
+    const goal = summary.displayGoal;
+    const direction = summary.avgWeight - summary.goal < 0 ? "to gain" : "to go";
+    lines.push(
+      `Weight avg: ${fmt(summary.displayWeight, 1)} ${unit} (goal ${fmt(goal, goal % 1 ? 1 : 0)}, ${fmt(summary.displayGap, 1)} ${unit} ${direction})`,
     );
   }
   if (!summary.calorieDays) lines.push("Calories: no days logged");

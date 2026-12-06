@@ -1,15 +1,16 @@
 import { useMemo, useState } from "react";
 import { WorkoutCard } from "../components/WorkoutCard.jsx";
 import { useCut } from "../context.js";
-import seed from "../data/sugarwod.json";
+import seed from "../data/seed.js";
 import { prKind } from "../lib/sugarwod-parse.js";
 import {
+  FRESH,
+  SOURCES,
   allWorkouts,
   annotateRepeats,
   fmt,
   formatMonth,
   formatPretty,
-  SOURCES,
 } from "../lib/model.js";
 
 export function Train() {
@@ -58,12 +59,12 @@ export function Train() {
             <button type="button" className="btn primary" onClick={() => openWorkout(today)}>Log workout</button>
             <a className="btn ghost" href="https://www.crossfit.com/wod" target="_blank" rel="noreferrer">CrossFit.com</a>
           </div>
-          {sugarCount === 0 ? (
+          {FRESH ? null : sugarCount === 0 ? (
             <button type="button" className="btn ghost wide" onClick={loadSugarwod}>Load SugarWOD history</button>
           ) : (
             <p className="fine">{sugarCount} CrossFit Excel workouts loaded from SugarWOD.</p>
           )}
-          {month?.movements?.length ? (
+          {!FRESH && month?.movements?.length ? (
             <div className="move-row">
               <span>{month.label}</span>
               {month.movements.slice(0, 8).map((item) => (
@@ -73,7 +74,7 @@ export function Train() {
           ) : null}
           <label className="field search-field">
             <span>Search workouts</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Fran, back squat, Murph" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={FRESH ? "Squat, run, row" : "Fran, back squat, Murph"} />
           </label>
           <div className="chips">
             {[["all", "All"], ["rx", "RX"], ["scaled", "Scaled"]].map(([id, label]) => (
@@ -115,7 +116,7 @@ export function Train() {
                   <tr><th>Lift</th><th>1RM</th><th>2RM</th><th>3RM</th><th>5RM</th></tr>
                 </thead>
                 <tbody>
-                  {seed.barbellMaxes.filter((lift) => !prQuery.trim() || lift.lift.toLowerCase().includes(prQuery.trim().toLowerCase())).map((lift) => (
+                  {(seed.barbellMaxes || []).filter((lift) => !prQuery.trim() || lift.lift.toLowerCase().includes(prQuery.trim().toLowerCase())).map((lift) => (
                     <tr key={lift.lift}>
                       <td>{lift.lift}</td>
                       <td>{cell(lift.rm1)}</td>
@@ -128,6 +129,7 @@ export function Train() {
               </table>
             </div>
           </section>
+          {!benchmarks.length && !lifts.length && !(seed.barbellMaxes || []).length ? <p className="empty">No PRs yet. Imported personal records show up here.</p> : null}
           <PrList title="Benchmarks" items={benchmarks} />
           <PrList title="Lift PRs" items={lifts} />
         </>

@@ -81,6 +81,19 @@ main { padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); }
 .icon-btn:disabled { opacity: 0.3; }
 
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #0c1424; border: 1px solid var(--line); border-radius: 16px; }
+.seg.thirds { grid-template-columns: 1fr 1fr 1fr; }
+.steps { display: flex; gap: 6px; }
+.steps i { flex: 1; height: 4px; border-radius: 99px; background: rgba(154, 176, 208, 0.2); }
+.steps i.on { background: var(--orange); }
+.choice-list { display: flex; flex-direction: column; gap: 8px; }
+.choice {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  text-align: left; min-height: 52px; padding: 10px 12px; border-radius: 14px;
+  border: 1px solid var(--line); background: #0c1424; color: var(--text);
+}
+.choice.on { border-color: var(--orange); background: rgba(255, 122, 26, 0.12); }
+.choice b { font-size: 15px; }
+.choice span { color: var(--muted); font-size: 12px; font-weight: 600; }
 .seg button, .btn, .chip {
   border: 1px solid transparent;
   border-radius: 12px;

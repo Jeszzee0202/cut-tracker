@@ -1,15 +1,18 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { LookupAdd } from "./components/FoodSheet.jsx";
 import { ConfirmSheet, FoodForm, WorkoutForm } from "./components/Forms.jsx";
-import { ImportScreen, Onboarding } from "./components/ImportScreen.jsx";
+import { FreshOnboarding } from "./components/FreshOnboarding.jsx";
+import { ImportScreen } from "./components/ImportScreen.jsx";
+import { JesseOnboarding } from "./components/JesseOnboarding.jsx";
 import { CutContext } from "./context.js";
-import seed from "./data/sugarwod.json";
+import seed from "./data/seed.js";
 import { History } from "./screens/History.jsx";
 import { Plan } from "./screens/Plan.jsx";
 import { Settings } from "./screens/Settings.jsx";
 import { Today } from "./screens/Today.jsx";
 import { Train } from "./screens/Train.jsx";
 import {
+  FRESH,
   STORAGE_KEY,
   addDays,
   loadInitial,
@@ -66,6 +69,7 @@ export default function App() {
   }
 
   function loadSugarwod() {
+    if (FRESH) return;
     const snapshot = structuredClone(stateRef.current);
     const { state: next, added } = mergeSugarwod(stateRef.current, seed);
     dispatch({ type: "replace", state: next });
@@ -122,7 +126,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `cut-tracker-${today}.json`;
+    link.download = `${FRESH ? "macro-tracker" : "cut-tracker"}-${today}.json`;
     link.click();
     URL.revokeObjectURL(url);
     notify("Backup downloaded");
@@ -132,7 +136,7 @@ export default function App() {
     try {
       const clean = sanitize(JSON.parse(await file.text()));
       if (!clean) {
-        notify("That file isn't a Cut Tracker backup.");
+        notify(FRESH ? "That file isn't a Macro Tracker backup." : "That file isn't a Cut Tracker backup.");
         return;
       }
       const snapshot = structuredClone(stateRef.current);
@@ -198,7 +202,9 @@ export default function App() {
     confirmReset: () => setSheet({
       type: "confirm",
       title: "Erase everything?",
-      body: "This removes meals, weigh-ins, health logs, and workouts stored on this phone. The SugarWOD history can be loaded again.",
+      body: FRESH
+        ? "This removes meals, weigh-ins, health logs, and workouts stored on this phone."
+        : "This removes meals, weigh-ins, health logs, and workouts stored on this phone. The SugarWOD history can be loaded again.",
       confirm: "Erase data",
       tone: "danger",
       action: () => {
@@ -221,7 +227,11 @@ export default function App() {
       <div className="app">
         {!state.onboarded ? (
           <main>
-            <Onboarding onDone={() => dispatch({ type: "set-onboarded" })} />
+            {FRESH ? (
+              <FreshOnboarding onDone={(payload) => dispatch({ type: "finish-onboarding", ...payload })} />
+            ) : (
+              <JesseOnboarding onDone={() => dispatch({ type: "set-onboarded" })} />
+            )}
           </main>
         ) : (
           <main>

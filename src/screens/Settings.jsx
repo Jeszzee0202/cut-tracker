@@ -1,6 +1,8 @@
-import { useRef, useState } from "react";
+import { useState, useRef } from "react";
+import { ProfileForm } from "../components/ProfileForm.jsx";
 import { useCut } from "../context.js";
-import { fmt } from "../lib/model.js";
+import { APP_NAME, FRESH, fmt } from "../lib/model.js";
+import { buildPlan, profileError } from "../lib/targets.js";
 
 function NumField({ label, value, min, max, onCommit }) {
   const [text, setText] = useState(null);
@@ -47,6 +49,8 @@ export function Settings() {
         </div>
       </header>
 
+      {FRESH ? <ProfileSettings /> : null}
+
       <section className="card">
         <div className="card-title">Training day</div>
         <div className="fields-2">
@@ -81,7 +85,7 @@ export function Settings() {
 
       <section className="card">
         <div className="card-title">Import data</div>
-        <p className="fine">SugarWOD, Apple Health, MyFitnessPal, a spreadsheet, or a Cut Tracker backup. Files open from the iPhone Files picker. Parsing stays on this phone.</p>
+        <p className="fine">{FRESH ? "Apple Health, MyFitnessPal, a workouts CSV, or a Macro Tracker backup. Files open from the iPhone Files picker. Parsing stays on this phone." : "SugarWOD, Apple Health, MyFitnessPal, a spreadsheet, or a Cut Tracker backup. Files open from the iPhone Files picker. Parsing stays on this phone."}</p>
         <button type="button" className="btn primary wide" onClick={openImport}>Open import</button>
       </section>
 
@@ -127,11 +131,13 @@ export function Settings() {
         </label>
       </section>
 
+      {FRESH ? null : (
       <section className="card">
         <div className="card-title">SugarWOD</div>
         <p className="fine">CrossFit Excel class history is bundled with the app. Loading it again will not duplicate workouts.</p>
         <button type="button" className="btn ghost wide" onClick={loadSugarwod}>Load SugarWOD history</button>
       </section>
+      )}
 
       <section className="card">
         <div className="card-title">Backup</div>
@@ -157,11 +163,49 @@ export function Settings() {
 
       <section className="card">
         <div className="card-title">On your phone</div>
-        <p className="fine">Add Cut Tracker to the iPhone home screen from Safari's Share menu. After the first visit it opens offline. Data stays in this browser until you export it.</p>
+        <p className="fine">Add {APP_NAME} to the iPhone home screen from Safari's Share menu. After the first visit it opens offline. Data stays in this browser until you export it.</p>
       </section>
 
       <button type="button" className="btn danger wide" onClick={confirmReset}>Erase data on this phone</button>
       <p className="fine">Nothing here is sent to a server.</p>
     </div>
+  );
+}
+
+function ProfileSettings() {
+  const { state, commit } = useCut();
+  const [profile, setProfile] = useState(state.settings.profile);
+  const [error, setError] = useState("");
+  function apply() {
+    const problem = profileError(profile, "all");
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    const plan = buildPlan(profile);
+    const round = (value) => Math.round(Number(value) * 10) / 10;
+    setError("");
+    commit({
+      type: "patch-settings",
+      patch: {
+        profile: { ...profile, name: profile.name.trim(), weightLb: round(profile.weightLb), goalWeightLb: round(profile.goalWeightLb) },
+        goalWeight: round(profile.goalWeightLb),
+        startWeight: round(profile.weightLb),
+        maintenance: plan.maintenance,
+        training: plan.training,
+        rest: plan.rest,
+      },
+    }, "Targets updated");
+  }
+  return (
+    <section className="card">
+      <div className="card-title">About you</div>
+      <p className="fine">Recalculate replaces the calorie targets below. You can still edit those numbers by hand afterward.</p>
+      <ProfileForm profile={profile} onChange={setProfile} part="body" />
+      <ProfileForm profile={profile} onChange={setProfile} part="activity" />
+      <ProfileForm profile={profile} onChange={setProfile} part="goal" />
+      {error ? <p className="fine">{error}</p> : null}
+      <button type="button" className="btn primary wide" onClick={apply}>Recalculate targets</button>
+    </section>
   );
 }
