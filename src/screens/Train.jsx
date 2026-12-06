@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
+import { WodBuilder } from "../components/WodBuilder.jsx";
 import { WorkoutCard } from "../components/WorkoutCard.jsx";
 import { useCut } from "../context.js";
 import seed from "../data/seed.js";
 import { prKind } from "../lib/sugarwod-parse.js";
+import { liftIdFromName } from "../lib/wod/lifts.js";
 import {
   FRESH,
   SOURCES,
@@ -11,16 +13,19 @@ import {
   fmt,
   formatMonth,
   formatPretty,
+  todayISO,
 } from "../lib/model.js";
 
 export function Train() {
-  const { state, openWorkout, openDay, loadSugarwod, today } = useCut();
+  const { state, openWorkout, openDay, loadSugarwod, today, commit } = useCut();
   const [query, setQuery] = useState("");
   const [scale, setScale] = useState("all");
   const [source, setSource] = useState("all");
   const [panel, setPanel] = useState("log");
   const [openId, setOpenId] = useState(null);
   const [prQuery, setPrQuery] = useState("");
+  const [prName, setPrName] = useState("");
+  const [prResult, setPrResult] = useState("");
 
   const workouts = useMemo(() => annotateRepeats(allWorkouts(state)), [state]);
   const filtered = workouts.filter((workout) => {
@@ -49,11 +54,12 @@ export function Train() {
           <p>{workouts.length} workouts · {seed.dateStart ? `${formatPretty(seed.dateStart)} – ${formatPretty(seed.dateEnd)}` : "No history yet"}</p>
         </div>
       </header>
-      <div className="seg">
+      <div className="seg thirds">
         <button type="button" className={panel === "log" ? "on training" : ""} onClick={() => setPanel("log")}>Log</button>
+        <button type="button" className={panel === "build" ? "on training" : ""} onClick={() => setPanel("build")}>Build</button>
         <button type="button" className={panel === "prs" ? "on rest" : ""} onClick={() => setPanel("prs")}>PRs</button>
       </div>
-      {panel === "log" ? (
+      {panel === "build" ? <WodBuilder /> : panel === "log" ? (
         <>
           <div className="action-row">
             <button type="button" className="btn primary" onClick={() => openWorkout(today)}>Log workout</button>
@@ -104,6 +110,26 @@ export function Train() {
         </>
       ) : (
         <>
+          <PrForm
+            name={prName}
+            result={prResult}
+            setName={setPrName}
+            setResult={setPrResult}
+            onSave={() => {
+              const name = prName.trim();
+              const result = prResult.trim();
+              if (!name || !result) return;
+              const date = todayISO();
+              commit({ type: "add-pr", pr: { name, result, date, notes: "" } });
+              const liftId = liftIdFromName(name);
+              const weight = Number(String(result).replace(/[^0-9.]/g, ""));
+              if (liftId && weight > 0) {
+                commit({ type: "patch-settings", patch: { lifts: { ...(state.settings.lifts || {}), [liftId]: Math.round(weight) } } });
+              }
+              setPrName("");
+              setPrResult("");
+            }}
+          />
           <label className="field search-field">
             <span>Search PRs</span>
             <input value={prQuery} onChange={(event) => setPrQuery(event.target.value)} placeholder="Deadlift, Fran, mile" />
@@ -135,6 +161,24 @@ export function Train() {
         </>
       )}
     </div>
+  );
+}
+
+function PrForm({ name, result, setName, setResult, onSave }) {
+  return (
+    <section className="card">
+      <div className="card-title">Add a PR</div>
+      <p className="fine">A plain lift name, like Back squat, updates the 1RM used by Build a WOD.</p>
+      <label className="field">
+        <span>Name</span>
+        <input value={name} placeholder="Back squat" onChange={(event) => setName(event.target.value)} />
+      </label>
+      <label className="field">
+        <span>Result</span>
+        <input value={result} placeholder="185 lb" onChange={(event) => setResult(event.target.value)} />
+      </label>
+      <button type="button" className="btn primary wide" onClick={onSave}>Save PR</button>
+    </section>
   );
 }
 

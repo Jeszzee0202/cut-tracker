@@ -3,6 +3,8 @@ import { SOURCES, WORKOUT_TYPES } from "../data/sources.js";
 import { APP_ID, APP_NAME, FRESH, STORAGE_KEY } from "./brand.js";
 import { productDefaults } from "./product-defaults.js";
 import { fromLb, weightSuffix } from "./units.js";
+import { LIFT_FIELDS } from "./wod/lifts.js";
+import { GEAR_KEYS, emptyGear } from "./wod/locations.js";
 
 export { APP_NAME, FRESH, PRESETS, SOURCES, STORAGE_KEY, WORKOUT_TYPES };
 
@@ -178,6 +180,8 @@ function sanitizeSettings(input) {
     customFoods: Array.isArray(settings.customFoods)
       ? settings.customFoods.slice(0, 80).map(sanitizeFood).filter(Boolean)
       : [],
+    lifts: sanitizeLifts(settings.lifts),
+    wodLocations: sanitizeLocations(settings.wodLocations),
   };
   if (FRESH) next.profile = sanitizeProfile(settings.profile, base.profile);
   return next;
@@ -201,6 +205,36 @@ function sanitizeProfile(input, fallback) {
     goalWeightLb: cleanNumber(source.goalWeightLb, 80, 500, base.goalWeightLb || 160),
     rateLb: goal === "maintain" ? 0 : cleanNumber(source.rateLb, 0.1, 2, base.rateLb || 0.5),
   };
+}
+
+function sanitizeLifts(input) {
+  const lifts = {};
+  const ids = new Set(LIFT_FIELDS.map((field) => field.id));
+  if (!input || typeof input !== "object") return lifts;
+  for (const [id, value] of Object.entries(input)) {
+    if (!ids.has(id)) continue;
+    const number = cleanNumber(value, 45, 800, null);
+    if (number) lifts[id] = Math.round(number);
+  }
+  return lifts;
+}
+
+function sanitizeLocations(input) {
+  if (!Array.isArray(input)) return [];
+  return input.slice(0, 12).map((place) => {
+    const name = String(place?.name || "").trim();
+    if (!name) return null;
+    const equipment = emptyGear();
+    for (const key of GEAR_KEYS) equipment[key] = Boolean(place.equipment?.[key]);
+    equipment.dumbbellWeights = cleanWeightList(place.equipment?.dumbbellWeights);
+    equipment.kettlebellWeights = cleanWeightList(place.equipment?.kettlebellWeights);
+    return { id: String(place.id || uid()), name: name.slice(0, 40), equipment };
+  }).filter(Boolean);
+}
+
+function cleanWeightList(values) {
+  if (!Array.isArray(values)) return [];
+  return values.map((value) => Math.round(cleanNumber(value, 1, 200, 0))).filter((value) => value > 0).slice(0, 12);
 }
 
 function sanitizeFood(food) {
@@ -810,6 +844,19 @@ export function reducer(state, action) {
           customFoods: state.settings.customFoods.filter((food) => food.id !== action.id),
         },
       };
+    case "add-pr": {
+      const pr = action.pr;
+      if (!pr?.name || !pr?.result || !/^\d{4}-\d{2}-\d{2}$/.test(pr.date || "")) return state;
+      return {
+        ...state,
+        prs: [...(state.prs || []), {
+          name: String(pr.name).trim().slice(0, 140),
+          date: pr.date,
+          result: String(pr.result).trim().slice(0, 40),
+          notes: String(pr.notes || "").slice(0, 400),
+        }].slice(-500),
+      };
+    }
     case "patch-settings":
       return { ...state, settings: sanitizeSettings({ ...state.settings, ...action.patch }) };
     case "merge-health":

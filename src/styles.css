@@ -94,6 +94,15 @@ main { padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); }
 .choice.on { border-color: var(--orange); background: rgba(255, 122, 26, 0.12); }
 .choice b { font-size: 15px; }
 .choice span { color: var(--muted); font-size: 12px; font-weight: 600; }
+.wod-builder { display: flex; flex-direction: column; gap: 12px; }
+.whiteboard { border-color: rgba(198, 245, 49, 0.4); }
+.wod-title { margin: 0; font-style: italic; text-transform: uppercase; font-size: 34px; line-height: 0.95; }
+.wod-format { color: var(--orange); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.wod-block { display: flex; flex-direction: column; gap: 6px; }
+.wod-move { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.wod-move strong { display: block; }
+.timer-digits { font-size: 84px; line-height: 0.9; text-align: center; margin: 12px 0; }
+.wod-builder .action-row input { flex: 1; min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: #0c1424; color: var(--text); padding: 0 12px; }
 .seg button, .btn, .chip {
   border: 1px solid transparent;
   border-radius: 12px;

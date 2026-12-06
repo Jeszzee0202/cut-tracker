@@ -13,6 +13,7 @@ const FRESH_SWAPS = {
   "sugarwod.json": "empty-seed.js",
   "JesseOnboarding.jsx": "jesse-onboarding-stub.jsx",
   "fresh-flag.js": "fresh-flag-on.js",
+  "jesse-athlete.js": "empty-athlete.js",
 };
 
 function freshModules() {

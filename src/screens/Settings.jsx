@@ -1,8 +1,10 @@
 import { useState, useRef } from "react";
 import { ProfileForm } from "../components/ProfileForm.jsx";
 import { useCut } from "../context.js";
+import { JESSE_ATHLETE } from "../data/jesse-athlete.js";
 import { APP_NAME, FRESH, fmt } from "../lib/model.js";
 import { buildPlan, profileError } from "../lib/targets.js";
+import { LIFT_FIELDS } from "../lib/wod/lifts.js";
 
 function NumField({ label, value, min, max, onCommit }) {
   const [text, setText] = useState(null);
@@ -50,6 +52,7 @@ export function Settings() {
       </header>
 
       {FRESH ? <ProfileSettings /> : null}
+      <LiftSettings />
 
       <section className="card">
         <div className="card-title">Training day</div>
@@ -169,6 +172,36 @@ export function Settings() {
       <button type="button" className="btn danger wide" onClick={confirmReset}>Erase data on this phone</button>
       <p className="fine">Nothing here is sent to a server.</p>
     </div>
+  );
+}
+
+function LiftSettings() {
+  const { state, commit } = useCut();
+  const lifts = state.settings.lifts || {};
+  function setLift(id, raw) {
+    const next = { ...lifts };
+    const parsed = Number(raw);
+    if (raw === "" || !Number.isFinite(parsed)) delete next[id];
+    else next[id] = Math.round(parsed);
+    commit({ type: "patch-settings", patch: { lifts: next } });
+  }
+  return (
+    <section className="card">
+      <div className="card-title">Lifting maxes</div>
+      <p className="fine">Build a WOD uses these for percentages, like a 5 x 3 at 80%. Leave a lift blank for a standard RX load.</p>
+      <div className="fields-2">
+        {LIFT_FIELDS.map((field) => (
+          <NumField
+            key={field.id}
+            label={field.label}
+            value={lifts[field.id] ?? JESSE_ATHLETE?.lifts?.[field.id] ?? ""}
+            min={45}
+            max={800}
+            onCommit={(value) => setLift(field.id, value)}
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 
