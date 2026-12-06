@@ -1,4 +1,4 @@
-const CACHE = "cut-tracker-v4";
+const CACHE = "cut-tracker-v5";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope).href;

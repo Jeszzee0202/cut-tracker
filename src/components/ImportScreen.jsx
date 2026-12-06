@@ -249,7 +249,7 @@ function buildPreview(id, table, mapping, state) {
     return {
       kind: id,
       result,
-      lines: [`${parsed.workouts.length} workouts read`, `${result.summary.added} new`, `${result.summary.duplicates} already on this phone`, parsed.skipped.length ? `${parsed.skipped.length} rows skipped` : ""],
+      lines: [`${count(parsed.workouts.length, "workout")} read`, `${result.summary.added} new`, `${result.summary.duplicates} already on this phone`, parsed.skipped.length ? `${count(parsed.skipped.length, "row")} skipped` : ""],
       rows: parsed.workouts.slice(0, 6).map((workout) => `${workout.date} · ${workout.title} · ${workout.score || "no score"}${workout.scaling ? ` · ${workout.scaling}` : ""}`),
     };
   }
@@ -259,7 +259,7 @@ function buildPreview(id, table, mapping, state) {
     return {
       kind: id,
       result,
-      lines: [`${parsed.prs.length} PRs read`, `${result.summary.added} new`, `${result.summary.duplicates} already saved`],
+      lines: [`${count(parsed.prs.length, "PR")} read`, `${result.summary.added} new`, `${result.summary.duplicates} already saved`],
       rows: parsed.prs.slice(0, 6).map((pr) => `${pr.date} · ${pr.name} · ${pr.result}`),
     };
   }
@@ -269,7 +269,7 @@ function buildPreview(id, table, mapping, state) {
     return {
       kind: id,
       result,
-      lines: [`${parsed.foods.length} rows read`, `${result.summary.added} foods on ${result.summary.days} days`, `${result.summary.duplicates} duplicates skipped`, parsed.skipped.length ? `${parsed.skipped.length} rows skipped` : ""],
+      lines: [`${count(parsed.foods.length, "row")} read`, `${count(result.summary.added, "food")} on ${count(result.summary.days, "day")}`, `${count(result.summary.duplicates, "duplicate")} skipped`, parsed.skipped.length ? `${count(parsed.skipped.length, "row")} skipped` : ""],
       rows: parsed.foods.slice(0, 6).map((food) => `${food.date} · ${food.name} · ${fmt(food.kcal)} kcal`),
     };
   }
@@ -278,18 +278,23 @@ function buildPreview(id, table, mapping, state) {
   return {
     kind: id,
     result,
-    lines: [`${parsed.workouts.length} workouts read`, `${result.summary.added} new`, `${result.summary.duplicates} duplicates skipped`],
+    lines: [`${count(parsed.workouts.length, "workout")} read`, `${result.summary.added} new`, `${count(result.summary.duplicates, "duplicate")} skipped`],
     rows: parsed.workouts.slice(0, 6).map((workout) => `${workout.date} · ${workout.title} · ${workout.score || "no score"}`),
   };
 }
 
+function count(n, word) {
+  const plural = word === "PR" ? "PRs" : `${word}s`;
+  return `${n} ${n === 1 ? word : plural}`;
+}
+
 function jsonLines(summary) {
   return [
-    `${summary.foods} foods`,
-    `${summary.workouts} workouts`,
-    `${summary.prs} PRs`,
-    `${summary.customFoods} custom foods`,
-    `${summary.foodDuplicates + summary.workoutDuplicates} duplicates skipped`,
+    count(summary.foods, "food"),
+    count(summary.workouts, "workout"),
+    count(summary.prs, "PR"),
+    `${count(summary.customFoods, "custom food")}`,
+    `${count(summary.foodDuplicates + summary.workoutDuplicates, "duplicate")} skipped`,
   ];
 }
 
