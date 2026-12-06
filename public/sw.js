@@ -1,7 +1,14 @@
-const CACHE = "cut-tracker-v1";
+const CACHE = "cut-tracker-v2";
+
+function scopeUrl(path) {
+  return new URL(path, self.registration.scope).href;
+}
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["/", "/manifest.webmanifest"])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([
+    self.registration.scope,
+    scopeUrl("manifest.webmanifest"),
+  ])));
   self.skipWaiting();
 });
 
@@ -27,7 +34,7 @@ self.addEventListener("fetch", (event) => {
       const cached = await cache.match(request);
       if (cached) return cached;
       if (request.mode === "navigate") {
-        const home = await cache.match("/");
+        const home = await cache.match(self.registration.scope);
         if (home) return home;
       }
       throw new Error("offline");

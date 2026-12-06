@@ -21,7 +21,9 @@ npm run preview
 
 ## Deploy
 
-Upload the `dist/` folder to any static host (Netlify, Cloudflare Pages, GitHub Pages, S3). Build command `npm run build`, publish directory `dist`. The app is one page, so no redirect rules are required.
+GitHub Pages is set up in `.github/workflows/pages.yml`. Push `main` to a public GitHub repo named `cut-tracker`, then enable Pages with the GitHub Actions source. The site is served at `https://<user>.github.io/cut-tracker/`.
+
+Any other static host works too. Build command `npm run build`, publish directory `dist`. Asset URLs are relative, so the folder can live at a domain root or a subpath.
 
 The service worker and home-screen install need HTTPS. On iPhone, open the site in Safari, tap Share, then Add to Home Screen. The first visit caches the app so later opens work offline.
 
