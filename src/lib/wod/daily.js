@@ -42,9 +42,10 @@ export function chooseDailyLocation({ fresh, logged, chosen, ids }) {
   return ids.includes("home") ? "home" : ids[0];
 }
 
-export function planDaily(state, date) {
+export function planDaily(state, date, options = {}) {
   const weekday = parseISO(date).getDay();
   const base = { ...WEEK[weekday] };
+  if (options.partnerWeekends === false) base.partner = false;
   const recent = recentDays(state, date);
   const avoid = new Set(recent.slice(0, 2).flatMap((day) => day.patterns));
   let focus = base.focus;

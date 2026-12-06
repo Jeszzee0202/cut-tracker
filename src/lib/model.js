@@ -191,6 +191,10 @@ function sanitizeSettings(input) {
     dailyReminder: Boolean(settings.dailyReminder),
     dailyReminded: /^\d{4}-\d{2}-\d{2}$/.test(settings.dailyReminded || "") ? settings.dailyReminded : "",
     dailyRolls: sanitizeRolls(settings.dailyRolls),
+    dailyCrews: sanitizeCrews(settings.dailyCrews),
+    dailyFormats: sanitizeFormats(settings.dailyFormats),
+    partners: sanitizePartners(settings.partners),
+    partnerWeekends: settings.partnerWeekends !== false,
   };
   if (FRESH) next.profile = sanitizeProfile(settings.profile, base.profile);
   return next;
@@ -214,6 +218,43 @@ function sanitizeProfile(input, fallback) {
     goalWeightLb: cleanNumber(source.goalWeightLb, 80, 500, base.goalWeightLb || 160),
     rateLb: goal === "maintain" ? 0 : cleanNumber(source.rateLb, 0.1, 2, base.rateLb || 0.5),
   };
+}
+
+function sanitizePartners(input) {
+  const source = Array.isArray(input) ? input : [];
+  return source.slice(0, 8).map((partner) => {
+    const name = String(partner?.name || "").trim().slice(0, 24);
+    if (!name) return null;
+    return {
+      id: String(partner.id || uid()).slice(0, 40),
+      name,
+      tier: ["beginner", "intermediate", "rx"].includes(partner.tier) ? partner.tier : "intermediate",
+      sex: partner.sex === "female" ? "female" : "male",
+      lifts: sanitizeLifts(partner.lifts),
+    };
+  }).filter(Boolean);
+}
+
+function sanitizeCrews(input) {
+  if (!input || typeof input !== "object") return {};
+  const crews = {};
+  for (const [date, value] of Object.entries(input)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const crew = Math.round(cleanNumber(value, 1, 4, 1));
+    crews[date] = crew;
+  }
+  return crews;
+}
+
+function sanitizeFormats(input) {
+  if (!input || typeof input !== "object") return {};
+  const formats = {};
+  const allowed = new Set(["auto", "ygig", "split", "synchro", "hold", "relay", "chipper", "doubles", "emom"]);
+  for (const [date, value] of Object.entries(input)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !allowed.has(value)) continue;
+    formats[date] = value;
+  }
+  return formats;
 }
 
 function sanitizeRolls(input) {

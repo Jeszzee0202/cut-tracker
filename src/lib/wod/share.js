@@ -39,8 +39,13 @@ function layout(ctx, wod, inner) {
   }
   add("WORKOUT", "700 26px Poppins, sans-serif", "#c6f531", 12);
   wod.movements.forEach((movement) => {
-    add(movement.tiers?.[tier]?.text || movement.line, "600 34px Poppins, sans-serif", "#f4f7fb", 8);
-    if (movement.jesse) add(`Jesse · ${movement.jesse}`, "500 28px Poppins, sans-serif", "#c6f531", 14);
+    if (movement.slots?.length) {
+      add(movement.who || movement.name, "700 32px Poppins, sans-serif", "#f4f7fb", 6);
+      movement.slots.forEach((slot) => add(`${slot.name} · ${slot.text}`, "500 28px Poppins, sans-serif", "#c6f531", 8));
+    } else {
+      add(movement.tiers?.[tier]?.text || movement.line, "600 34px Poppins, sans-serif", "#f4f7fb", 8);
+      if (movement.jesse) add(`Jesse · ${movement.jesse}`, "500 28px Poppins, sans-serif", "#c6f531", 14);
+    }
   });
   add(wod.stimulus, "500 28px Poppins, sans-serif", "#8b95a8", 12);
   if (wod.loadNote) add(wod.loadNote, "500 26px Poppins, sans-serif", "#8b95a8", 20);

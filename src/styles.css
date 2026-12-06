@@ -131,6 +131,10 @@ main { padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); }
 .whiteboard { border-color: rgba(198, 245, 49, 0.4); }
 .wod-title { margin: 0; font-style: italic; text-transform: uppercase; font-size: 34px; line-height: 0.95; }
 .daily-wod { display: flex; flex-direction: column; gap: 8px; }
+.partner-edit, .name-stack { display: flex; flex-direction: column; gap: 8px; }
+.partner-edit { padding-top: 8px; border-top: 1px solid var(--line); }
+.partner-edit input, .name-stack input { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #0c1424; color: var(--text); padding: 0 12px; }
+.slot-line { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
 .daily-wod .wod-title { font-size: 28px; }
 .daily-wod p { margin: 0; }
 .wod-format { color: var(--orange); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }

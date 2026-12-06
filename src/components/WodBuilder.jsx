@@ -6,6 +6,7 @@ import { FRESH, todayISO, uid } from "../lib/model.js";
 import { GymTimer } from "./GymTimer.jsx";
 import { presetFromWod } from "../lib/gym-timer.js";
 import { generateWod, recentTextFromState } from "../lib/wod/generate.js";
+import { PARTNER_FORMATS, PARTNER_LABELS, teamNote } from "../lib/wod/partner.js";
 import { LIFT_FIELDS, resolveLifts } from "../lib/wod/lifts.js";
 import { BAG_WEIGHTS, BALL_WEIGHTS, DB_WEIGHTS, ENV_LABELS, GEAR_LABELS, KB_WEIGHTS, LOCATION_PRESETS, RUN_COURSES, cloneGear } from "../lib/wod/locations.js";
 import { downloadWodPng } from "../lib/wod/share.js";
@@ -43,7 +44,12 @@ export function WodBuilder() {
   const [type, setType] = useState("amrap");
   const [focus, setFocus] = useState("full");
   const [intensity, setIntensity] = useState("moderate");
-  const [partner, setPartner] = useState(false);
+  const [crew, setCrew] = useState(1);
+  const [partnerFormat, setPartnerFormat] = useState("auto");
+  const [slotNames, setSlotNames] = useState(["", "", "", ""]);
+  const [slotTiers, setSlotTiers] = useState(["intermediate", "intermediate", "intermediate", "intermediate"]);
+  const [slotSex, setSlotSex] = useState(["male", "male", "male", "male"]);
+  const [slotProfiles, setSlotProfiles] = useState(["", "", "", ""]);
   const [seedNum, setSeedNum] = useState(1);
   const [tier, setTier] = useState(state.settings.wodTier || "intermediate");
   const [locks, setLocks] = useState({});
@@ -62,9 +68,18 @@ export function WodBuilder() {
     frequency: JESSE_ATHLETE?.frequency || {},
   }), [state.settings]);
   const recentText = useMemo(() => recentTextFromState(state, today), [state, today]);
+  const people = useMemo(() => Array.from({ length: crew }, (_, index) => {
+    const profile = (state.settings.partners || []).find((item) => item.id === slotProfiles[index]);
+    return {
+      name: slotNames[index],
+      tier: index === 0 ? tier : (slotTiers[index] || profile?.tier || "intermediate"),
+      sex: index === 0 ? (state.settings.wodSex || athlete.sex) : (profile?.sex || slotSex[index] || state.settings.wodSex || "male"),
+      lifts: index === 0 ? {} : (profile?.lifts || {}),
+    };
+  }), [crew, tier, slotNames, slotTiers, slotSex, slotProfiles, state.settings.partners, state.settings.wodSex, athlete.sex]);
   const wod = useMemo(() => generateWod({
-    equipment, minutes, type, focus, intensity, partner, seed: seedNum, locks, recentText, athlete,
-  }), [equipment, minutes, type, focus, intensity, partner, seedNum, locks, recentText, athlete]);
+    equipment, minutes, type, focus, intensity, crew, partnerFormat, people, tier, seed: seedNum, locks, recentText, athlete,
+  }), [equipment, minutes, type, focus, intensity, crew, partnerFormat, people, tier, seedNum, locks, recentText, athlete]);
 
   useEffect(() => {
     setLocks({});
@@ -159,7 +174,7 @@ export function WodBuilder() {
         score: clean.slice(0, 40),
         scoreType: /^\d+\+\d+/.test(clean) ? "rounds" : /^\d+:\d{2}/.test(clean) ? "time" : "other",
         scaling,
-        notes: "",
+        notes: wod.crew > 1 ? teamNote(wod.roster) : "",
         sets: [],
         durationMin: minutes,
         activeKcal: null,
@@ -254,10 +269,66 @@ export function WodBuilder() {
           ))}
         </div>
       </div>
-      <div className="seg">
-        <button type="button" className={!partner ? "on training" : ""} onClick={() => setPartner(false)}>Solo</button>
-        <button type="button" className={partner ? "on rest" : ""} onClick={() => setPartner(true)}>Partner</button>
+      <div className="seg thirds">
+        <button type="button" className={crew === 1 ? "on training" : ""} onClick={() => setCrew(1)}>Solo</button>
+        <button type="button" className={crew === 2 ? "on training" : ""} onClick={() => setCrew(2)}>Partner (2)</button>
+        <button type="button" className={crew > 2 ? "on rest" : ""} onClick={() => setCrew(crew > 2 ? crew : 3)}>Team (3–4)</button>
       </div>
+      {crew > 2 ? (
+        <div className="seg">
+          <button type="button" className={crew === 3 ? "on training" : ""} onClick={() => setCrew(3)}>Team of 3</button>
+          <button type="button" className={crew === 4 ? "on training" : ""} onClick={() => setCrew(4)}>Team of 4</button>
+        </div>
+      ) : null}
+      {crew > 1 ? (
+        <div className="field">
+          <span>Partner format</span>
+          <div className="chips">
+            {PARTNER_FORMATS.map(([id, label]) => (
+              <button type="button" key={id} className={partnerFormat === id ? "chip on" : "chip"} onClick={() => setPartnerFormat(id)}>{label}</button>
+            ))}
+          </div>
+          <div className="name-stack">
+            {Array.from({ length: crew }, (_, index) => (
+              <label className="field" key={PARTNER_LABELS[index]}>
+                <span>{PARTNER_LABELS[index]}</span>
+                <input
+                  value={slotNames[index]}
+                  placeholder={PARTNER_LABELS[index]}
+                  aria-label={`${PARTNER_LABELS[index]} name`}
+                  onChange={(event) => setSlotNames((current) => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item))}
+                />
+                {index > 0 ? (
+                  <>
+                    <div className="seg thirds">
+                      {[["beginner", "Beginner"], ["intermediate", "Int"], ["rx", "RX"]].map(([id, label]) => (
+                        <button type="button" key={id} className={(slotTiers[index] || "intermediate") === id ? "on training" : ""} onClick={() => setSlotTiers((current) => current.map((item, itemIndex) => itemIndex === index ? id : item))}>{label}</button>
+                      ))}
+                    </div>
+                    <div className="seg">
+                      <button type="button" className={(slotSex[index] || "male") === "male" ? "on training" : ""} onClick={() => setSlotSex((current) => current.map((item, itemIndex) => itemIndex === index ? "male" : item))}>Men</button>
+                      <button type="button" className={slotSex[index] === "female" ? "on rest" : ""} onClick={() => setSlotSex((current) => current.map((item, itemIndex) => itemIndex === index ? "female" : item))}>Women</button>
+                    </div>
+                  </>
+                ) : null}
+              </label>
+            ))}
+          </div>
+          {(state.settings.partners || []).length ? (
+            <div className="chips">
+              {(state.settings.partners || []).map((profile) => (
+                <button type="button" key={profile.id} className={slotProfiles.includes(profile.id) ? "chip on" : "chip"} onClick={() => {
+                  const index = Math.min(crew - 1, 1);
+                  setSlotProfiles((current) => current.map((item, itemIndex) => itemIndex === index ? profile.id : item));
+                  setSlotNames((current) => current.map((item, itemIndex) => itemIndex === index ? profile.name : item));
+                  setSlotTiers((current) => current.map((item, itemIndex) => itemIndex === index ? profile.tier : item));
+                  setSlotSex((current) => current.map((item, itemIndex) => itemIndex === index ? profile.sex : item));
+                }}>{profile.name}</button>
+              ))}
+            </div>
+          ) : <p className="fine">Type names for this workout, or save a partner in Settings.</p>}
+        </div>
+      ) : null}
       <button type="button" className="btn primary wide" onClick={() => setSeedNum((value) => value + 1)}>Shuffle</button>
       {wod.error ? <p className="empty">{wod.error}</p> : <WodCard wod={wod} tier={tier} setTier={setTier} locks={locks} onLock={toggleLock} onStart={() => startTimer(true)} onTimers={() => startTimer(false)} onLog={() => setLogging(true)} onCopy={copyText} onShare={shareImage} />}
       <LiftHint lifts={athlete.lifts} />
@@ -270,7 +341,7 @@ export function WodBuilder() {
           onLog={(result) => { setSuggested(result.score); setLogging(true); }}
         />
       ) : null}
-      {logging && !wod.error ? <LogSheet type={type} tier={tier} initialScore={suggested} onClose={() => setLogging(false)} onSave={logWorkout} /> : null}
+      {logging && !wod.error ? <LogSheet type={type} tier={tier} initialScore={suggested} partnerNote={wod.crew > 1 ? teamNote(wod.roster) : ""} onClose={() => setLogging(false)} onSave={logWorkout} /> : null}
     </div>
   );
 }
@@ -280,7 +351,7 @@ function WodCard({ wod, tier, setTier, locks, onLock, onStart, onTimers, onLog, 
     <section className="card whiteboard">
       <div className="card-title">Whiteboard</div>
       <h2 className="wod-title display">{wod.title}</h2>
-      <p className="wod-format">{wod.format}</p>
+      <p className="wod-format">{wod.partnerLabel ? `${wod.partnerLabel} · ` : ""}{wod.format}</p>
       {wod.caps ? <p className="fine">Caps · Beg {wod.caps.beginner}:00 · Int {wod.caps.intermediate}:00 · RX {wod.caps.rx}:00</p> : null}
       <div className="seg thirds tier-tabs">
         {[["beginner", "Beginner"], ["intermediate", "Int"], ["rx", "RX"]].map(([id, label]) => (
@@ -288,6 +359,7 @@ function WodCard({ wod, tier, setTier, locks, onLock, onStart, onTimers, onLog, 
         ))}
       </div>
       {wod.partnerNote ? <p>{wod.partnerNote}</p> : null}
+      {wod.holdNote ? <p className="fine">{wod.holdNote}</p> : null}
       {wod.strength?.tiers ? (
         <div className="wod-block">
           <div className="stat-label">Strength · {tierLabel(tier)}</div>
@@ -301,8 +373,20 @@ function WodCard({ wod, tier, setTier, locks, onLock, onStart, onTimers, onLog, 
         {wod.movements.map((movement, index) => (
           <div className="wod-move" key={`${movement.id}-${index}`}>
             <div>
-              <strong>{movement.tiers[tier].text}</strong>
-              {movement.jesse ? <p className="fine">Jesse · {movement.jesse}</p> : null}
+              {movement.slots?.length ? (
+                <>
+                  <strong>{movement.who}</strong>
+                  {movement.shared ? <p className="slot-line">{movement.shared}</p> : null}
+                  {movement.slots.map((slot) => (
+                    <p className="slot-line" key={`${slot.name}-${slot.tier}`}>{slot.name} · {tierLabel(slot.tier)} · {slot.text}{slot.minute ? ` · ${slot.minute}` : ""}{slot.jesse ? ` · ${slot.jesse}` : ""}</p>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <strong>{movement.tiers[tier].text}</strong>
+                  {movement.jesse ? <p className="fine">Jesse · {movement.jesse}</p> : null}
+                </>
+              )}
             </div>
             <button type="button" className={locks[index] ? "chip on" : "chip"} onClick={() => onLock(index)}>{locks[index] ? "Locked" : "Lock"}</button>
           </div>
@@ -333,7 +417,7 @@ function LiftHint({ lifts }) {
   return <p className="fine">Using {named.join(" · ")}.</p>;
 }
 
-function LogSheet({ type, tier, initialScore = "", onClose, onSave }) {
+function LogSheet({ type, tier, initialScore = "", partnerNote = "", onClose, onSave }) {
   const [score, setScore] = useState(initialScore);
   const [scaling, setScaling] = useState(tier || "intermediate");
   const placeholder = type === "amrap" ? "7+12" : type === "fortime" || type === "chipper" ? "14:32" : "Done";
@@ -343,7 +427,7 @@ function LogSheet({ type, tier, initialScore = "", onClose, onSave }) {
         <header className="page-head">
           <div>
             <h1>Log result</h1>
-            <p>Saved with the source Built WOD.</p>
+            <p>{partnerNote || "Saved with the source Built WOD."}</p>
           </div>
           <button type="button" className="text-btn" onClick={onClose}>Close</button>
         </header>

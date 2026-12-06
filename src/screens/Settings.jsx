@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { ProfileForm } from "../components/ProfileForm.jsx";
 import { useCut } from "../context.js";
 import { JESSE_ATHLETE } from "../data/jesse-athlete.js";
-import { APP_NAME, FRESH, fmt } from "../lib/model.js";
+import { APP_NAME, FRESH, fmt, uid } from "../lib/model.js";
 import { buildPlan, profileError } from "../lib/targets.js";
 import { LIFT_FIELDS } from "../lib/wod/lifts.js";
 
@@ -53,6 +53,7 @@ export function Settings() {
 
       {FRESH ? <ProfileSettings /> : null}
       <TierSettings />
+      <PartnerSettings />
       <LiftSettings />
 
       <section className="card">
@@ -192,6 +193,75 @@ function TierSettings() {
         {[["beginner", "Beginner"], ["intermediate", "Int"], ["rx", "RX"]].map(([id, label]) => (
           <button type="button" key={id} className={tier === id ? "on training" : ""} onClick={() => commit({ type: "patch-settings", patch: { wodTier: id } })}>{label}</button>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function PartnerSettings() {
+  const { state, commit } = useCut();
+  const partners = state.settings.partners || [];
+  const [openId, setOpenId] = useState("");
+  const [draft, setDraft] = useState("");
+  function save(next, message) {
+    commit({ type: "patch-settings", patch: { partners: next } }, message);
+  }
+  function update(id, patch) {
+    save(partners.map((partner) => partner.id === id ? { ...partner, ...patch } : partner));
+  }
+  return (
+    <section className="card">
+      <div className="card-title">Partners</div>
+      <p className="fine">Each partner keeps a tier, a sex for the RX standards, and optional maxes. Weekend suggestions are partner workouts unless you turn that off.</p>
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={state.settings.partnerWeekends !== false}
+          onChange={(event) => commit({ type: "patch-settings", patch: { partnerWeekends: event.target.checked } })}
+        />
+        Partner day on Saturday and Sunday
+      </label>
+      {partners.map((partner) => (
+        <div key={partner.id} className="partner-edit">
+          <input aria-label={`${partner.name} name`} defaultValue={partner.name} key={`${partner.id}-${partner.name}`} onBlur={(event) => {
+            const name = event.target.value.trim();
+            if (name && name !== partner.name) update(partner.id, { name });
+          }} />
+          <div className="seg">
+            <button type="button" className={partner.sex === "male" ? "on training" : ""} onClick={() => update(partner.id, { sex: "male" })}>Men</button>
+            <button type="button" className={partner.sex === "female" ? "on rest" : ""} onClick={() => update(partner.id, { sex: "female" })}>Women</button>
+          </div>
+          <div className="seg thirds">
+            {[["beginner", "Beginner"], ["intermediate", "Int"], ["rx", "RX"]].map(([id, label]) => (
+              <button type="button" key={id} className={partner.tier === id ? "on training" : ""} onClick={() => update(partner.id, { tier: id })}>{label}</button>
+            ))}
+          </div>
+          <button type="button" className="text-btn" onClick={() => setOpenId(openId === partner.id ? "" : partner.id)}>{openId === partner.id ? "Hide maxes" : "Maxes"}</button>
+          {openId === partner.id ? (
+            <div className="fields-2">
+              {LIFT_FIELDS.map((field) => (
+                <NumField
+                  key={field.id}
+                  label={field.label}
+                  value={partner.lifts?.[field.id] ?? ""}
+                  min={45}
+                  max={800}
+                  onCommit={(value) => update(partner.id, { lifts: { ...partner.lifts, [field.id]: value } })}
+                />
+              ))}
+            </div>
+          ) : null}
+          <button type="button" className="text-btn" onClick={() => save(partners.filter((item) => item.id !== partner.id), `Removed ${partner.name}`)}>Remove {partner.name}</button>
+        </div>
+      ))}
+      <div className="action-row">
+        <input value={draft} placeholder="Partner name" aria-label="New partner name" onChange={(event) => setDraft(event.target.value)} />
+        <button type="button" className="btn ghost" onClick={() => {
+          const name = draft.trim();
+          if (!name) return;
+          save([...partners, { id: uid(), name, tier: "intermediate", sex: state.settings.wodSex === "female" ? "female" : "male", lifts: {} }], `Added ${name}`);
+          setDraft("");
+        }}>Add</button>
       </div>
     </section>
   );

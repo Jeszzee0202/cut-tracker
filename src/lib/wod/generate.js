@@ -2,6 +2,7 @@ import { addDays } from "../model.js";
 import { round5 } from "./lifts.js";
 import { closestOwned } from "./locations.js";
 import { MOVEMENTS, gearAllows, movementById } from "./movements.js";
+import { assignPartner, buildRoster, canDoTogether, chooseFormat } from "./partner.js";
 
 const STRENGTH_LIFTS = [
   { id: "backSquat", name: "Back squat", needs: ["barbell"], focus: ["full", "lower"] },
@@ -119,8 +120,50 @@ export function generateWod(options) {
     loadNote: "Loads use weights from this location. A tier with only one dumbbell or kettlebell changes the reps instead.",
     warmup: warmupFor(movements, equipment, strength),
   };
-  wod.text = wodToText(wod);
-  return wod;
+  const crew = Math.min(4, Math.max(1, Number(options.crew) || (options.partner ? 2 : 1)));
+  const finished = crew > 1 ? withPartners(wod, { ...options, equipment, athlete, focus, crew }) : wod;
+  finished.text = wodToText(finished);
+  return finished;
+}
+
+function withPartners(wod, options) {
+  const roster = buildRoster({
+    user: {
+      tier: options.tier || "intermediate",
+      sex: options.athlete?.sex,
+      lifts: options.athlete?.lifts,
+      jesse: options.athlete?.jesse,
+    },
+    people: options.people,
+    crew: options.crew,
+  });
+  const choice = chooseFormat({
+    requested: options.partnerFormat || "auto",
+    equipment: options.equipment,
+    type: wod.type,
+    focus: options.focus,
+  });
+  const next = assignPartner(wod, {
+    format: choice,
+    roster,
+    together: (movement) => canDoTogether(movementById(movement.id), options.equipment),
+    loadFor: (movement, person, piece) => partnerLoad(movement, person, piece, options.athlete, options.equipment),
+  });
+  if (choice.id === "hold") next.holdNote = "Switch on the break. The resting partner holds a plank, a farmers hold, or a wall sit.";
+  return next;
+}
+
+function partnerLoad(movement, person, piece, user, equipment) {
+  const raw = movementById(movement.id);
+  if (raw?.lift && person.lifts?.[raw.lift]) {
+    let load = round5(person.lifts[raw.lift] * metconPercent(12, "moderate"));
+    if (equipment?.barbellMax) load = Math.min(load, round5(equipment.barbellMax));
+    return `${load} lb`;
+  }
+  const userSex = user?.sex === "female" ? "female" : "male";
+  if (person.you || person.sex === userSex || !raw) return piece.load || "";
+  const loads = loadsFor(raw, { sex: person.sex }, 12, equipment);
+  return loads?.[person.tier] || piece.load || "";
 }
 
 export function wodToText(wod) {
@@ -136,10 +179,20 @@ export function wodToText(wod) {
   lines.push("", "Workout");
   if (wod.interval) lines.push(`${wod.interval.rounds} rounds · ${clock(wod.interval.work)} work / ${clock(wod.interval.rest)} rest`);
   for (const movement of wod.movements) {
-    lines.push(movement.name);
-    for (const tier of TIERS) lines.push(`  ${TIER_LABEL[tier]}: ${movement.tiers[tier].text}`);
-    if (movement.jesse) lines.push(`  Jesse: ${movement.jesse}`);
+    if (movement.slots?.length) {
+      lines.push(movement.who || movement.name);
+      if (movement.shared) lines.push(movement.shared);
+      for (const slot of movement.slots) {
+        lines.push(`  ${slot.name} · ${TIER_LABEL[slot.tier] || slot.tier}: ${slot.text}${slot.minute ? ` (${slot.minute})` : ""}`);
+        if (slot.jesse) lines.push(`  Jesse: ${slot.jesse}`);
+      }
+    } else {
+      lines.push(movement.name);
+      for (const tier of TIERS) lines.push(`  ${TIER_LABEL[tier]}: ${movement.tiers[tier].text}`);
+      if (movement.jesse) lines.push(`  Jesse: ${movement.jesse}`);
+    }
   }
+  if (wod.holdNote) lines.push(wod.holdNote);
   lines.push("", wod.stimulus);
   if (wod.loadNote) lines.push(wod.loadNote);
   if (wod.warmup?.length) {

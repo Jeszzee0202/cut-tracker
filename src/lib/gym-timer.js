@@ -25,23 +25,36 @@ export function presetFromWod(wod, tier = "intermediate") {
   const minutes = wod?.caps?.[tier] || wod?.metconMinutes || 12;
   const name = wod?.title || "Built WOD";
   const labels = (wod?.movements || []).map((movement) => movement.tiers?.[tier]?.name || movement.name).filter(Boolean);
-  if (wod?.timer === "amrap") return { ...defaultConfig("amrap"), cap: minutes * 60, name };
-  if (wod?.timer === "emom") return { ...defaultConfig("emom"), every: 60, rounds: minutes, labels, name };
+  const names = (wod?.roster || []).map((person) => person.name).filter(Boolean);
+  const partner = names.length > 1 ? { partners: names, switchCue: true } : {};
+  const format = wod?.partnerFormat;
+  if (format === "emom" && names.length > 1) {
+    return { ...defaultConfig("emom"), every: 60, rounds: minutes, labels: names, name, ...partner };
+  }
+  if (["ygig", "relay", "hold"].includes(format) && names.length > 1) {
+    const work = format === "relay" ? 90 : format === "hold" ? 40 : 50;
+    const rest = 10;
+    const rounds = Math.max(names.length * 2, Math.round((minutes * 60) / (work + rest)));
+    return { ...defaultConfig("intervals"), blocks: [{ work, rest, rounds, name: "Switch" }], name, ...partner };
+  }
+  if (wod?.timer === "amrap") return { ...defaultConfig("amrap"), cap: minutes * 60, name, ...partner, switchCue: false };
+  if (wod?.timer === "emom") return { ...defaultConfig("emom"), every: 60, rounds: minutes, labels, name, ...partner };
   if (wod?.timer === "intervals" && wod.interval) {
     return {
       ...defaultConfig("intervals"),
       blocks: [{ work: wod.interval.work, rest: wod.interval.rest, rounds: wod.interval.rounds }],
       name,
+      ...partner,
     };
   }
-  return { ...defaultConfig("fortime"), cap: minutes * 60, name };
+  return { ...defaultConfig("fortime"), cap: minutes * 60, name, ...partner, switchCue: false };
 }
 
 export function compileProgram(config) {
   const lead = clamp(config?.leadIn ?? 10, 0, 60);
   const segments = [];
   let cursor = 0;
-  const push = (phase, dur, label, round, rounds, next) => {
+  const push = (phase, dur, label, round, rounds, next, extra = {}) => {
     const length = Math.max(0, dur);
     if (!length) return;
     segments.push({
@@ -52,6 +65,8 @@ export function compileProgram(config) {
       round,
       rounds,
       next: next || "",
+      who: extra.who || "",
+      switchTo: extra.switchTo || "",
     });
     cursor += length;
   };
@@ -67,9 +82,11 @@ export function compileProgram(config) {
     const rounds = clamp(config.rounds || 10, 1, 200);
     const labels = Array.isArray(config.labels) ? config.labels : [];
     for (let i = 1; i <= rounds; i += 1) {
-      const label = labels[(i - 1) % Math.max(labels.length, 1)] || (every === 120 ? "E2MOM" : every === 60 ? "EMOM" : `Every ${formatClock(every)}`);
-      const next = i === rounds ? "Done" : (labels[i % Math.max(labels.length, 1)] || `Round ${i + 1}`);
-      push("work", every, label, i, rounds, next);
+      const who = partnerAt(config, i);
+      const label = who || labels[(i - 1) % Math.max(labels.length, 1)] || (every === 120 ? "E2MOM" : every === 60 ? "EMOM" : `Every ${formatClock(every)}`);
+      const nextWho = partnerAt(config, i + 1);
+      const next = i === rounds ? "Done" : (nextWho ? `Switch · ${nextWho}` : (labels[i % Math.max(labels.length, 1)] || `Round ${i + 1}`));
+      push("work", every, label, i, rounds, next, { who, switchTo: config.switchCue ? who : "" });
     }
   } else {
     const blocks = mode === "tabata"
@@ -83,8 +100,11 @@ export function compileProgram(config) {
       const rest = clamp(block.rest || 0, 0, 3600);
       for (let i = 0; i < rounds; i += 1) {
         round += 1;
-        push("work", work, block.name || `Block ${index + 1}`, round, totalRounds, rest ? "Rest" : (round === totalRounds ? "Done" : "Work"));
-        if (rest) push("rest", rest, "Rest", round, totalRounds, round === totalRounds ? "Done" : "Work");
+        const who = partnerAt(config, round);
+        const switching = Boolean(config.switchCue && who);
+        const nextWho = partnerAt(config, round + 1);
+        push("work", work, switching ? who : (block.name || `Block ${index + 1}`), round, totalRounds, rest ? (switching && nextWho ? `Switch · ${nextWho}` : "Rest") : (round === totalRounds ? "Done" : "Work"), { who, switchTo: switching ? who : "" });
+        if (rest) push("rest", rest, switching ? "Switch" : "Rest", round, totalRounds, round === totalRounds ? "Done" : (nextWho || "Work"));
       }
     });
   }
@@ -118,6 +138,7 @@ export function positionAt(program, elapsed) {
     round: segment.round,
     rounds: segment.rounds,
     next: segment.next,
+    who: segment.who || "",
     final: !done && segment.end - segment.start >= 20 && remaining <= 10 && remaining > 3,
     flash: !done && remaining <= 3 && remaining > 0,
     segment,
@@ -134,11 +155,18 @@ export function cueSchedule(program) {
     if (segment.phase === "lead") continue;
     const firstWork = segment.phase === "work" && segment.round === 1 && segment.start === (lead?.end || 0);
     const lastRound = segment.phase === "work" && segment.rounds > 1 && segment.round === segment.rounds;
+    const previous = program.segments[program.segments.indexOf(segment) - 1];
+    const covered = previous?.label === "Switch";
+    const say = segment.phase === "rest" && segment.label === "Switch"
+      ? "switch"
+      : segment.switchTo && segment.round > 1 && !covered
+        ? `switch, ${segment.switchTo}`
+        : firstWork ? "go" : lastRound ? "last round" : segment.phase === "rest" ? "rest" : "";
     cues.push({
       at: segment.start,
       kind: "phase",
       phase: segment.phase,
-      say: firstWork ? "go" : lastRound ? "last round" : segment.phase === "rest" ? "rest" : "",
+      say,
     });
     if (segment.end - segment.start > 5) {
       for (const value of [3, 2, 1]) cues.push({ at: segment.end - value, kind: "tick", value: String(value) });
@@ -174,6 +202,12 @@ export function resultScore(config, elapsed, rounds, reps) {
   if (config.mode === "amrap") return { score: `${rounds}+${reps}`, scoreType: "rounds" };
   if (config.mode === "stopwatch" || config.mode === "fortime") return { score: formatClock(workElapsed), scoreType: "time" };
   return { score: formatClock(workElapsed), scoreType: "time" };
+}
+
+function partnerAt(config, round) {
+  const names = Array.isArray(config?.partners) ? config.partners.filter(Boolean) : [];
+  if (!names.length || !config?.switchCue) return "";
+  return names[(Math.max(1, round) - 1) % names.length];
 }
 
 function clamp(value, min, max) {
