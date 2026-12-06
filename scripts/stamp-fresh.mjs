@@ -16,7 +16,7 @@ const manifest = {
   ],
 };
 
-const worker = `const CACHE = "macro-tracker-v4";
+const worker = `const CACHE = "macro-tracker-v5";
 
 function scopeUrl(path) {
   return new URL(path, self.registration.scope).href;

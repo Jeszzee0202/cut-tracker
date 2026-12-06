@@ -130,6 +130,9 @@ main { padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); }
 .wod-builder { display: flex; flex-direction: column; gap: 12px; }
 .whiteboard { border-color: rgba(198, 245, 49, 0.4); }
 .wod-title { margin: 0; font-style: italic; text-transform: uppercase; font-size: 34px; line-height: 0.95; }
+.daily-wod { display: flex; flex-direction: column; gap: 8px; }
+.daily-wod .wod-title { font-size: 28px; }
+.daily-wod p { margin: 0; }
 .wod-format { color: var(--orange); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
 .wod-block { display: flex; flex-direction: column; gap: 6px; }
 .wod-move { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }

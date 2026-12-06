@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Donut, StackedBar } from "../components/Charts.jsx";
+import { DailyWod } from "../components/DailyWod.jsx";
 import { WorkoutCard } from "../components/WorkoutCard.jsx";
 import { useCut } from "../context.js";
 import {
@@ -137,6 +138,8 @@ export function Today() {
         </div>
         <button type="button" className="icon-btn" aria-label="Next day" disabled={isToday} onClick={() => setDate(addDays(date, 1))}>›</button>
       </div>
+
+      <DailyWod date={date} />
 
       <div className="seg" role="group" aria-label="Day type">
         <button type="button" className={day.type === "training" ? "on training" : ""} onClick={() => commit({ type: "set-type", date, dayType: "training" })}>Training</button>

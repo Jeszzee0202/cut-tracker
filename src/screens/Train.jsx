@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { DailyWod } from "../components/DailyWod.jsx";
 import { GymTimer, logTimerWorkout } from "../components/GymTimer.jsx";
 import { WodBuilder } from "../components/WodBuilder.jsx";
 import { WorkoutCard } from "../components/WorkoutCard.jsx";
@@ -55,6 +56,7 @@ export function Train() {
           <p>{workouts.length} workouts · {seed.dateStart ? `${formatPretty(seed.dateStart)} – ${formatPretty(seed.dateEnd)}` : "No history yet"}</p>
         </div>
       </header>
+      <DailyWod date={today} />
       <div className="seg quad">
         <button type="button" className={panel === "log" ? "on training" : ""} onClick={() => setPanel("log")}>Log</button>
         <button type="button" className={panel === "build" ? "on training" : ""} onClick={() => setPanel("build")}>Build</button>

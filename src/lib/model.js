@@ -187,6 +187,10 @@ function sanitizeSettings(input) {
       : settings.profile?.sex === "female" ? "female" : "male",
     wodTier: ["beginner", "intermediate", "rx"].includes(settings.wodTier) ? settings.wodTier : "intermediate",
     timerPresets: sanitizeTimerPresets(settings.timerPresets),
+    dailyLocation: String(settings.dailyLocation || "").slice(0, 40),
+    dailyReminder: Boolean(settings.dailyReminder),
+    dailyReminded: /^\d{4}-\d{2}-\d{2}$/.test(settings.dailyReminded || "") ? settings.dailyReminded : "",
+    dailyRolls: sanitizeRolls(settings.dailyRolls),
   };
   if (FRESH) next.profile = sanitizeProfile(settings.profile, base.profile);
   return next;
@@ -210,6 +214,16 @@ function sanitizeProfile(input, fallback) {
     goalWeightLb: cleanNumber(source.goalWeightLb, 80, 500, base.goalWeightLb || 160),
     rateLb: goal === "maintain" ? 0 : cleanNumber(source.rateLb, 0.1, 2, base.rateLb || 0.5),
   };
+}
+
+function sanitizeRolls(input) {
+  if (!input || typeof input !== "object") return {};
+  const rolls = {};
+  for (const [date, value] of Object.entries(input)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    rolls[date] = Math.round(cleanNumber(value, 0, 30, 0));
+  }
+  return rolls;
 }
 
 function sanitizeTimerPresets(input) {
@@ -747,6 +761,12 @@ export function reducer(state, action) {
   switch (action.type) {
     case "set-type":
       return updateDay(state, action.date, (day) => ({ ...day, type: action.dayType === "rest" ? "rest" : "training", typeLock: true }));
+    case "suggest-type":
+      return updateDay(state, action.date, (day) => (
+        day.typeLock || day.type === (action.dayType === "rest" ? "rest" : "training")
+          ? day
+          : { ...day, type: action.dayType === "rest" ? "rest" : "training", typeLock: false }
+      ));
     case "set-weight": {
       const weight = action.weight == null ? null : cleanNumber(action.weight, 50, 700, null);
       return updateDay(state, action.date, (day) => ({
