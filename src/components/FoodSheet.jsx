@@ -46,8 +46,8 @@ export function LookupAdd({ meal, onSave, onClose }) {
 
   useEffect(() => {
     const needle = query.trim();
+    setRemote({ usda: [], off: [], error: "" });
     if (needle.length < 2) {
-      setRemote({ usda: [], off: [], error: "" });
       setSearching(false);
       return undefined;
     }
@@ -59,12 +59,15 @@ export function LookupAdd({ meal, onSave, onClose }) {
         searchOff(needle, controller.signal),
       ]).then(([usda, off]) => {
         if (controller.signal.aborted) return;
-        const failed = [usda, off].filter((item) => item.status === "rejected");
-        setRemote({
-          usda: usda.status === "fulfilled" ? usda.value : [],
-          off: off.status === "fulfilled" ? off.value : [],
-          error: failed.length === 2 ? "USDA and Open Food Facts are offline. Local foods still work." : "",
-        });
+        const usdaFoods = usda.status === "fulfilled" ? usda.value : [];
+        const offFoods = off.status === "fulfilled" ? off.value : [];
+        const usdaFailed = usda.status === "rejected";
+        const offFailed = off.status === "rejected";
+        let error = "";
+        if (usdaFailed && offFailed) error = "USDA and Open Food Facts are offline. Local foods still work.";
+        else if (usdaFailed) error = "USDA is busy on the shared key. Local foods and Open Food Facts still work.";
+        else if (offFailed) error = "Open Food Facts didn't respond. Local foods still work.";
+        setRemote({ usda: usdaFoods, off: offFoods, error });
         setSearching(false);
       });
     }, 350);
@@ -376,7 +379,7 @@ async function searchUsda(query, apiKey, signal) {
   if (!response.ok) throw new Error("usda");
   const data = await response.json();
   const localIds = new Set(LOCAL_FOODS.map((food) => food.fdcId));
-  return (data.foods || []).filter((food) => !localIds.has(food.fdcId)).map(usdaFood).filter(Boolean);
+  return (data.foods || []).filter((food) => !localIds.has(food.fdcId)).map(usdaFood).filter((food) => food && matchesQuery(food.name, query));
 }
 
 async function searchOff(query, signal) {
@@ -387,7 +390,13 @@ async function searchOff(query, signal) {
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error("off");
   const data = await response.json();
-  return (data.products || []).map(offFood).filter(Boolean);
+  return (data.products || []).map(offFood).filter((food) => food && matchesQuery(food.name, query));
+}
+
+function matchesQuery(name, query) {
+  const words = query.toLowerCase().split(/\s+/).filter((word) => word.length > 2);
+  const hay = name.toLowerCase();
+  return words.some((word) => hay.includes(word));
 }
 
 async function fetchOffProduct(code) {
