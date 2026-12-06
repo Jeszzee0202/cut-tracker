@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { GymTimer, logTimerWorkout } from "../components/GymTimer.jsx";
 import { WodBuilder } from "../components/WodBuilder.jsx";
 import { WorkoutCard } from "../components/WorkoutCard.jsx";
 import { useCut } from "../context.js";
@@ -54,12 +55,13 @@ export function Train() {
           <p>{workouts.length} workouts · {seed.dateStart ? `${formatPretty(seed.dateStart)} – ${formatPretty(seed.dateEnd)}` : "No history yet"}</p>
         </div>
       </header>
-      <div className="seg thirds">
+      <div className="seg quad">
         <button type="button" className={panel === "log" ? "on training" : ""} onClick={() => setPanel("log")}>Log</button>
         <button type="button" className={panel === "build" ? "on training" : ""} onClick={() => setPanel("build")}>Build</button>
+        <button type="button" className={panel === "timers" ? "on training" : ""} onClick={() => setPanel("timers")}>Timers</button>
         <button type="button" className={panel === "prs" ? "on rest" : ""} onClick={() => setPanel("prs")}>PRs</button>
       </div>
-      {panel === "build" ? <WodBuilder /> : panel === "log" ? (
+      {panel === "timers" ? <GymTimer onLog={(result) => logTimerWorkout(commit, today, result, state.settings.wodTier)} /> : panel === "build" ? <WodBuilder /> : panel === "log" ? (
         <>
           <div className="action-row">
             <button type="button" className="btn primary" onClick={() => openWorkout(today)}>Log workout</button>

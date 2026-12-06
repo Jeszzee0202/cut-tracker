@@ -82,6 +82,39 @@ main { padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); }
 
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #0c1424; border: 1px solid var(--line); border-radius: 16px; }
 .seg.thirds { grid-template-columns: 1fr 1fr 1fr; }
+.seg.quad { grid-template-columns: repeat(4, 1fr); }
+.seg.quad button { font-size: 11px; letter-spacing: 0.04em; padding: 0 2px; }
+.gym-overlay {
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column;
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background: #070c18;
+}
+.gym-overlay.work { background: #160d08; }
+.gym-overlay.rest { background: #07141a; }
+.gym-overlay.lead { background: #141208; }
+.gym-overlay.final { background: #121a08; }
+.gym-overlay.flash { background: #2a0d12; }
+.gym-main { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.gym-face { border: 0; background: transparent; color: inherit; width: 100%; padding: 8px 0; }
+.gym-digits { font-size: clamp(84px, 30vw, 168px); line-height: 0.85; text-align: center; letter-spacing: -0.04em; }
+.gym-overlay.work .gym-digits { color: #ff7a1a; }
+.gym-overlay.rest .gym-digits { color: #22d3ee; }
+.gym-overlay.lead .gym-digits { color: #ffd23f; }
+.gym-overlay.done .gym-digits { color: #f4f7fb; }
+.gym-overlay.final .gym-digits { color: #c6f531; }
+.gym-overlay.flash .gym-digits { color: #ff5a6a; }
+.gym-phase, .gym-round, .gym-next { text-align: center; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.gym-round { color: var(--muted); }
+.gym-count { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.gym-count strong { font-size: 42px; }
+.gym-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gym-controls.is-locked .btn:not(:last-child) { opacity: 0.35; }
+.timer-setup { display: flex; flex-direction: column; gap: 12px; }
+@media (orientation: landscape) {
+  .gym-overlay { flex-direction: row; align-items: center; gap: 18px; }
+  .gym-digits { font-size: clamp(72px, 28vh, 180px); }
+  .gym-controls { width: min(280px, 34vw); }
+}
 .steps { display: flex; gap: 6px; }
 .steps i { flex: 1; height: 4px; border-radius: 99px; background: rgba(154, 176, 208, 0.2); }
 .steps i.on { background: var(--orange); }

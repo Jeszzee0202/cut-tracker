@@ -186,6 +186,7 @@ function sanitizeSettings(input) {
       ? settings.wodSex
       : settings.profile?.sex === "female" ? "female" : "male",
     wodTier: ["beginner", "intermediate", "rx"].includes(settings.wodTier) ? settings.wodTier : "intermediate",
+    timerPresets: sanitizeTimerPresets(settings.timerPresets),
   };
   if (FRESH) next.profile = sanitizeProfile(settings.profile, base.profile);
   return next;
@@ -209,6 +210,33 @@ function sanitizeProfile(input, fallback) {
     goalWeightLb: cleanNumber(source.goalWeightLb, 80, 500, base.goalWeightLb || 160),
     rateLb: goal === "maintain" ? 0 : cleanNumber(source.rateLb, 0.1, 2, base.rateLb || 0.5),
   };
+}
+
+function sanitizeTimerPresets(input) {
+  if (!Array.isArray(input)) return [];
+  const modes = new Set(["fortime", "amrap", "emom", "tabata", "intervals", "countdown", "stopwatch", "rest"]);
+  return input.slice(0, 20).map((item) => {
+    if (!item || !modes.has(item.mode)) return null;
+    const name = String(item.name || "Timer").trim().slice(0, 40);
+    if (!name) return null;
+    return {
+      id: String(item.id || uid()),
+      name,
+      mode: item.mode,
+      leadIn: Math.round(cleanNumber(item.leadIn, 0, 60, 10)),
+      voice: item.voice !== false,
+      cap: Math.round(cleanNumber(item.cap, 0, 86400, 60)),
+      every: Math.round(cleanNumber(item.every, 5, 1800, 60)),
+      rounds: Math.round(cleanNumber(item.rounds, 1, 200, 8)),
+      work: Math.round(cleanNumber(item.work, 1, 3600, 20)),
+      rest: Math.round(cleanNumber(item.rest, 0, 3600, 10)),
+      blocks: Array.isArray(item.blocks) ? item.blocks.slice(0, 8).map((block) => ({
+        work: Math.round(cleanNumber(block?.work, 1, 3600, 60)),
+        rest: Math.round(cleanNumber(block?.rest, 0, 3600, 0)),
+        rounds: Math.round(cleanNumber(block?.rounds, 1, 100, 1)),
+      })) : [],
+    };
+  }).filter(Boolean);
 }
 
 function sanitizeLifts(input) {

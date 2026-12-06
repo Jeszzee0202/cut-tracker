@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCut } from "../context.js";
 import { JESSE_ATHLETE } from "../data/jesse-athlete.js";
 import seed from "../data/seed.js";
 import { FRESH, todayISO, uid } from "../lib/model.js";
+import { GymTimer } from "./GymTimer.jsx";
+import { presetFromWod } from "../lib/gym-timer.js";
 import { generateWod, recentTextFromState } from "../lib/wod/generate.js";
 import { LIFT_FIELDS, resolveLifts } from "../lib/wod/lifts.js";
 import { BAG_WEIGHTS, BALL_WEIGHTS, DB_WEIGHTS, ENV_LABELS, GEAR_LABELS, KB_WEIGHTS, LOCATION_PRESETS, RUN_COURSES, cloneGear } from "../lib/wod/locations.js";
@@ -46,9 +48,9 @@ export function WodBuilder() {
   const [tier, setTier] = useState(state.settings.wodTier || "intermediate");
   const [locks, setLocks] = useState({});
   const [placeName, setPlaceName] = useState("");
-  const [timing, setTiming] = useState(false);
+  const [clock, setClock] = useState(null);
   const [logging, setLogging] = useState(false);
-  const audioRef = useRef(null);
+  const [suggested, setSuggested] = useState("");
   const gearKey = JSON.stringify(equipment);
   const athlete = useMemo(() => ({
     sex: state.settings.wodSex || state.settings.profile?.sex || JESSE_ATHLETE?.sex || "male",
@@ -135,12 +137,8 @@ export function WodBuilder() {
     }
   }
 
-  function startTimer() {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (Ctx && !audioRef.current) audioRef.current = new Ctx();
-    audioRef.current?.resume?.();
-    beep(audioRef.current, 660, 0.12);
-    setTiming(true);
+  function startTimer(autoStart) {
+    setClock({ autoStart });
   }
 
   function logWorkout(score, scaling) {
@@ -170,7 +168,7 @@ export function WodBuilder() {
       },
     }, `Logged ${wod.title}`);
     setLogging(false);
-    setTiming(false);
+    setClock(null);
   }
 
   return (
@@ -261,15 +259,23 @@ export function WodBuilder() {
         <button type="button" className={partner ? "on rest" : ""} onClick={() => setPartner(true)}>Partner</button>
       </div>
       <button type="button" className="btn primary wide" onClick={() => setSeedNum((value) => value + 1)}>Shuffle</button>
-      {wod.error ? <p className="empty">{wod.error}</p> : <WodCard wod={wod} tier={tier} setTier={setTier} locks={locks} onLock={toggleLock} onStart={startTimer} onLog={() => setLogging(true)} onCopy={copyText} onShare={shareImage} />}
+      {wod.error ? <p className="empty">{wod.error}</p> : <WodCard wod={wod} tier={tier} setTier={setTier} locks={locks} onLock={toggleLock} onStart={() => startTimer(true)} onTimers={() => startTimer(false)} onLog={() => setLogging(true)} onCopy={copyText} onShare={shareImage} />}
       <LiftHint lifts={athlete.lifts} />
-      {timing && !wod.error ? <WodTimer wod={wod} tier={tier} audio={audioRef.current} onClose={() => setTiming(false)} onLog={() => setLogging(true)} /> : null}
-      {logging && !wod.error ? <LogSheet type={type} tier={tier} onClose={() => setLogging(false)} onSave={logWorkout} /> : null}
+      {clock && !wod.error ? (
+        <GymTimer
+          overlay
+          initial={presetFromWod(wod, tier)}
+          autoStart={clock.autoStart}
+          onClose={() => setClock(null)}
+          onLog={(result) => { setSuggested(result.score); setLogging(true); }}
+        />
+      ) : null}
+      {logging && !wod.error ? <LogSheet type={type} tier={tier} initialScore={suggested} onClose={() => setLogging(false)} onSave={logWorkout} /> : null}
     </div>
   );
 }
 
-function WodCard({ wod, tier, setTier, locks, onLock, onStart, onLog, onCopy, onShare }) {
+function WodCard({ wod, tier, setTier, locks, onLock, onStart, onTimers, onLog, onCopy, onShare }) {
   return (
     <section className="card whiteboard">
       <div className="card-title">Whiteboard</div>
@@ -310,6 +316,7 @@ function WodCard({ wod, tier, setTier, locks, onLock, onStart, onLog, onCopy, on
       </div>
       <div className="action-row">
         <button type="button" className="btn primary" onClick={onStart}>Start</button>
+        <button type="button" className="btn ghost" onClick={onTimers}>Timers</button>
         <button type="button" className="btn ghost" onClick={onLog}>Log result</button>
       </div>
       <div className="action-row">
@@ -326,8 +333,8 @@ function LiftHint({ lifts }) {
   return <p className="fine">Using {named.join(" · ")}.</p>;
 }
 
-function LogSheet({ type, tier, onClose, onSave }) {
-  const [score, setScore] = useState("");
+function LogSheet({ type, tier, initialScore = "", onClose, onSave }) {
+  const [score, setScore] = useState(initialScore);
   const [scaling, setScaling] = useState(tier || "intermediate");
   const placeholder = type === "amrap" ? "7+12" : type === "fortime" || type === "chipper" ? "14:32" : "Done";
   return (
@@ -353,83 +360,6 @@ function LogSheet({ type, tier, onClose, onSave }) {
       </div>
     </div>
   );
-}
-
-function WodTimer({ wod, tier, audio, onClose, onLog }) {
-  const minutes = wod.caps?.[tier] || wod.metconMinutes;
-  const length = wod.timer === "intervals"
-    ? (wod.interval.work + wod.interval.rest) * wod.interval.rounds
-    : minutes * 60;
-  const [running, setRunning] = useState(true);
-  const [elapsed, setElapsed] = useState(0);
-  const started = useRef(Date.now());
-  const offset = useRef(0);
-  const lastMark = useRef(0);
-
-  useEffect(() => {
-    let lock;
-    navigator.wakeLock?.request?.("screen").then((value) => { lock = value; }).catch(() => {});
-    return () => { lock?.release?.(); };
-  }, []);
-
-  useEffect(() => {
-    if (!running) return undefined;
-    const id = setInterval(() => {
-      const next = offset.current + (Date.now() - started.current) / 1000;
-      setElapsed(next);
-      const mark = markAt(wod, next, length);
-      if (mark !== lastMark.current) {
-        lastMark.current = mark;
-        beep(audio, mark < 0 ? 520 : 880, 0.15);
-      }
-    }, 200);
-    return () => clearInterval(id);
-  }, [running, audio, wod]);
-
-  const done = elapsed >= length;
-  const left = Math.max(0, length - elapsed);
-  const show = wod.timer === "fortime" ? elapsed : left;
-  const minute = Math.min(wod.movements.length - 1, Math.floor(elapsed / 60));
-  const phase = phaseAt(wod, elapsed);
-
-  function pause() {
-    if (running) {
-      offset.current += (Date.now() - started.current) / 1000;
-      setRunning(false);
-    } else {
-      started.current = Date.now();
-      setRunning(true);
-    }
-  }
-
-  return (
-    <div className="import-overlay timer-screen">
-      <div className="import-screen">
-        <header className="page-head">
-          <div>
-            <h1>{wod.timer === "fortime" ? "For time" : wod.timer === "emom" ? "EMOM" : wod.timer === "intervals" ? "Intervals" : "AMRAP"}</h1>
-            <p>{wod.title}</p>
-          </div>
-          <button type="button" className="text-btn" onClick={onClose}>Close</button>
-        </header>
-        <p className="timer-digits display">{formatClock(show)}</p>
-        {done ? <p className="wod-format">Time.</p> : null}
-        {wod.timer === "emom" && wod.movements[minute] ? <p className="wod-format">{wod.movements[minute % wod.movements.length].name}</p> : null}
-        {phase ? <p className="wod-format">{phase}</p> : null}
-        <button type="button" className="btn primary wide" onClick={pause}>{running ? "Pause" : "Resume"}</button>
-        <button type="button" className="btn ghost wide" onClick={onLog}>Log result</button>
-      </div>
-    </div>
-  );
-}
-
-function markAt(wod, elapsed, length) {
-  if (wod.timer === "emom") return Math.floor(elapsed / 60);
-  if (wod.timer === "intervals") {
-    const span = wod.interval.work + wod.interval.rest;
-    return Math.floor(elapsed / span) * 2 + (elapsed % span >= wod.interval.work ? 1 : 0);
-  }
-  return elapsed >= length ? -1 : 0;
 }
 
 function tierLabel(tier) {
@@ -502,33 +432,6 @@ function NumberWeights({ label, note, options, owned, onChange }) {
   );
 }
 
-function phaseAt(wod, elapsed) {
-  if (wod.timer !== "intervals") return "";
-  const span = wod.interval.work + wod.interval.rest;
-  const into = elapsed % span;
-  const round = Math.min(wod.interval.rounds, Math.floor(elapsed / span) + 1);
-  return into < wod.interval.work ? `Round ${round} · work` : `Round ${round} · rest`;
-}
-
-function formatClock(seconds) {
-  const safe = Math.max(0, Math.floor(seconds));
-  const mins = Math.floor(safe / 60);
-  const secs = safe % 60;
-  return `${mins}:${String(secs).padStart(2, "0")}`;
-}
-
 function formatSeconds(seconds) {
   return seconds >= 60 ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` : `:${String(seconds).padStart(2, "0")}`;
-}
-
-function beep(audio, freq, seconds) {
-  if (!audio) return;
-  const osc = audio.createOscillator();
-  const gain = audio.createGain();
-  osc.frequency.value = freq;
-  gain.gain.value = 0.08;
-  osc.connect(gain);
-  gain.connect(audio.destination);
-  osc.start();
-  osc.stop(audio.currentTime + seconds);
 }
