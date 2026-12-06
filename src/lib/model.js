@@ -4,7 +4,7 @@ import { APP_ID, APP_NAME, FRESH, STORAGE_KEY } from "./brand.js";
 import { productDefaults } from "./product-defaults.js";
 import { fromLb, weightSuffix } from "./units.js";
 import { LIFT_FIELDS } from "./wod/lifts.js";
-import { GEAR_KEYS, emptyGear } from "./wod/locations.js";
+import { cloneGear } from "./wod/locations.js";
 
 export { APP_NAME, FRESH, PRESETS, SOURCES, STORAGE_KEY, WORKOUT_TYPES };
 
@@ -182,6 +182,10 @@ function sanitizeSettings(input) {
       : [],
     lifts: sanitizeLifts(settings.lifts),
     wodLocations: sanitizeLocations(settings.wodLocations),
+    wodSex: settings.wodSex === "female" || settings.wodSex === "male"
+      ? settings.wodSex
+      : settings.profile?.sex === "female" ? "female" : "male",
+    wodTier: ["beginner", "intermediate", "rx"].includes(settings.wodTier) ? settings.wodTier : "intermediate",
   };
   if (FRESH) next.profile = sanitizeProfile(settings.profile, base.profile);
   return next;
@@ -224,17 +228,8 @@ function sanitizeLocations(input) {
   return input.slice(0, 12).map((place) => {
     const name = String(place?.name || "").trim();
     if (!name) return null;
-    const equipment = emptyGear();
-    for (const key of GEAR_KEYS) equipment[key] = Boolean(place.equipment?.[key]);
-    equipment.dumbbellWeights = cleanWeightList(place.equipment?.dumbbellWeights);
-    equipment.kettlebellWeights = cleanWeightList(place.equipment?.kettlebellWeights);
-    return { id: String(place.id || uid()), name: name.slice(0, 40), equipment };
+    return { id: String(place.id || uid()), name: name.slice(0, 40), equipment: cloneGear(place.equipment) };
   }).filter(Boolean);
-}
-
-function cleanWeightList(values) {
-  if (!Array.isArray(values)) return [];
-  return values.map((value) => Math.round(cleanNumber(value, 1, 200, 0))).filter((value) => value > 0).slice(0, 12);
 }
 
 function sanitizeFood(food) {
@@ -271,7 +266,7 @@ function sanitizeWorkout(workout) {
   const title = String(workout.title || "").trim().slice(0, 140);
   const description = String(workout.description || "").slice(0, 8000);
   if (!title && !description) return null;
-  const scaling = workout.scaling === "rx" || workout.scaling === "scaled" ? workout.scaling : null;
+  const scaling = ["rx", "intermediate", "beginner", "scaled"].includes(workout.scaling) ? workout.scaling : null;
   const rpe = workout.rpe == null || workout.rpe === "" ? null : Math.round(cleanNumber(workout.rpe, 1, 10, 1));
   return {
     id: String(workout.id || uid()),

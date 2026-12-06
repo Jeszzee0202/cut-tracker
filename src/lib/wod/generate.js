@@ -1,5 +1,6 @@
 import { addDays } from "../model.js";
-import { buildStrength, round5 } from "./lifts.js";
+import { round5 } from "./lifts.js";
+import { closestOwned } from "./locations.js";
 import { MOVEMENTS, gearAllows, movementById } from "./movements.js";
 
 const STRENGTH_LIFTS = [
@@ -84,8 +85,13 @@ export function generateWod(options) {
   const scheme = schemeFor(type, metconMinutes, movements.length);
   if (scheme) {
     movements.forEach((movement) => {
-      movement.line = `${scheme}${movement.line.slice(movement.detail.length)}`;
+      if (movement.measure !== "reps") return;
+      for (const tier of TIERS) {
+        movement.tiers[tier].detail = scheme;
+        movement.tiers[tier].text = tierText(scheme, movement.tiers[tier]);
+      }
       movement.detail = scheme;
+      movement.line = movement.tiers.intermediate.text;
     });
   }
   const strength = includeStrength ? chooseStrength(focus, equipment, athlete, intensity, rng, used) : null;
@@ -94,7 +100,12 @@ export function generateWod(options) {
   const wod = {
     title,
     format,
-    cap: capLabel(type, metconMinutes),
+    cap: capLabel(metconMinutes),
+    caps: {
+      beginner: tierMinutes(metconMinutes, "beginner"),
+      intermediate: metconMinutes,
+      rx: tierMinutes(metconMinutes, "rx"),
+    },
     minutes,
     metconMinutes,
     type,
@@ -105,7 +116,7 @@ export function generateWod(options) {
     strength,
     partnerNote: options.partner ? partnerNote(type) : "",
     stimulus: stimulusFor(type, focus, intensity),
-    loadNote: loadNote(athlete),
+    loadNote: "Loads use weights from this location. A tier with only one dumbbell or kettlebell changes the reps instead.",
     warmup: warmupFor(movements, equipment, strength),
   };
   wod.text = wodToText(wod);
@@ -114,15 +125,21 @@ export function generateWod(options) {
 
 export function wodToText(wod) {
   const lines = [wod.title, wod.format];
-  if (wod.cap) lines.push(`Cap ${wod.cap}`);
+  if (wod.caps) lines.push(`Caps · Beginner ${wod.caps.beginner}:00 · Intermediate ${wod.caps.intermediate}:00 · RX ${wod.caps.rx}:00`);
   if (wod.partnerNote) lines.push(wod.partnerNote);
   if (wod.strength) {
-    lines.push("", "Strength", wod.strength.line);
+    lines.push("", "Strength");
+    for (const tier of TIERS) lines.push(`${TIER_LABEL[tier]}: ${wod.strength.tiers[tier].line}`);
+    if (wod.strength.jesse) lines.push(`Jesse: ${wod.strength.jesse}`);
     if (wod.strength.build) lines.push(wod.strength.build);
   }
   lines.push("", "Workout");
   if (wod.interval) lines.push(`${wod.interval.rounds} rounds · ${clock(wod.interval.work)} work / ${clock(wod.interval.rest)} rest`);
-  for (const movement of wod.movements) lines.push(movement.line);
+  for (const movement of wod.movements) {
+    lines.push(movement.name);
+    for (const tier of TIERS) lines.push(`  ${TIER_LABEL[tier]}: ${movement.tiers[tier].text}`);
+    if (movement.jesse) lines.push(`  Jesse: ${movement.jesse}`);
+  }
   lines.push("", wod.stimulus);
   if (wod.loadNote) lines.push(wod.loadNote);
   if (wod.warmup?.length) {
@@ -131,6 +148,9 @@ export function wodToText(wod) {
   }
   return lines.filter((line) => line != null).join("\n");
 }
+
+const TIERS = ["beginner", "intermediate", "rx"];
+const TIER_LABEL = { beginner: "Beginner", intermediate: "Intermediate", rx: "RX" };
 
 function wantsStrength(type, minutes, focus, equipment) {
   if (type === "hyrox" || type === "intervals" || focus === "hyrox") return false;
@@ -235,28 +255,50 @@ function pairPenalty(movement, last, prev) {
 }
 
 function describe(movement, type, intensity, minutes, athlete, equipment, locked) {
-  const names = namesFor(movement, athlete, intensity);
-  const amount = amountFor(movement, type, intensity, minutes);
+  const amount = amountFor(movement, type, intensity, minutes, equipment);
   const percentReps = type === "fortime" || type === "chipper" ? amount.reps * 2 : amount.reps;
-  const loads = loadsFor(movement, athlete, intensity, percentReps, equipment);
-  const scaledAmount = movement.id === "double-under" && /single/i.test(names.scaled) ? `${amount.reps * 2} singles` : "";
-  const loadWord = loads?.personal ? "Yours" : "Scaled";
-  const loadText = loads ? `RX ${loads.rxLabel} · ${loadWord} ${loads.scaledLabel}` : "";
-  const nameText = names.rx === names.scaled ? "" : `RX ${names.rx} · Scaled ${names.scaled}`;
-  const line = `${amount.label} ${names.rx}${loadText ? ` — ${loadText}` : nameText ? ` — ${nameText}` : ""}${scaledAmount ? ` (${scaledAmount})` : ""}`;
+  const loads = loadsFor(movement, athlete, percentReps, equipment);
+  const singleWeight = loads?.sameWeight === true;
+  const tiers = {};
+  for (const tier of TIERS) {
+    const factor = singleWeight ? (tier === "beginner" ? 0.55 : tier === "rx" ? 1 : 0.75) : (tier === "beginner" ? 0.7 : tier === "rx" ? 1.15 : 1);
+    const reps = scaleAmount(amount, factor);
+    const version = versionName(movement, tier, equipment);
+    const load = loads ? loads[tier] : "";
+    const tempo = singleWeight && tier === "beginner" ? " · 3-second lower" : singleWeight && tier === "intermediate" ? " · steady" : "";
+    const piece = { name: version, detail: reps.label, load, note: tempo.replace(" · ", "") };
+    piece.text = tierText(reps.label, piece);
+    tiers[tier] = piece;
+  }
+  const jesse = jesseLine(movement, athlete, percentReps, equipment);
   return {
     id: movement.id,
-    name: names.rx,
-    detail: amount.label,
-    line,
+    name: movement.name,
+    detail: tiers.intermediate.detail,
+    line: tiers.intermediate.text,
+    tiers,
+    jesse,
+    measure: movement.measure,
     locked,
-    rx: names.rx,
-    scaled: names.scaled,
-    loads,
     grip: movement.grip || 0,
     pattern: movement.pattern,
     cat: movement.cat,
   };
+}
+
+function tierText(detail, piece) {
+  return `${detail ? `${detail} ` : ""}${piece.name}${piece.load ? ` · ${piece.load}` : ""}${piece.note ? ` · ${piece.note}` : ""}`;
+}
+
+function scaleAmount(amount, factor) {
+  if (amount.kind === "hold") return { label: amount.label, reps: amount.reps };
+  const reps = Math.max(amount.kind === "cals" ? 6 : 4, Math.round(amount.reps * factor));
+  if (amount.kind === "meters") {
+    const meters = Math.max(20, Math.round(reps / 10) * 10);
+    return { label: `${meters} m`, reps: meters };
+  }
+  if (amount.kind === "cals") return { label: `${reps} cal`, reps };
+  return { label: String(reps), reps };
 }
 
 function namesFor(movement, athlete, intensity) {
@@ -269,64 +311,125 @@ function namesFor(movement, athlete, intensity) {
   return { rx: movement.name, scaled };
 }
 
-function amountFor(movement, type, intensity, minutes) {
+const VERSIONS = {
+  "pull-up": { rx: "Pull-ups", intermediate: "Jumping or banded pull-ups", beginner: "Ring rows" },
+  c2b: { rx: "Chest-to-bar pull-ups", intermediate: "Pull-ups", beginner: "Jumping pull-ups" },
+  t2b: { rx: "Toes-to-bar", intermediate: "Knees-to-elbows", beginner: "Knee raises" },
+  hspu: { rx: "Handstand push-ups", intermediate: "Pike push-ups on a box", beginner: "Partial wall walks" },
+  "wall-walk": { rx: "Wall walks", intermediate: "Partial wall walks", beginner: "Wall-facing holds" },
+  "double-under": { rx: "Double-unders", intermediate: "Single-unders, 2 for each double-under", beginner: "Single-unders" },
+  "box-jump": { rx: "Box jumps", intermediate: "Box jumps, step down", beginner: "Box step-ups" },
+  "muscle-up": { rx: "Muscle-ups", intermediate: "Pull-ups", beginner: "Jumping pull-ups" },
+  "rope-climb": { rx: "Rope climbs", intermediate: "Rope pull-ups", beginner: "Ring rows" },
+  "push-up": { rx: "Hand-release push-ups", intermediate: "Push-ups", beginner: "Knee push-ups" },
+  ghd: { rx: "GHD sit-ups", intermediate: "Sit-ups", beginner: "Sit-ups" },
+  "ring-dip": { rx: "Ring dips", intermediate: "Ring dips, feet on the floor", beginner: "Bench dips" },
+  "wall-sit": { rx: "Wall sit, 45 sec", intermediate: "Wall sit, 30 sec", beginner: "Wall sit, 20 sec" },
+};
+
+const DB_TARGETS = { m: { rx: 50, intermediate: 35, beginner: 20 }, f: { rx: 35, intermediate: 25, beginner: 15 } };
+const KB_TARGETS = { m: { rx: 53, intermediate: 35, beginner: 26 }, f: { rx: 35, intermediate: 26, beginner: 18 } };
+const BALL_TARGETS = { m: { rx: 20, intermediate: 14, beginner: 10 }, f: { rx: 14, intermediate: 10, beginner: 8 } };
+const BAG_TARGETS = { m: { rx: 100, intermediate: 80, beginner: 50 }, f: { rx: 80, intermediate: 60, beginner: 40 } };
+
+function versionName(movement, tier, equipment) {
+  const table = VERSIONS[movement.id];
+  let name = table?.[tier] || movement.name;
+  if (movement.id === "pull-up" && tier === "beginner" && !equipment?.rings) name = equipment?.bands ? "Banded pull-aparts" : "Superman pulls";
+  if (movement.id === "hspu" && tier === "intermediate" && !equipment?.box) name = "Pike push-ups";
+  if (movement.id === "rope-climb" && tier === "beginner" && !equipment?.rings) name = "Floor pull-ups";
+  if (movement.id === "double-under" && tier === "intermediate") name = "Single-unders, 2 for each double-under";
+  return name;
+}
+
+function amountFor(movement, type, intensity, minutes, equipment) {
   const bump = intensity === "easy" ? 0.85 : intensity === "hard" ? 1.15 : 1;
+  if (movement.id === "run") return runAmount(equipment, bump);
+  if (movement.id === "wall-sit") return { label: "", reps: 30, kind: "hold" };
   if (movement.measure === "meters") {
     const base = type === "chipper" ? Math.round(movement.reps * 1.6) : movement.reps;
     const meters = Math.max(20, Math.round((base * bump) / 10) * 10);
-    return { label: `${meters} m`, reps: meters };
+    return { label: `${meters} m`, reps: meters, kind: "meters" };
   }
   if (movement.measure === "cals") {
     const cals = Math.max(8, Math.round(movement.reps * bump));
-    return { label: `${cals} cal`, reps: cals };
+    return { label: `${cals} cal`, reps: cals, kind: "cals" };
   }
   let reps = Math.max(4, Math.round(movement.reps * bump));
   if (type === "chipper") reps = Math.round(reps * (minutes >= 30 ? 4 : 3));
   if (type === "emom") reps = Math.max(4, Math.round(reps * 0.7));
   if (type === "intervals") reps = Math.max(6, Math.round(reps * 0.8));
-  return { label: String(reps), reps };
+  return { label: String(reps), reps, kind: "reps" };
 }
 
-function loadsFor(movement, athlete, intensity, reps, equipment) {
-  if (movement.implement === "db" || movement.implement === "kb") {
-    return implementLoad(movement, athlete, equipment);
+function runAmount(equipment, bump) {
+  const course = equipment?.runCourse || "400";
+  if (course === "out") {
+    const leg = Math.max(80, Math.round(150 * bump));
+    return { label: `${leg} m out and back`, reps: leg * 2, kind: "meters" };
   }
-  if (movement.implement === "wallball") {
-    const sex = athlete?.sex === "female" ? "f" : "m";
-    return {
-      rxLabel: sex === "f" ? "14 lb" : "20 lb",
-      scaledLabel: sex === "f" ? "10 lb" : "14 lb",
-    };
+  const loop = Number(course) || 400;
+  return { label: loop === 200 ? "200 m loop" : "400 m loop", reps: loop, kind: "meters" };
+}
+
+function loadsFor(movement, athlete, reps, equipment) {
+  const sex = athlete?.sex === "female" ? "f" : "m";
+  if (movement.implement === "db" || movement.implement === "kb" || movement.altGear) {
+    return implementLoads(movement, sex, equipment);
   }
+  if (movement.implement === "wallball") return numberLoads(equipment.wallballs, BALL_TARGETS[sex]);
+  if (movement.id === "sandbag") return numberLoads(equipment.sandbags, BAG_TARGETS[sex]);
   if (!movement.rx) return null;
-  const sex = athlete?.sex === "female" ? "f" : "m";
-  const rx = movement.rx[sex];
-  const oneRm = movement.lift ? athlete?.lifts?.[movement.lift] : null;
-  let scaled = movement.scaled[sex];
-  let personal = false;
-  if (oneRm) {
-    scaled = round5(oneRm * metconPercent(reps, intensity));
-    personal = true;
-  }
-  return { rxLabel: `${rx} lb`, scaledLabel: `${scaled} lb`, personal };
-}
-
-function implementLoad(movement, athlete, equipment) {
-  const db = equipment?.dumbbell && equipment.dumbbellWeights?.length ? equipment.dumbbellWeights : [];
-  const kb = equipment?.kettlebell && equipment.kettlebellWeights?.length ? equipment.kettlebellWeights : [];
-  const useDb = movement.implement === "db" && db.length ? db : kb;
-  if (!useDb.length) return null;
-  const sex = athlete?.sex === "female" ? "f" : "m";
-  const rxTarget = movement.implement === "kb" ? (sex === "f" ? 35 : 53) : (sex === "f" ? 35 : 50);
-  const scaledTarget = movement.implement === "kb" ? (athlete?.kbScaled || (sex === "f" ? 26 : 35)) : (athlete?.dbScaled || (sex === "f" ? 20 : 35));
+  const targets = {
+    rx: movement.rx[sex],
+    intermediate: movement.scaled[sex],
+    beginner: round5(movement.scaled[sex] * 0.75),
+  };
+  const max = equipment?.barbellMax;
+  const fitted = {};
+  for (const tier of TIERS) fitted[tier] = max ? Math.min(targets[tier], round5(max)) : targets[tier];
+  const same = fitted.rx === fitted.intermediate && fitted.intermediate === fitted.beginner;
   return {
-    rxLabel: `${nearest(useDb, rxTarget)} lb`,
-    scaledLabel: `${nearest(useDb, scaledTarget)} lb`,
+    rx: `${fitted.rx} lb`,
+    intermediate: `${fitted.intermediate} lb`,
+    beginner: `${fitted.beginner} lb${same ? "" : ""}`,
+    sameWeight: same,
   };
 }
 
-function nearest(weights, target) {
-  return [...weights].sort((a, b) => Math.abs(a - target) - Math.abs(b - target) || a - b)[0];
+function implementLoads(movement, sex, equipment) {
+  const table = movement.implement === "kb" ? KB_TARGETS[sex] : DB_TARGETS[sex];
+  const primary = movement.implement === "kb" ? equipment.kettlebells : equipment.dumbbells;
+  const alt = movement.implement === "kb" ? equipment.dumbbells : equipment.kettlebells;
+  const owned = primary?.length ? primary : alt;
+  if (!owned?.length) return null;
+  const pairOnly = Boolean(movement.needsPair);
+  const picked = {};
+  for (const tier of TIERS) {
+    const found = closestOwned(owned, table[tier], pairOnly);
+    picked[tier] = found ? `${found.lb} lb${found.pair ? " pair" : " single"}` : "";
+  }
+  const weights = TIERS.map((tier) => picked[tier]);
+  return { ...picked, sameWeight: new Set(weights).size === 1 };
+}
+
+function numberLoads(owned, targets) {
+  if (!owned?.length) return null;
+  const picked = {};
+  for (const tier of TIERS) {
+    const weight = owned.slice().sort((a, b) => Math.abs(a - targets[tier]) - Math.abs(b - targets[tier]) || a - b)[0];
+    picked[tier] = `${weight} lb`;
+  }
+  return { ...picked, sameWeight: new Set(Object.values(picked)).size === 1 };
+}
+
+function jesseLine(movement, athlete, reps, equipment) {
+  if (!athlete?.jesse || !movement.lift) return "";
+  const oneRm = athlete.lifts?.[movement.lift];
+  if (!oneRm) return "";
+  let load = round5(oneRm * metconPercent(reps, "moderate"));
+  if (equipment?.barbellMax) load = Math.min(load, round5(equipment.barbellMax));
+  return `${load} lb · ${Math.round(metconPercent(reps, "moderate") * 100)}% of ${oneRm}`;
 }
 
 function metconPercent(reps, intensity) {
@@ -347,14 +450,39 @@ function chooseStrength(focus, equipment, athlete, intensity, rng, used) {
   const lifts = STRENGTH_LIFTS.filter((lift) => lift.needs.every((key) => equipment?.[key]) && (lift.focus.includes(focus) || focus === "full"));
   const pool = lifts.length ? lifts : STRENGTH_LIFTS.filter((lift) => lift.needs.every((key) => equipment?.[key]));
   if (!pool.length) {
-    if (equipment?.kettlebell || equipment?.dumbbell) {
-      return { name: "Goblet squat", line: "Goblet squat — 4 x 8, a weight you could do for 12", build: "Two lighter sets first." };
+    const owned = equipment?.kettlebells?.length ? equipment.kettlebells : equipment?.dumbbells;
+    if (owned?.length) {
+      const bell = closestOwned(owned, athlete?.sex === "female" ? 25 : 35);
+      const line = `Goblet squat — 4 x 8 @ ${bell.lb} lb${bell.pair ? "" : " single"}`;
+      return { name: "Goblet squat", tiers: { beginner: { line }, intermediate: { line }, rx: { line } }, jesse: "", build: "Two lighter sets first." };
     }
     return null;
   }
   const fresh = pool.filter((lift) => !used.has(liftKeyToMovement(lift.id)));
   const choice = (fresh.length ? fresh : pool)[Math.floor(rng() * (fresh.length ? fresh.length : pool.length))];
-  return buildStrength(choice, intensity, athlete?.lifts?.[choice.id]);
+  const oneRm = athlete?.lifts?.[choice.id];
+  const schemes = {
+    beginner: { sets: 4, reps: 8, pct: 0.65 },
+    intermediate: { sets: 5, reps: 3, pct: 0.8 },
+    rx: { sets: 5, reps: 2, pct: 0.85 },
+  };
+  const tiers = {};
+  for (const tier of TIERS) {
+    const scheme = schemes[tier];
+    if (!oneRm) {
+      tiers[tier] = { line: `${choice.name} — ${scheme.sets} x ${scheme.reps}, leave ${tier === "beginner" ? 4 : 2} reps in reserve` };
+    } else {
+      let load = round5(oneRm * scheme.pct);
+      if (equipment?.barbellMax) load = Math.min(load, round5(equipment.barbellMax));
+      tiers[tier] = { line: `${choice.name} — ${scheme.sets} x ${scheme.reps} @ ${load} lb (${Math.round(scheme.pct * 100)}%)` };
+    }
+  }
+  return {
+    name: choice.name,
+    tiers,
+    jesse: athlete?.jesse && oneRm ? `${round5(Math.min(oneRm * 0.8, equipment?.barbellMax || oneRm))} lb · 5 x 3 at 80% of ${oneRm}` : "",
+    build: oneRm ? `Build up: ${[0.5, 0.65, 0.75].map((pct) => `${round5(oneRm * pct)} x ${pct < 0.6 ? 5 : 3}`).join(", ")}` : "",
+  };
 }
 
 function liftKeyToMovement(id) {
@@ -379,9 +507,14 @@ function formatLine(type, metconMinutes, strength, minutes) {
   return names[type] || `Workout · ${metconMinutes} min`;
 }
 
-function capLabel(type, minutes) {
-  if (type === "amrap" || type === "emom" || type === "intervals") return `${minutes}:00`;
+function capLabel(minutes) {
   return `${minutes}:00`;
+}
+
+function tierMinutes(base, tier) {
+  if (tier === "beginner") return Math.max(base, Math.round(base * 1.2));
+  if (tier === "rx") return Math.max(8, Math.round(base * 0.85));
+  return base;
 }
 
 function timerKind(type) {
@@ -437,7 +570,7 @@ function loadNote(athlete) {
 function warmupFor(movements, equipment, strength) {
   const easy = equipment?.rower ? "3 min easy row" : equipment?.bike ? "3 min easy bike" : equipment?.run ? "3 min easy jog" : "2 min easy step-touch or jump rope";
   const prep = ["10 air squats", "8 inchworms", "10 scap push-ups"];
-  if (movements.some((movement) => /pull|toes|knees/i.test(`${movement.name} ${movement.scaled}`))) prep.push("5 dead hangs or scap pulls");
+  if (movements.some((movement) => /pull|toes|knee/i.test(`${movement.name} ${movement.tiers?.beginner?.name || ""}`))) prep.push("5 dead hangs or scap pulls");
   const items = [easy, `2 rounds: ${prep.slice(0, 3).join(", ")}`];
   if (strength?.load) items.push("Then the build-up sets on the bar.");
   else if (equipment?.barbell && movements.some((movement) => movement.loads)) items.push("2 sets of 5 with the empty bar on the barbell movement.");

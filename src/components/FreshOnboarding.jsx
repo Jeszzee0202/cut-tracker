@@ -44,6 +44,8 @@ export function FreshOnboarding({ onDone }) {
         training: plan.training,
         rest: plan.rest,
         profile: { ...profile, name: profile.name.trim(), goalWeightLb: roundLb(profile.goalWeightLb), weightLb: roundLb(profile.weightLb) },
+        wodSex: profile.sex,
+        wodTier: "intermediate",
       },
       weighIn: { date: todayISO(), weight: roundLb(profile.weightLb) },
     });

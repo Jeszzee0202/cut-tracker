@@ -1,15 +1,20 @@
+import { hasGear } from "./locations.js";
+
 export const MOVEMENTS = [
   { id: "run", name: "Run", cat: "mono", pattern: "engine", grip: 0, gear: ["run"], focus: ["full", "lower", "engine", "hyrox"], measure: "meters", reps: 400 },
   { id: "row", name: "Row", cat: "mono", pattern: "engine", grip: 1, gear: ["rower"], focus: ["full", "engine", "hyrox"], measure: "cals", reps: 15, lift: null },
   { id: "ski", name: "Ski erg", cat: "mono", pattern: "engine", grip: 1, gear: ["ski"], focus: ["full", "engine", "upper", "hyrox"], measure: "cals", reps: 12 },
   { id: "bike", name: "Assault or Echo bike", cat: "mono", pattern: "engine", grip: 0, gear: ["bike"], focus: ["full", "engine", "hyrox"], measure: "cals", reps: 12 },
   { id: "double-under", name: "Double-unders", cat: "gym", pattern: "engine", grip: 0, gear: ["jumprope"], focus: ["full", "engine", "gymnastics"], measure: "reps", reps: 40, scale: { easy: "Single-unders", moderate: "Single-unders", hard: "Double-unders" } },
-  { id: "burpee", name: "Burpees", cat: "gym", pattern: "engine", grip: 0, gear: [], focus: ["full", "engine", "gymnastics", "hyrox"], measure: "reps", reps: 10 },
-  { id: "air-squat", name: "Air squats", cat: "gym", pattern: "squat", grip: 0, gear: [], focus: ["full", "lower", "gymnastics"], measure: "reps", reps: 20 },
-  { id: "push-up", name: "Push-ups", cat: "gym", pattern: "press", grip: 0, gear: [], focus: ["full", "upper", "gymnastics"], measure: "reps", reps: 12, scale: { easy: "Knee push-ups", moderate: "Push-ups", hard: "Hand-release push-ups" } },
-  { id: "lunge", name: "Walking lunges", cat: "gym", pattern: "squat", grip: 0, gear: [], focus: ["full", "lower", "hyrox"], measure: "reps", reps: 16 },
-  { id: "sit-up", name: "Sit-ups", cat: "gym", pattern: "core", grip: 0, gear: [], focus: ["full", "gymnastics"], measure: "reps", reps: 15 },
-  { id: "mountain-climber", name: "Mountain climbers", cat: "gym", pattern: "engine", grip: 0, gear: [], focus: ["full", "engine", "gymnastics"], measure: "reps", reps: 20 },
+  { id: "burpee", name: "Burpees", cat: "gym", pattern: "engine", grip: 0, gear: [], needsFloor: true, focus: ["full", "engine", "gymnastics", "hyrox"], measure: "reps", reps: 10 },
+  { id: "jumping-jack", name: "Jumping jacks", cat: "mono", pattern: "engine", grip: 0, gear: [], needsFloor: true, focus: ["full", "engine"], measure: "reps", reps: 30 },
+  { id: "high-knees", name: "High knees", cat: "mono", pattern: "engine", grip: 0, gear: [], needsFloor: true, focus: ["full", "engine"], measure: "reps", reps: 30 },
+  { id: "air-squat", name: "Air squats", cat: "gym", pattern: "squat", grip: 0, gear: [], needsFloor: true, focus: ["full", "lower", "gymnastics"], measure: "reps", reps: 20 },
+  { id: "push-up", name: "Push-ups", cat: "gym", pattern: "press", grip: 0, gear: [], needsFloor: true, focus: ["full", "upper", "gymnastics"], measure: "reps", reps: 12 },
+  { id: "lunge", name: "Walking lunges", cat: "gym", pattern: "squat", grip: 0, gear: [], needsFloor: true, focus: ["full", "lower", "hyrox"], measure: "reps", reps: 16 },
+  { id: "sit-up", name: "Sit-ups", cat: "gym", pattern: "core", grip: 0, gear: [], needsFloor: true, focus: ["full", "gymnastics"], measure: "reps", reps: 15 },
+  { id: "mountain-climber", name: "Mountain climbers", cat: "gym", pattern: "engine", grip: 0, gear: [], needsFloor: true, focus: ["full", "engine", "gymnastics"], measure: "reps", reps: 20 },
+  { id: "wall-sit", name: "Wall sits", cat: "gym", pattern: "squat", grip: 0, gear: [], needsWall: true, focus: ["lower", "gymnastics"], measure: "reps", reps: 1 },
   { id: "pull-up", name: "Pull-ups", cat: "gym", pattern: "pull", grip: 2, gear: ["pullup"], focus: ["full", "upper", "gymnastics"], measure: "reps", reps: 8, scale: { easy: "Ring rows", moderate: "Jumping pull-ups", hard: "Pull-ups" } },
   { id: "t2b", name: "Toes-to-bar", cat: "gym", pattern: "core", grip: 2, gear: ["pullup"], focus: ["full", "gymnastics", "upper"], measure: "reps", reps: 8, scale: { easy: "Knee raises", moderate: "Knees-to-elbows", hard: "Toes-to-bar" } },
   { id: "c2b", name: "Chest-to-bar pull-ups", cat: "gym", pattern: "pull", grip: 2, gear: ["pullup"], focus: ["upper", "gymnastics"], measure: "reps", reps: 6, scale: { easy: "Jumping pull-ups", moderate: "Pull-ups", hard: "Chest-to-bar" } },
@@ -43,7 +48,7 @@ export const MOVEMENTS = [
   { id: "db-thruster", name: "Dumbbell thrusters", cat: "wl", pattern: "squat", grip: 1, gear: ["dumbbell"], focus: ["full", "lower"], measure: "reps", reps: 10, implement: "db" },
   { id: "devil-press", name: "Devil presses", cat: "wl", pattern: "engine", grip: 1, gear: ["dumbbell"], focus: ["full", "engine"], measure: "reps", reps: 8, implement: "db" },
   { id: "goblet-squat", name: "Goblet squats", cat: "wl", pattern: "squat", grip: 1, gear: ["kettlebell"], focus: ["lower", "full"], measure: "reps", reps: 12, implement: "kb", altGear: ["dumbbell"] },
-  { id: "farmer", name: "Farmers carries", cat: "wl", pattern: "carry", grip: 2, gear: ["dumbbell"], focus: ["full", "hyrox", "engine"], measure: "meters", reps: 40, implement: "db", altGear: ["kettlebell"] },
+  { id: "farmer", name: "Farmers carries", cat: "wl", pattern: "carry", grip: 2, gear: ["dumbbell"], focus: ["full", "hyrox", "engine"], measure: "meters", reps: 40, implement: "db", altGear: ["kettlebell"], needsPair: true },
   { id: "db-lunge", name: "Front-rack dumbbell lunges", cat: "wl", pattern: "squat", grip: 1, gear: ["dumbbell"], focus: ["lower", "hyrox"], measure: "reps", reps: 12, implement: "db" },
   { id: "sandbag", name: "Sandbag cleans", cat: "wl", pattern: "hinge", grip: 2, gear: ["sandbag"], focus: ["full", "hyrox", "lower"], measure: "reps", reps: 8 },
   { id: "sled-push", name: "Sled pushes", cat: "wl", pattern: "engine", grip: 0, gear: ["sled"], focus: ["lower", "hyrox", "engine"], measure: "meters", reps: 20 },
@@ -57,10 +62,18 @@ export function movementById(id) {
 }
 
 export function gearAllows(movement, equipment) {
-  if (!movement) return false;
-  if (movement.needsWall && !(equipment?.pullup || (equipment?.run && (equipment?.box || equipment?.barbell)))) return false;
+  if (!movement || !equipment) return false;
+  if (movement.needsWall && !equipment.wall) return false;
+  if (movement.needsFloor && !equipment.floor) return false;
+  if (movement.needsPair) {
+    const dbPair = equipment.dumbbells?.some((item) => item.pair);
+    const kbPair = equipment.kettlebells?.some((item) => item.pair);
+    const wantsDb = movement.implement !== "kb";
+    if (wantsDb && !dbPair && !(movement.altGear && kbPair)) return false;
+    if (!wantsDb && !kbPair && !(movement.altGear && dbPair)) return false;
+  }
   const needs = movement.gear || [];
   if (needs.length === 0) return true;
-  if (needs.every((key) => equipment?.[key])) return true;
-  return needs.length === 1 && Boolean(movement.altGear?.some((key) => equipment?.[key]));
+  if (needs.every((key) => hasGear(equipment, key))) return true;
+  return needs.length === 1 && Boolean(movement.altGear?.some((key) => hasGear(equipment, key)));
 }

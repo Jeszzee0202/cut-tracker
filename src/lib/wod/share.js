@@ -1,4 +1,4 @@
-export async function downloadWodPng(wod) {
+export async function downloadWodPng(wod, tier = "intermediate") {
   await document.fonts?.ready;
   const width = 1080;
   const pad = 64;
@@ -31,13 +31,17 @@ function layout(ctx, wod, inner) {
   add(wod.format, "700 36px Poppins, sans-serif", "#ff7a1a", 8);
   if (wod.cap) add(`CAP ${wod.cap}`, "700 28px Poppins, sans-serif", "#22d3ee", 28);
   if (wod.partnerNote) add(wod.partnerNote, "600 30px Poppins, sans-serif", "#f4f7fb", 20);
-  if (wod.strength) {
+  if (wod.strength?.tiers) {
     add("STRENGTH", "700 26px Poppins, sans-serif", "#ffd23f", 10);
-    add(wod.strength.line, "600 32px Poppins, sans-serif", "#f4f7fb", 8);
+    add(wod.strength.tiers[tier].line, "600 32px Poppins, sans-serif", "#f4f7fb", 8);
+    if (wod.strength.jesse) add(`Jesse · ${wod.strength.jesse}`, "500 28px Poppins, sans-serif", "#c6f531", 8);
     if (wod.strength.build) add(wod.strength.build, "500 28px Poppins, sans-serif", "#8b95a8", 24);
   }
   add("WORKOUT", "700 26px Poppins, sans-serif", "#c6f531", 12);
-  wod.movements.forEach((movement) => add(movement.line, "600 34px Poppins, sans-serif", "#f4f7fb", 14));
+  wod.movements.forEach((movement) => {
+    add(movement.tiers?.[tier]?.text || movement.line, "600 34px Poppins, sans-serif", "#f4f7fb", 8);
+    if (movement.jesse) add(`Jesse · ${movement.jesse}`, "500 28px Poppins, sans-serif", "#c6f531", 14);
+  });
   add(wod.stimulus, "500 28px Poppins, sans-serif", "#8b95a8", 12);
   if (wod.loadNote) add(wod.loadNote, "500 26px Poppins, sans-serif", "#8b95a8", 20);
   add("WARM-UP", "700 26px Poppins, sans-serif", "#22d3ee", 10);

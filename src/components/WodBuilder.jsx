@@ -5,7 +5,7 @@ import seed from "../data/seed.js";
 import { FRESH, todayISO, uid } from "../lib/model.js";
 import { generateWod, recentTextFromState } from "../lib/wod/generate.js";
 import { LIFT_FIELDS, resolveLifts } from "../lib/wod/lifts.js";
-import { DB_WEIGHTS, GEAR_LABELS, KB_WEIGHTS, LOCATION_PRESETS, cloneGear } from "../lib/wod/locations.js";
+import { BAG_WEIGHTS, BALL_WEIGHTS, DB_WEIGHTS, ENV_LABELS, GEAR_LABELS, KB_WEIGHTS, LOCATION_PRESETS, RUN_COURSES, cloneGear } from "../lib/wod/locations.js";
 import { downloadWodPng } from "../lib/wod/share.js";
 
 const TIMES = [10, 20, 30, 45, 60];
@@ -43,6 +43,7 @@ export function WodBuilder() {
   const [intensity, setIntensity] = useState("moderate");
   const [partner, setPartner] = useState(false);
   const [seedNum, setSeedNum] = useState(1);
+  const [tier, setTier] = useState(state.settings.wodTier || "intermediate");
   const [locks, setLocks] = useState({});
   const [placeName, setPlaceName] = useState("");
   const [timing, setTiming] = useState(false);
@@ -50,7 +51,8 @@ export function WodBuilder() {
   const audioRef = useRef(null);
   const gearKey = JSON.stringify(equipment);
   const athlete = useMemo(() => ({
-    sex: state.settings.profile?.sex || JESSE_ATHLETE?.sex || "male",
+    sex: state.settings.wodSex || state.settings.profile?.sex || JESSE_ATHLETE?.sex || "male",
+    jesse: !FRESH,
     lifts: resolveLifts(state.settings, JESSE_ATHLETE, seed),
     gymnastics: JESSE_ATHLETE?.gymnastics || {},
     dbScaled: JESSE_ATHLETE?.dbScaled,
@@ -75,19 +77,14 @@ export function WodBuilder() {
     setPresetId("custom");
     setEquipment((current) => {
       const next = { ...current, [key]: !current[key] };
-      if (key === "dumbbell" && next.dumbbell && !next.dumbbellWeights.length) next.dumbbellWeights = [20, 35, 50];
-      if (key === "kettlebell" && next.kettlebell && !next.kettlebellWeights.length) next.kettlebellWeights = [35, 53];
+      if (key === "barbell" && next.barbell && !next.barbellMax) next.barbellMax = 300;
       return next;
     });
   }
 
-  function toggleWeight(kind, weight) {
+  function setOwned(field, next) {
     setPresetId("custom");
-    const field = kind === "db" ? "dumbbellWeights" : "kettlebellWeights";
-    setEquipment((current) => {
-      const has = current[field].includes(weight);
-      return { ...current, [field]: has ? current[field].filter((item) => item !== weight) : [...current[field], weight].sort((a, b) => a - b) };
-    });
+    setEquipment((current) => ({ ...current, [field]: next }));
   }
 
   function savePlace() {
@@ -131,7 +128,7 @@ export function WodBuilder() {
 
   async function shareImage() {
     try {
-      await downloadWodPng(wod);
+      await downloadWodPng(wod, tier);
       notify("Image saved");
     } catch {
       notify("Couldn't save the image.");
@@ -163,7 +160,7 @@ export function WodBuilder() {
         description: wod.text,
         score: clean.slice(0, 40),
         scoreType: /^\d+\+\d+/.test(clean) ? "rounds" : /^\d+:\d{2}/.test(clean) ? "time" : "other",
-        scaling: scaling === "none" ? null : scaling,
+        scaling,
         notes: "",
         sets: [],
         durationMin: minutes,
@@ -188,28 +185,37 @@ export function WodBuilder() {
         </div>
       </div>
       <div className="field">
+        <span>Place</span>
+        <div className="chips">
+          {ENV_LABELS.map(([key, label]) => (
+            <button type="button" key={key} className={equipment[key] ? "chip on" : "chip"} onClick={() => toggleGear(key)}>{label}</button>
+          ))}
+        </div>
+        {equipment.run ? (
+          <div className="chips">
+            {RUN_COURSES.map(([id, label]) => (
+              <button type="button" key={id} className={equipment.runCourse === id ? "chip on" : "chip"} onClick={() => setOwned("runCourse", id)}>{label}</button>
+            ))}
+          </div>
+        ) : <p className="fine">No run: the generator uses a rower, bike, or ski, or else burpees, jumping jacks, or high knees.</p>}
+      </div>
+      <div className="field">
         <span>Equipment</span>
         <div className="chips">
           {GEAR_LABELS.map(([key, label]) => (
             <button type="button" key={key} className={equipment[key] ? "chip on" : "chip"} onClick={() => toggleGear(key)}>{label}</button>
           ))}
         </div>
-        {equipment.dumbbell ? (
-          <div className="chips">
-            <span>DB pairs</span>
-            {DB_WEIGHTS.map((weight) => (
-              <button type="button" key={weight} className={equipment.dumbbellWeights.includes(weight) ? "chip on" : "chip"} onClick={() => toggleWeight("db", weight)}>{weight}</button>
-            ))}
-          </div>
+        {equipment.barbell ? (
+          <label className="field">
+            <span>Max load on the bar, lb</span>
+            <input inputMode="numeric" value={equipment.barbellMax ?? ""} onChange={(event) => setOwned("barbellMax", event.target.value ? Number(event.target.value) : null)} />
+          </label>
         ) : null}
-        {equipment.kettlebell ? (
-          <div className="chips">
-            <span>KB</span>
-            {KB_WEIGHTS.map((weight) => (
-              <button type="button" key={weight} className={equipment.kettlebellWeights.includes(weight) ? "chip on" : "chip"} onClick={() => toggleWeight("kb", weight)}>{weight}</button>
-            ))}
-          </div>
-        ) : null}
+        <OwnedWeights label="Dumbbells" hint="Tap once for a pair, again for a single, again to remove." options={DB_WEIGHTS} owned={equipment.dumbbells} onChange={(next) => setOwned("dumbbells", next)} />
+        <OwnedWeights label="Kettlebells" hint="Same as dumbbells. A single 53 and a pair of 35s can both be saved." options={KB_WEIGHTS} owned={equipment.kettlebells} onChange={(next) => setOwned("kettlebells", next)} />
+        <NumberWeights label="Wall balls" note={equipment.wall ? "" : "Wall balls also need a wall."} options={BALL_WEIGHTS} owned={equipment.wallballs} onChange={(next) => setOwned("wallballs", next)} />
+        <NumberWeights label="Sandbags" options={BAG_WEIGHTS} owned={equipment.sandbags} onChange={(next) => setOwned("sandbags", next)} />
         <div className="action-row">
           <input value={placeName} placeholder="My garage" aria-label="Custom location name" onChange={(event) => setPlaceName(event.target.value)} />
           <button type="button" className="btn ghost" onClick={savePlace}>Save location</button>
@@ -255,26 +261,32 @@ export function WodBuilder() {
         <button type="button" className={partner ? "on rest" : ""} onClick={() => setPartner(true)}>Partner</button>
       </div>
       <button type="button" className="btn primary wide" onClick={() => setSeedNum((value) => value + 1)}>Shuffle</button>
-      {wod.error ? <p className="empty">{wod.error}</p> : <WodCard wod={wod} locks={locks} onLock={toggleLock} onStart={startTimer} onLog={() => setLogging(true)} onCopy={copyText} onShare={shareImage} />}
+      {wod.error ? <p className="empty">{wod.error}</p> : <WodCard wod={wod} tier={tier} setTier={setTier} locks={locks} onLock={toggleLock} onStart={startTimer} onLog={() => setLogging(true)} onCopy={copyText} onShare={shareImage} />}
       <LiftHint lifts={athlete.lifts} />
-      {timing && !wod.error ? <WodTimer wod={wod} audio={audioRef.current} onClose={() => setTiming(false)} onLog={() => setLogging(true)} /> : null}
-      {logging && !wod.error ? <LogSheet type={type} onClose={() => setLogging(false)} onSave={logWorkout} /> : null}
+      {timing && !wod.error ? <WodTimer wod={wod} tier={tier} audio={audioRef.current} onClose={() => setTiming(false)} onLog={() => setLogging(true)} /> : null}
+      {logging && !wod.error ? <LogSheet type={type} tier={tier} onClose={() => setLogging(false)} onSave={logWorkout} /> : null}
     </div>
   );
 }
 
-function WodCard({ wod, locks, onLock, onStart, onLog, onCopy, onShare }) {
+function WodCard({ wod, tier, setTier, locks, onLock, onStart, onLog, onCopy, onShare }) {
   return (
     <section className="card whiteboard">
       <div className="card-title">Whiteboard</div>
       <h2 className="wod-title display">{wod.title}</h2>
       <p className="wod-format">{wod.format}</p>
-      {wod.cap ? <p className="fine">Cap {wod.cap}</p> : null}
+      {wod.caps ? <p className="fine">Caps · Beg {wod.caps.beginner}:00 · Int {wod.caps.intermediate}:00 · RX {wod.caps.rx}:00</p> : null}
+      <div className="seg thirds tier-tabs">
+        {[["beginner", "Beginner"], ["intermediate", "Int"], ["rx", "RX"]].map(([id, label]) => (
+          <button type="button" key={id} className={tier === id ? "on training" : ""} onClick={() => setTier(id)}>{label}</button>
+        ))}
+      </div>
       {wod.partnerNote ? <p>{wod.partnerNote}</p> : null}
-      {wod.strength ? (
+      {wod.strength?.tiers ? (
         <div className="wod-block">
-          <div className="stat-label">Strength</div>
-          <p>{wod.strength.line}</p>
+          <div className="stat-label">Strength · {tierLabel(tier)}</div>
+          <p>{wod.strength.tiers[tier].line}</p>
+          {wod.strength.jesse ? <p className="fine">Jesse · {wod.strength.jesse}</p> : null}
           {wod.strength.build ? <p className="fine">{wod.strength.build}</p> : null}
         </div>
       ) : null}
@@ -283,8 +295,8 @@ function WodCard({ wod, locks, onLock, onStart, onLog, onCopy, onShare }) {
         {wod.movements.map((movement, index) => (
           <div className="wod-move" key={`${movement.id}-${index}`}>
             <div>
-              <strong>{movement.detail} {movement.name}</strong>
-              <p className="fine">{movement.loads ? `RX ${movement.loads.rxLabel} · ${movement.loads.personal ? "Yours" : "Scaled"} ${movement.loads.scaledLabel}` : movement.rx === movement.scaled ? "" : `RX ${movement.rx} · Scaled ${movement.scaled}`}</p>
+              <strong>{movement.tiers[tier].text}</strong>
+              {movement.jesse ? <p className="fine">Jesse · {movement.jesse}</p> : null}
             </div>
             <button type="button" className={locks[index] ? "chip on" : "chip"} onClick={() => onLock(index)}>{locks[index] ? "Locked" : "Lock"}</button>
           </div>
@@ -314,9 +326,9 @@ function LiftHint({ lifts }) {
   return <p className="fine">Using {named.join(" · ")}.</p>;
 }
 
-function LogSheet({ type, onClose, onSave }) {
+function LogSheet({ type, tier, onClose, onSave }) {
   const [score, setScore] = useState("");
-  const [scaling, setScaling] = useState("scaled");
+  const [scaling, setScaling] = useState(tier || "intermediate");
   const placeholder = type === "amrap" ? "7+12" : type === "fortime" || type === "chipper" ? "14:32" : "Done";
   return (
     <div className="import-overlay">
@@ -333,7 +345,7 @@ function LogSheet({ type, onClose, onSave }) {
           <input value={score} placeholder={placeholder} onChange={(event) => setScore(event.target.value)} />
         </label>
         <div className="seg thirds">
-          {[["rx", "RX"], ["scaled", "Scaled"], ["none", "None"]].map(([id, label]) => (
+          {[["beginner", "Beginner"], ["intermediate", "Int"], ["rx", "RX"]].map(([id, label]) => (
             <button type="button" key={id} className={scaling === id ? "on training" : ""} onClick={() => setScaling(id)}>{label}</button>
           ))}
         </div>
@@ -343,10 +355,11 @@ function LogSheet({ type, onClose, onSave }) {
   );
 }
 
-function WodTimer({ wod, audio, onClose, onLog }) {
+function WodTimer({ wod, tier, audio, onClose, onLog }) {
+  const minutes = wod.caps?.[tier] || wod.metconMinutes;
   const length = wod.timer === "intervals"
     ? (wod.interval.work + wod.interval.rest) * wod.interval.rounds
-    : wod.metconMinutes * 60;
+    : minutes * 60;
   const [running, setRunning] = useState(true);
   const [elapsed, setElapsed] = useState(0);
   const started = useRef(Date.now());
@@ -364,7 +377,7 @@ function WodTimer({ wod, audio, onClose, onLog }) {
     const id = setInterval(() => {
       const next = offset.current + (Date.now() - started.current) / 1000;
       setElapsed(next);
-      const mark = markAt(wod, next);
+      const mark = markAt(wod, next, length);
       if (mark !== lastMark.current) {
         lastMark.current = mark;
         beep(audio, mark < 0 ? 520 : 880, 0.15);
@@ -410,14 +423,83 @@ function WodTimer({ wod, audio, onClose, onLog }) {
   );
 }
 
-function markAt(wod, elapsed) {
+function markAt(wod, elapsed, length) {
   if (wod.timer === "emom") return Math.floor(elapsed / 60);
   if (wod.timer === "intervals") {
     const span = wod.interval.work + wod.interval.rest;
     return Math.floor(elapsed / span) * 2 + (elapsed % span >= wod.interval.work ? 1 : 0);
   }
-  const cap = wod.metconMinutes * 60;
-  return elapsed >= cap ? -1 : 0;
+  return elapsed >= length ? -1 : 0;
+}
+
+function tierLabel(tier) {
+  return tier === "beginner" ? "Beginner" : tier === "rx" ? "RX" : "Intermediate";
+}
+
+function OwnedWeights({ label, hint, options, owned, onChange }) {
+  const [custom, setCustom] = useState("");
+  function cycle(lb) {
+    const current = owned.find((item) => item.lb === lb);
+    const next = !current ? [...owned, { lb, pair: true }]
+      : current.pair ? owned.map((item) => item.lb === lb ? { ...item, pair: false } : item)
+      : owned.filter((item) => item.lb !== lb);
+    onChange(next.sort((a, b) => a.lb - b.lb));
+  }
+  function addCustom() {
+    const lb = Math.round(Number(custom));
+    if (!lb || lb < 1 || lb > 300) return;
+    if (owned.some((item) => item.lb === lb)) return;
+    onChange([...owned, { lb, pair: true }].sort((a, b) => a.lb - b.lb));
+    setCustom("");
+  }
+  return (
+    <div className="field">
+      <span>{label}</span>
+      <div className="chips">
+        {options.map((lb) => {
+          const item = owned.find((entry) => entry.lb === lb);
+          const text = !item
+            ? (lb === 70 && label.startsWith("Dumb") ? "70+" : String(lb))
+            : item.pair ? `${lb} pair` : `${lb} single`;
+          return <button type="button" key={lb} className={item ? "chip on" : "chip"} onClick={() => cycle(lb)}>{text}</button>;
+        })}
+        {owned.filter((item) => !options.includes(item.lb)).map((item) => (
+          <button type="button" key={item.lb} className="chip on" onClick={() => cycle(item.lb)}>{item.pair ? `${item.lb} pair` : `${item.lb} single`}</button>
+        ))}
+      </div>
+      <div className="action-row">
+        <input inputMode="numeric" value={custom} placeholder="Custom lb" aria-label={`Custom ${label} weight`} onChange={(event) => setCustom(event.target.value)} />
+        <button type="button" className="btn ghost" onClick={addCustom}>Add</button>
+      </div>
+      <p className="fine">{hint}</p>
+    </div>
+  );
+}
+
+function NumberWeights({ label, note, options, owned, onChange }) {
+  const [custom, setCustom] = useState("");
+  function toggle(lb) {
+    onChange(owned.includes(lb) ? owned.filter((item) => item !== lb) : [...owned, lb].sort((a, b) => a - b));
+  }
+  return (
+    <div className="field">
+      <span>{label}</span>
+      <div className="chips">
+        {options.map((lb) => (
+          <button type="button" key={lb} className={owned.includes(lb) ? "chip on" : "chip"} onClick={() => toggle(lb)}>{lb}</button>
+        ))}
+      </div>
+      <div className="action-row">
+        <input inputMode="numeric" value={custom} placeholder="Custom lb" aria-label={`Custom ${label} weight`} onChange={(event) => setCustom(event.target.value)} />
+        <button type="button" className="btn ghost" onClick={() => {
+          const lb = Math.round(Number(custom));
+          if (lb > 0 && !owned.includes(lb)) onChange([...owned, lb].sort((a, b) => a - b));
+          setCustom("");
+        }}>Add</button>
+      </div>
+      {note ? <p className="fine">{note}</p> : null}
+    </div>
+  );
 }
 
 function phaseAt(wod, elapsed) {

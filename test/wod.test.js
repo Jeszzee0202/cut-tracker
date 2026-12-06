@@ -29,6 +29,7 @@ test("home equipment never programs a ski or a sled", () => {
     assert.equal(wod.error, undefined);
     assert.ok(wod.movements.every((movement) => movement.id !== "ski" && movement.id !== "sled-push"));
     assert.ok(wod.movements.every((movement) => movement.name && movement.name.length > 2));
+    assert.ok(wod.movements.every((movement) => movement.tiers.beginner.text && movement.tiers.rx.text));
   }
 });
 
@@ -55,7 +56,7 @@ test("travel stays bodyweight and a lock survives shuffle", () => {
   });
   assert.equal(first.movements[0].id, "burpee");
   assert.equal(second.movements[0].id, "burpee");
-  assert.ok(first.movements.every((movement) => !movement.loads));
+  assert.ok(first.movements.every((movement) => !movement.tiers.rx.load));
 });
 
 test("three grip-heavy movements are not programmed in a row", () => {
@@ -91,8 +92,52 @@ test("without a 1RM, thrusters use the standard RX load", () => {
   });
   const thruster = wod.movements.find((movement) => movement.id === "thruster");
   assert.ok(thruster);
-  assert.equal(thruster.loads.rxLabel, "95 lb");
-  assert.equal(thruster.loads.scaledLabel, "65 lb");
+  assert.equal(thruster.tiers.rx.load, "95 lb");
+  assert.equal(thruster.tiers.intermediate.load, "65 lb");
+  assert.equal(thruster.jesse, "");
+});
+
+test("a single owned dumbbell is reused and the reps change", () => {
+  const equipment = cloneGear({
+    ...home,
+    dumbbells: [{ lb: 35, pair: true }],
+    kettlebells: [],
+    barbell: false,
+  });
+  const wod = generateWod({
+    equipment,
+    minutes: 20,
+    type: "amrap",
+    focus: "full",
+    intensity: "moderate",
+    seed: 2,
+    locks: { 0: "db-snatch" },
+    athlete: { lifts: {}, sex: "male" },
+  });
+  const snatch = wod.movements[0];
+  assert.match(snatch.tiers.rx.load, /35 lb/);
+  assert.match(snatch.tiers.beginner.load, /35 lb/);
+  assert.match(snatch.tiers.beginner.text, /3-second lower/);
+});
+
+test("barbell loads stay under the plates on hand, and Jesse gets a percent line", () => {
+  const equipment = cloneGear({ ...home, barbell: true, barbellMax: 95 });
+  const wod = generateWod({
+    equipment,
+    minutes: 20,
+    type: "amrap",
+    focus: "full",
+    intensity: "moderate",
+    seed: 4,
+    locks: { 1: "thruster" },
+    athlete: { ...JESSE_ATHLETE, jesse: true },
+  });
+  const thruster = wod.movements.find((movement) => movement.id === "thruster");
+  for (const tier of ["beginner", "intermediate", "rx"]) {
+    const load = Number.parseInt(thruster.tiers[tier].load, 10);
+    assert.ok(load <= 95);
+  }
+  assert.match(thruster.jesse, /% of 135/);
 });
 
 test("a recent movement is less likely than a fresh one", () => {

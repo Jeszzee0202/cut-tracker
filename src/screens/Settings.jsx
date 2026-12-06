@@ -52,6 +52,7 @@ export function Settings() {
       </header>
 
       {FRESH ? <ProfileSettings /> : null}
+      <TierSettings />
       <LiftSettings />
 
       <section className="card">
@@ -172,6 +173,27 @@ export function Settings() {
       <button type="button" className="btn danger wide" onClick={confirmReset}>Erase data on this phone</button>
       <p className="fine">Nothing here is sent to a server.</p>
     </div>
+  );
+}
+
+function TierSettings() {
+  const { state, commit } = useCut();
+  const sex = state.settings.wodSex || "male";
+  const tier = state.settings.wodTier || "intermediate";
+  return (
+    <section className="card">
+      <div className="card-title">Workout scaling</div>
+      <p className="fine">RX dumbbells are 50/35, kettlebells 53/35, and wall balls 20/14 for men and women. Build a WOD opens on your default tier.</p>
+      <div className="seg">
+        <button type="button" className={sex === "male" ? "on training" : ""} onClick={() => commit({ type: "patch-settings", patch: { wodSex: "male" } })}>Men</button>
+        <button type="button" className={sex === "female" ? "on rest" : ""} onClick={() => commit({ type: "patch-settings", patch: { wodSex: "female" } })}>Women</button>
+      </div>
+      <div className="seg thirds">
+        {[["beginner", "Beginner"], ["intermediate", "Int"], ["rx", "RX"]].map(([id, label]) => (
+          <button type="button" key={id} className={tier === id ? "on training" : ""} onClick={() => commit({ type: "patch-settings", patch: { wodTier: id } })}>{label}</button>
+        ))}
+      </div>
+    </section>
   );
 }
 

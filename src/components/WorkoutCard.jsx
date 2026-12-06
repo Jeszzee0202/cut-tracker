@@ -17,6 +17,8 @@ export function WorkoutCard({ workout, expanded, onToggle, onEdit, onOpenDay }) 
       <div className="wmeta">
         <span className="source-chip" style={{ color: source.color, borderColor: source.color }}>{source.label}</span>
         {workout.scaling === "rx" ? <span className="badge rx">RX</span> : null}
+        {workout.scaling === "intermediate" ? <span className="badge scaled">INT</span> : null}
+        {workout.scaling === "beginner" ? <span className="badge scaled">BEG</span> : null}
         {workout.scaling === "scaled" ? <span className="badge scaled">SCALED</span> : null}
         {workout.durationMin ? <span>{workout.durationMin} min</span> : null}
         {workout.rpe ? <span>RPE {workout.rpe}</span> : null}

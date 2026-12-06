@@ -111,7 +111,7 @@ export function WorkoutForm({ workout, date, onSave, onDelete, onClose }) {
     description: workout?.description || "",
     score: workout?.score || "",
     scoreType: workout?.scoreType || "time",
-    scaling: workout?.scaling || "rx",
+    scaling: workout?.scaling === "scaled" ? "intermediate" : (workout?.scaling || "intermediate"),
     notes: workout?.notes || "",
     durationMin: workout?.durationMin ?? "",
     activeKcal: workout?.activeKcal ?? "",
@@ -216,9 +216,10 @@ export function WorkoutForm({ workout, date, onSave, onDelete, onClose }) {
           ))}
         </div>
         <div className="chips">
+          <Chip active={form.scaling === "beginner"} color="#22d3ee" onClick={() => set({ scaling: "beginner" })}>Beginner</Chip>
+          <Chip active={form.scaling === "intermediate"} color="#ffd23f" onClick={() => set({ scaling: "intermediate" })}>Int</Chip>
           <Chip active={form.scaling === "rx"} color="#c6f531" onClick={() => set({ scaling: "rx" })}>RX</Chip>
-          <Chip active={form.scaling === "scaled"} color="#ffd23f" onClick={() => set({ scaling: "scaled" })}>Scaled</Chip>
-          <Chip active={form.scaling === "none"} onClick={() => set({ scaling: "none" })}>No score type</Chip>
+          <Chip active={form.scaling === "none"} onClick={() => set({ scaling: "none" })}>None</Chip>
         </div>
         <div className="fields-3">
           <label className="field"><span>Minutes</span><input inputMode="decimal" value={form.durationMin} onChange={(event) => set({ durationMin: event.target.value })} placeholder="—" /></label>
