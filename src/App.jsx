@@ -1,5 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from "react";
+import { LookupAdd } from "./components/FoodSheet.jsx";
 import { ConfirmSheet, FoodForm, WorkoutForm } from "./components/Forms.jsx";
+import { ImportScreen, Onboarding } from "./components/ImportScreen.jsx";
 import { CutContext } from "./context.js";
 import seed from "./data/sugarwod.json";
 import { History } from "./screens/History.jsx";
@@ -35,6 +37,7 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const [healthJob, setHealthJob] = useState(null);
   const [healthSummary, setHealthSummary] = useState(null);
+  const [importOpen, setImportOpen] = useState(false);
   const stateRef = useRef(state);
   const toastTimer = useRef(null);
   stateRef.current = state;
@@ -71,38 +74,47 @@ export default function App() {
     });
   }
 
-  function importHealth(file, last90) {
-    const worker = new Worker(new URL("./health-worker.js", import.meta.url), { type: "module" });
-    const since = last90 ? addDays(today, -89) : null;
+  function readHealth(file, last90) {
+    return new Promise((resolve, reject) => {
+      const worker = new Worker(new URL("./health-worker.js", import.meta.url), { type: "module" });
+      const since = last90 ? addDays(today, -89) : null;
+      worker.onmessage = (event) => {
+        const message = event.data;
+        if (message.type === "progress") setHealthJob({ bytes: message.bytes || 0, records: message.records || 0 });
+        if (message.type === "error") {
+          setHealthJob(null);
+          worker.terminate();
+          reject(new Error(message.message));
+        }
+        if (message.type === "done") {
+          setHealthJob(null);
+          worker.terminate();
+          resolve(mergeHealth(stateRef.current, message.payload));
+        }
+      };
+      worker.onerror = () => {
+        setHealthJob(null);
+        worker.terminate();
+        reject(new Error("Couldn't read that health export."));
+      };
+      worker.postMessage({ file, since });
+    });
+  }
+
+  async function importHealth(file, last90) {
     const snapshot = structuredClone(stateRef.current);
-    setHealthJob({ bytes: 0, records: 0 });
     setTab("settings");
-    worker.onmessage = (event) => {
-      const message = event.data;
-      if (message.type === "progress") setHealthJob({ bytes: message.bytes || 0, records: message.records || 0 });
-      if (message.type === "error") {
-        setHealthJob(null);
-        notify(message.message);
-        worker.terminate();
-      }
-      if (message.type === "done") {
-        const result = mergeHealth(stateRef.current, message.payload);
-        dispatch({ type: "replace", state: result.state });
-        setHealthSummary(result.summary);
-        setHealthJob(null);
-        notify(`Imported ${result.summary.workoutsAdded} workouts · ${result.summary.days} days`, () => {
-          dispatch({ type: "replace", state: snapshot });
-          setHealthSummary(null);
-        });
-        worker.terminate();
-      }
-    };
-    worker.onerror = () => {
-      setHealthJob(null);
-      notify("Couldn't read that health export.");
-      worker.terminate();
-    };
-    worker.postMessage({ file, since });
+    try {
+      const result = await readHealth(file, last90);
+      dispatch({ type: "replace", state: result.state });
+      setHealthSummary(result.summary);
+      notify(`Imported ${result.summary.workoutsAdded} workouts · ${result.summary.days} days`, () => {
+        dispatch({ type: "replace", state: snapshot });
+        setHealthSummary(null);
+      });
+    } catch (error) {
+      notify(error.message || "Couldn't read that health export.");
+    }
   }
 
   function exportData() {
@@ -147,6 +159,7 @@ export default function App() {
         date: foodDate,
         entry,
         quick: food.saveQuick ? { id: uid(), name: food.name, detail: "Custom", p: food.p, c: food.c, f: food.f, meal: food.meal } : null,
+        memory: food.memory || null,
       }, `Added ${food.name}`);
     }
     setSheet(null);
@@ -197,6 +210,8 @@ export default function App() {
     }),
     healthJob,
     healthSummary,
+    openImport: () => setImportOpen(true),
+    previewHealth: (file, last90) => readHealth(file, last90),
   };
 
   const Screen = { today: Today, train: Train, history: History, plan: Plan, settings: Settings }[tab];
@@ -204,34 +219,48 @@ export default function App() {
   return (
     <CutContext.Provider value={api}>
       <div className="app">
-        <main>
-          <Screen />
-        </main>
-        <nav className="tabbar">
+        {!state.onboarded ? (
+          <main>
+            <Onboarding onDone={() => dispatch({ type: "set-onboarded" })} />
+          </main>
+        ) : (
+          <main>
+            <Screen />
+          </main>
+        )}
+        {state.onboarded ? <nav className="tabbar">
           {TABS.map(([id, label, Icon]) => (
             <button type="button" key={id} className={tab === id ? "tab on" : "tab"} onClick={() => setTab(id)}>
               <Icon />
               <span>{label}</span>
             </button>
           ))}
-        </nav>
+        </nav> : null}
         {toast ? (
           <div className="toast" role="status">
             <span>{toast.message}</span>
             {toast.undo ? <button type="button" onClick={() => { toast.undo(); setToast(null); }}>Undo</button> : null}
           </div>
         ) : null}
-        {sheet?.type === "food" ? (
+        {sheet?.type === "food" && !sheet.entry ? (
+          <LookupAdd meal={sheet.meal} onClose={() => setSheet(null)} onSave={(food) => saveFood(sheet.date, food)} />
+        ) : null}
+        {sheet?.type === "food" && sheet.entry ? (
           <FoodForm
             entry={sheet.entry}
             meal={sheet.meal}
             onClose={() => setSheet(null)}
             onSave={(food) => saveFood(sheet.date, food)}
-            onDelete={sheet.entry ? () => {
+            onDelete={() => {
               commit({ type: "delete-entry", date: sheet.date, id: sheet.entry.id }, "Food removed");
               setSheet(null);
-            } : null}
+            }}
           />
+        ) : null}
+        {importOpen ? (
+          <div className="import-overlay">
+            <ImportScreen onClose={() => setImportOpen(false)} />
+          </div>
         ) : null}
         {sheet?.type === "workout" ? (
           <WorkoutForm

@@ -70,6 +70,7 @@ export const PRESETS = [
 
 export const SOURCES = [
   { id: "sugarwod", label: "CrossFit Excel (SugarWOD)", short: "Excel", color: "#ff7a1a" },
+  { id: "sugarwod-csv", label: "SugarWOD", short: "SugarWOD", color: "#ff9a4a" },
   { id: "crossfit.com", label: "CrossFit.com WOD", short: "CF.com", color: "#22d3ee" },
   { id: "home", label: "Home program", short: "Home", color: "#c6f531" },
   { id: "hyrox", label: "HYROX", short: "HYROX", color: "#ffd23f" },
@@ -190,6 +191,7 @@ export function defaultSettings() {
     waterLow: 120,
     waterHigh: 140,
     sleepGoal: 8,
+    usdaApiKey: "",
     customFoods: [],
   };
 }
@@ -211,7 +213,16 @@ export function emptyDay(iso) {
 }
 
 export function defaultState() {
-  return { app: "cut-tracker", version: 2, settings: defaultSettings(), days: {}, sugarwodImported: false };
+  return {
+    app: "cut-tracker",
+    version: 2,
+    settings: defaultSettings(),
+    days: {},
+    foodMemory: [],
+    prs: [],
+    onboarded: false,
+    sugarwodImported: false,
+  };
 }
 
 function cleanMacros(source, fallback) {
@@ -237,6 +248,7 @@ function sanitizeSettings(input) {
     waterLow: Math.round(cleanNumber(settings.waterLow, 0, 400, base.waterLow)),
     waterHigh: Math.round(cleanNumber(settings.waterHigh, 1, 400, base.waterHigh)),
     sleepGoal: cleanNumber(settings.sleepGoal, 4, 12, base.sleepGoal),
+    usdaApiKey: String(settings.usdaApiKey || "").trim().slice(0, 80),
     customFoods: Array.isArray(settings.customFoods)
       ? settings.customFoods.slice(0, 80).map(sanitizeFood).filter(Boolean)
       : [],
@@ -360,7 +372,58 @@ export function sanitize(input) {
     settings: sanitizeSettings(input.settings),
     days,
     sugarwodImported: Boolean(input.sugarwodImported),
+    onboarded: Boolean(input.onboarded),
+    foodMemory: Array.isArray(input.foodMemory) ? input.foodMemory.slice(0, 60).map(sanitizeMemory).filter(Boolean) : [],
+    prs: Array.isArray(input.prs) ? input.prs.slice(0, 500).map(sanitizePr).filter(Boolean) : [],
   };
+}
+
+function sanitizePr(pr) {
+  if (!pr || typeof pr !== "object") return null;
+  const name = String(pr.name || "").trim().slice(0, 140);
+  const result = String(pr.result || "").trim().slice(0, 40);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(pr.date) ? pr.date : null;
+  if (!name || !date || !result) return null;
+  return { name, date, result, notes: String(pr.notes || "").slice(0, 400) };
+}
+
+function sanitizeMemory(item) {
+  if (!item || typeof item !== "object") return null;
+  const name = String(item.name || "").trim().slice(0, 120);
+  if (!name || !item.per100) return null;
+  return {
+    key: String(item.key || name).slice(0, 80),
+    name,
+    source: ["local", "usda", "off"].includes(item.source) ? item.source : "local",
+    per100: {
+      p: cleanNumber(item.per100.p, 0, 100, 0),
+      c: cleanNumber(item.per100.c, 0, 100, 0),
+      f: cleanNumber(item.per100.f, 0, 100, 0),
+      kcal: cleanNumber(item.per100.kcal, 0, 900, 0),
+    },
+    servings: Array.isArray(item.servings) ? item.servings.slice(0, 6).map((serving) => ({
+      id: String(serving.id || serving.kind || "srv").slice(0, 40),
+      label: String(serving.label || "").slice(0, 48),
+      grams: cleanNumber(serving.grams, 0.1, 800, 100),
+      kind: serving.kind ? String(serving.kind).slice(0, 16) : null,
+    })) : [],
+    note: String(item.note || "").slice(0, 80),
+    count: Math.round(cleanNumber(item.count, 1, 9999, 1)),
+    last: cleanNumber(item.last, 0, 9e15, 0),
+  };
+}
+
+function rememberFood(state, memory) {
+  if (!memory?.key) return state;
+  const clean = sanitizeMemory({ ...memory, count: 1, last: Date.now() });
+  if (!clean) return state;
+  const list = [...(state.foodMemory || [])];
+  const index = list.findIndex((item) => item.key === clean.key);
+  if (index >= 0) {
+    list[index] = { ...list[index], ...clean, count: list[index].count + 1, last: Date.now() };
+  } else list.unshift(clean);
+  list.sort((a, b) => b.last - a.last);
+  return { ...state, foodMemory: list.slice(0, 60) };
 }
 
 export function loadInitial(seed) {
@@ -725,7 +788,7 @@ export function reducer(state, action) {
           settings: { ...next.settings, customFoods: [...next.settings.customFoods, action.quick] },
         };
       }
-      return next;
+      return rememberFood(next, action.memory);
     }
     case "update-entry":
       return updateDay(state, action.date, (day) => ({
@@ -797,6 +860,8 @@ export function reducer(state, action) {
       return mergeSugarwod(state, action.seed).state;
     case "replace":
       return sanitize(action.state) || state;
+    case "set-onboarded":
+      return { ...state, onboarded: true };
     case "reset":
       return defaultState();
     default:

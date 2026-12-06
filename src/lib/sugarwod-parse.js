@@ -26,7 +26,7 @@ export function parseHumanDate(value) {
   return `${match[3]}-${String(month).padStart(2, "0")}-${String(match[2]).padStart(2, "0")}`;
 }
 
-export function parseCsv(text) {
+export function parseCsv(text, delimiter = ",") {
   const rows = [];
   let row = [];
   let cur = "";
@@ -42,7 +42,7 @@ export function parseCsv(text) {
         } else quoted = false;
       } else cur += ch;
     } else if (ch === '"') quoted = true;
-    else if (ch === ",") {
+    else if (ch === delimiter) {
       row.push(cur);
       cur = "";
     } else if (ch === "\n") {

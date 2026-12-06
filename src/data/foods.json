@@ -1,0 +1,6959 @@
+{
+  "source": "USDA FoodData Central SR Legacy",
+  "count": 203,
+  "foods": [
+    {
+      "id": "chicken-breast-cooked",
+      "name": "Chicken breast, cooked",
+      "fdcId": 171477,
+      "usda": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "aliases": [
+        "chicken",
+        "chicken breast"
+      ],
+      "note": "",
+      "per100": {
+        "p": 31.02,
+        "c": 0,
+        "f": 3.57,
+        "kcal": 165
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped or diced",
+          "grams": 140,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "unit (yield from 1 lb ready-to-cook chicken)",
+          "grams": 52,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "breast, bone and skin removed",
+          "grams": 86,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "chicken-thigh-cooked",
+      "name": "Chicken thigh, cooked",
+      "fdcId": 172388,
+      "usda": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+      "aliases": [
+        "chicken thigh"
+      ],
+      "note": "",
+      "per100": {
+        "p": 24.76,
+        "c": 0,
+        "f": 8.15,
+        "kcal": 179
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "thigh without skin",
+          "grams": 116,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "thigh with skin",
+          "grams": 137,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "chicken-drumstick-cooked",
+      "name": "Chicken drumstick, cooked",
+      "fdcId": 172376,
+      "usda": "Chicken, broilers or fryers, dark meat, drumstick, meat only, cooked, roasted",
+      "aliases": [
+        "drumstick"
+      ],
+      "note": "",
+      "per100": {
+        "p": 24.24,
+        "c": 0,
+        "f": 5.7,
+        "kcal": 155
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "drumstick without skin",
+          "grams": 96,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "drumstick with skin",
+          "grams": 105,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "chicken-ground-cooked",
+      "name": "Ground chicken, cooked",
+      "fdcId": 171117,
+      "usda": "Chicken, ground, crumbles, cooked, pan-browned",
+      "aliases": [
+        "ground chicken"
+      ],
+      "note": "",
+      "per100": {
+        "p": 23.28,
+        "c": 0,
+        "f": 10.92,
+        "kcal": 189
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz crumbled",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "turkey-breast-cooked",
+      "name": "Turkey breast, cooked",
+      "fdcId": 171496,
+      "usda": "Turkey, whole, breast, meat only, cooked, roasted",
+      "aliases": [
+        "turkey",
+        "turkey breast"
+      ],
+      "note": "",
+      "per100": {
+        "p": 30.13,
+        "c": 0,
+        "f": 2.08,
+        "kcal": 147
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "turkey-ground-cooked",
+      "name": "Ground turkey, cooked",
+      "fdcId": 171506,
+      "usda": "Turkey, Ground, cooked",
+      "aliases": [
+        "ground turkey"
+      ],
+      "note": "",
+      "per100": {
+        "p": 27.37,
+        "c": 0,
+        "f": 10.4,
+        "kcal": 203
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "patty (4 oz, raw) (yield after cooking)",
+          "grams": 82,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-2",
+          "label": "unit, yield from 1 lb raw",
+          "grams": 330,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "beef-sirloin-cooked",
+      "name": "Sirloin steak, cooked",
+      "fdcId": 168635,
+      "usda": "Beef, top sirloin, steak, separable lean only, trimmed to 0\" fat, choice, cooked, broiled",
+      "aliases": [
+        "steak",
+        "sirloin"
+      ],
+      "note": "",
+      "per100": {
+        "p": 30.29,
+        "c": 0,
+        "f": 6.55,
+        "kcal": 188
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "steak (yield from 532 g raw meat)",
+          "grams": 393,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "beef-93-cooked",
+      "name": "Ground beef 93% lean, cooked",
+      "fdcId": 174755,
+      "usda": "Beef, ground, 93% lean meat / 7% fat, crumbles, cooked, pan-browned",
+      "aliases": [
+        "ground beef",
+        "beef"
+      ],
+      "note": "",
+      "per100": {
+        "p": 28.88,
+        "c": 0,
+        "f": 9.51,
+        "kcal": 209
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "beef-90-cooked",
+      "name": "Ground beef 90% lean, cooked",
+      "fdcId": 171794,
+      "usda": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+      "aliases": [
+        "ground beef 90"
+      ],
+      "note": "",
+      "per100": {
+        "p": 28.45,
+        "c": 0,
+        "f": 12.04,
+        "kcal": 230
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "portion ( yield from 1/2 lb raw meat )",
+          "grams": 154,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "bison-cooked",
+      "name": "Bison, cooked",
+      "fdcId": 173852,
+      "usda": "Game meat, bison, separable lean only, cooked, roasted",
+      "aliases": [
+        "bison",
+        "buffalo"
+      ],
+      "note": "",
+      "per100": {
+        "p": 28.44,
+        "c": 0,
+        "f": 2.42,
+        "kcal": 143
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "piece, cooked (yield from 1 lb raw meat, boneless)",
+          "grams": 340,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "pork-tenderloin-cooked",
+      "name": "Pork tenderloin, cooked",
+      "fdcId": 168250,
+      "usda": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+      "aliases": [
+        "pork tenderloin"
+      ],
+      "note": "",
+      "per100": {
+        "p": 26.17,
+        "c": 0,
+        "f": 3.51,
+        "kcal": 143
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "piece, cooked, excluding refuse (yield from 1 lb raw meat with refuse)",
+          "grams": 333,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-2",
+          "label": "roast",
+          "grams": 402,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pork-chop-cooked",
+      "name": "Pork chop, cooked",
+      "fdcId": 168240,
+      "usda": "Pork, fresh, loin, center loin (chops), bone-in, separable lean only, cooked, broiled",
+      "aliases": [
+        "pork chop",
+        "pork"
+      ],
+      "note": "",
+      "per100": {
+        "p": 26.76,
+        "c": 0,
+        "f": 7.29,
+        "kcal": 180
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "chop without refuse (Yield from 1 cooked chop, with refuse, weighing 209g)",
+          "grams": 146,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "bacon-cooked",
+      "name": "Bacon, cooked",
+      "fdcId": 167712,
+      "usda": "Pork, cured, bacon, cooked, broiled, pan-fried or roasted, reduced sodium",
+      "aliases": [
+        "bacon"
+      ],
+      "note": "",
+      "per100": {
+        "p": 37.04,
+        "c": 1.43,
+        "f": 41.78,
+        "kcal": 541
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "slice-1",
+          "label": "slice cooked",
+          "grams": 8,
+          "kind": "slice"
+        }
+      ]
+    },
+    {
+      "id": "ham-sliced",
+      "name": "Ham, extra lean",
+      "fdcId": 167886,
+      "usda": "Pork, cured, ham, extra lean and regular, canned, roasted",
+      "aliases": [
+        "ham"
+      ],
+      "note": "",
+      "per100": {
+        "p": 20.94,
+        "c": 0.49,
+        "f": 8.43,
+        "kcal": 167
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 140,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "lamb-cooked",
+      "name": "Lamb, cooked",
+      "fdcId": 172492,
+      "usda": "Lamb, loin, separable lean only, trimmed to 1/4\" fat, choice, cooked, broiled",
+      "aliases": [
+        "lamb"
+      ],
+      "note": "",
+      "per100": {
+        "p": 29.99,
+        "c": 0,
+        "f": 9.73,
+        "kcal": 216
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "chop, excluding refuse (yield from 1 raw chop, with refuse, weighing 120 g)",
+          "grams": 46,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "salmon-cooked",
+      "name": "Salmon, cooked",
+      "fdcId": 175168,
+      "usda": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "aliases": [
+        "salmon"
+      ],
+      "note": "",
+      "per100": {
+        "p": 22.1,
+        "c": 0,
+        "f": 12.35,
+        "kcal": 206
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "fillet",
+          "grams": 178,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tuna-canned",
+      "name": "Tuna, canned in water",
+      "fdcId": 171986,
+      "usda": "Fish, tuna, light, canned in water, without salt, drained solids",
+      "aliases": [
+        "tuna"
+      ],
+      "note": "",
+      "per100": {
+        "p": 25.51,
+        "c": 0,
+        "f": 0.82,
+        "kcal": 116
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "can",
+          "grams": 165,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "cod-cooked",
+      "name": "Cod, cooked",
+      "fdcId": 171956,
+      "usda": "Fish, cod, Atlantic, cooked, dry heat",
+      "aliases": [
+        "cod"
+      ],
+      "note": "",
+      "per100": {
+        "p": 22.83,
+        "c": 0,
+        "f": 0.86,
+        "kcal": 105
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "fillet",
+          "grams": 180,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tilapia-cooked",
+      "name": "Tilapia, cooked",
+      "fdcId": 175177,
+      "usda": "Fish, tilapia, cooked, dry heat",
+      "aliases": [
+        "tilapia"
+      ],
+      "note": "",
+      "per100": {
+        "p": 26.15,
+        "c": 0,
+        "f": 2.65,
+        "kcal": 128
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "fillet",
+          "grams": 87,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "shrimp-cooked",
+      "name": "Shrimp, cooked",
+      "fdcId": 171971,
+      "usda": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+      "aliases": [
+        "shrimp"
+      ],
+      "note": "",
+      "per100": {
+        "p": 22.78,
+        "c": 1.52,
+        "f": 1.7,
+        "kcal": 119
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "large",
+          "grams": 22,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "scallops-cooked",
+      "name": "Scallops, cooked",
+      "fdcId": 174221,
+      "usda": "Mollusks, scallop, mixed species, cooked, breaded and fried",
+      "aliases": [
+        "scallop"
+      ],
+      "note": "",
+      "per100": {
+        "p": 18.07,
+        "c": 10.13,
+        "f": 10.94,
+        "kcal": 216
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "large",
+          "grams": 31,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "sardines",
+      "name": "Sardines, canned",
+      "fdcId": 175139,
+      "usda": "Fish, sardine, Atlantic, canned in oil, drained solids with bone",
+      "aliases": [
+        "sardines"
+      ],
+      "note": "",
+      "per100": {
+        "p": 24.62,
+        "c": 0,
+        "f": 11.45,
+        "kcal": 208
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, drained",
+          "grams": 149,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "cubic inch",
+          "grams": 16,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "can (3.75 oz)",
+          "grams": 92,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "small (2-2/3\" x 1/2\" x 1/4\")",
+          "grams": 12,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "sardines",
+          "grams": 24,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "egg-whole-cooked",
+      "name": "Egg, hard-boiled",
+      "fdcId": 173424,
+      "usda": "Egg, whole, cooked, hard-boiled",
+      "aliases": [
+        "egg",
+        "eggs"
+      ],
+      "note": "",
+      "per100": {
+        "p": 12.58,
+        "c": 1.12,
+        "f": 10.61,
+        "kcal": 155
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 136,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 8.5,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-2",
+          "label": "large",
+          "grams": 50,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "egg-white",
+      "name": "Egg white",
+      "fdcId": 172183,
+      "usda": "Egg, white, raw, fresh",
+      "aliases": [
+        "egg white"
+      ],
+      "note": "",
+      "per100": {
+        "p": 10.9,
+        "c": 0.73,
+        "f": 0.17,
+        "kcal": 52
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "large",
+          "grams": 33,
+          "kind": null
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 243,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "greek-yogurt-nonfat",
+      "name": "Greek yogurt, 0%",
+      "fdcId": 170894,
+      "usda": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+      "aliases": [
+        "greek yogurt",
+        "yogurt"
+      ],
+      "note": "",
+      "per100": {
+        "p": 10.19,
+        "c": 3.6,
+        "f": 0.39,
+        "kcal": 59
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "container",
+          "grams": 170,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "greek-yogurt-2",
+      "name": "Greek yogurt, 2%",
+      "fdcId": 170903,
+      "usda": "Yogurt, Greek, plain, lowfat",
+      "aliases": [
+        "greek yogurt 2"
+      ],
+      "note": "",
+      "per100": {
+        "p": 9.95,
+        "c": 3.94,
+        "f": 1.92,
+        "kcal": 73
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "container (7 oz)",
+          "grams": 200,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "yogurt-plain-nonfat",
+      "name": "Yogurt, plain, nonfat",
+      "fdcId": 170887,
+      "usda": "Yogurt, plain, skim milk",
+      "aliases": [
+        "yogurt plain"
+      ],
+      "note": "",
+      "per100": {
+        "p": 5.73,
+        "c": 7.68,
+        "f": 0.18,
+        "kcal": 56
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "container (6 oz)",
+          "grams": 170,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "container (8 oz)",
+          "grams": 227,
+          "kind": null
+        },
+        {
+          "id": "cup-2",
+          "label": "cup (8 fl oz)",
+          "grams": 245,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "cottage-cheese-1",
+      "name": "Cottage cheese, 1%",
+      "fdcId": 173417,
+      "usda": "Cheese, cottage, lowfat, 1% milkfat",
+      "aliases": [
+        "cottage cheese"
+      ],
+      "note": "",
+      "per100": {
+        "p": 12.39,
+        "c": 2.72,
+        "f": 1.02,
+        "kcal": 72
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 113,
+          "kind": null
+        },
+        {
+          "id": "cup-1",
+          "label": "cup (not packed)",
+          "grams": 226,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "cottage-cheese-2",
+      "name": "Cottage cheese, 2%",
+      "fdcId": 172182,
+      "usda": "Cheese, cottage, lowfat, 2% milkfat",
+      "aliases": [
+        "cottage cheese 2"
+      ],
+      "note": "",
+      "per100": {
+        "p": 10.45,
+        "c": 4.76,
+        "f": 2.27,
+        "kcal": 81
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 113,
+          "kind": null
+        },
+        {
+          "id": "cup-1",
+          "label": "cup (not packed)",
+          "grams": 226,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar cheese",
+      "fdcId": 167964,
+      "usda": "Snacks, M&M MARS, COMBOS Snacks Cheddar Cheese Pretzel",
+      "aliases": [
+        "cheddar"
+      ],
+      "note": "",
+      "per100": {
+        "p": 9.85,
+        "c": 66.5,
+        "f": 16.92,
+        "kcal": 463
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "pieces",
+          "grams": 30,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "mozzarella",
+      "name": "Mozzarella, part-skim",
+      "fdcId": 170847,
+      "usda": "Cheese, mozzarella, part skim milk",
+      "aliases": [
+        "mozzarella"
+      ],
+      "note": "",
+      "per100": {
+        "p": 24.26,
+        "c": 2.77,
+        "f": 15.92,
+        "kcal": 254
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "feta",
+      "name": "Feta cheese",
+      "fdcId": 173420,
+      "usda": "Cheese, feta",
+      "aliases": [
+        "feta"
+      ],
+      "note": "",
+      "per100": {
+        "p": 14.21,
+        "c": 3.88,
+        "f": 21.49,
+        "kcal": 265
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, crumbled",
+          "grams": 150,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "cubic inch",
+          "grams": 17,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "wedge (1.33 oz)",
+          "grams": 38,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "string-cheese",
+      "name": "String cheese",
+      "fdcId": 171244,
+      "usda": "Cheese, mozzarella, low moisture, part-skim",
+      "aliases": [
+        "string cheese"
+      ],
+      "note": "",
+      "per100": {
+        "p": 23.75,
+        "c": 5.58,
+        "f": 19.78,
+        "kcal": 295
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, diced",
+          "grams": 132,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, shredded",
+          "grams": 113,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "cubic inch",
+          "grams": 18,
+          "kind": null
+        },
+        {
+          "id": "slice-4",
+          "label": "slice (1 oz)",
+          "grams": 28,
+          "kind": "slice"
+        }
+      ]
+    },
+    {
+      "id": "cream-cheese",
+      "name": "Cream cheese",
+      "fdcId": 173418,
+      "usda": "Cheese, cream",
+      "aliases": [
+        "cream cheese"
+      ],
+      "note": "",
+      "per100": {
+        "p": 6.15,
+        "c": 5.52,
+        "f": 34.44,
+        "kcal": 350
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 14.5,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 232,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-2",
+          "label": "tbsp, whipped",
+          "grams": 10,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-3",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "cubic inch",
+          "grams": 16,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "package, small (3 oz)",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "milk-skim",
+      "name": "Skim milk",
+      "fdcId": 171269,
+      "usda": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+      "aliases": [
+        "skim milk"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.37,
+        "c": 4.96,
+        "f": 0.08,
+        "kcal": 34
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 245,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "fl oz",
+          "grams": 30.6,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "milk-2",
+      "name": "Milk, 2%",
+      "fdcId": 171267,
+      "usda": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+      "aliases": [
+        "milk"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.3,
+        "c": 4.8,
+        "f": 1.98,
+        "kcal": 50
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 244,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "fl oz",
+          "grams": 30.5,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "milk-whole",
+      "name": "Whole milk",
+      "fdcId": 171265,
+      "usda": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "aliases": [
+        "whole milk"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.15,
+        "c": 4.8,
+        "f": 3.25,
+        "kcal": 61
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 244,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "fl oz",
+          "grams": 30.5,
+          "kind": null
+        },
+        {
+          "id": "tbsp-2",
+          "label": "tbsp",
+          "grams": 15,
+          "kind": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "almond-milk",
+      "name": "Almond milk, unsweetened",
+      "fdcId": 174832,
+      "usda": "Beverages, almond milk, unsweetened, shelf stable",
+      "aliases": [
+        "almond milk"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.4,
+        "c": 1.31,
+        "f": 0.96,
+        "kcal": 15
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 262,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "whey",
+      "name": "Whey protein powder",
+      "fdcId": 173180,
+      "usda": "Beverages, Protein powder whey based",
+      "aliases": [
+        "protein powder",
+        "whey"
+      ],
+      "note": "",
+      "per100": {
+        "p": 78.13,
+        "c": 6.25,
+        "f": 1.56,
+        "kcal": 352
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 32,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "tofu-firm",
+      "name": "Firm tofu",
+      "fdcId": 172448,
+      "usda": "Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)",
+      "aliases": [
+        "tofu"
+      ],
+      "note": "",
+      "per100": {
+        "p": 9.04,
+        "c": 2.85,
+        "f": 4.17,
+        "kcal": 78
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 126,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "block",
+          "grams": 81,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tempeh",
+      "name": "Tempeh",
+      "fdcId": 174272,
+      "usda": "Tempeh",
+      "aliases": [
+        "tempeh"
+      ],
+      "note": "",
+      "per100": {
+        "p": 20.29,
+        "c": 7.64,
+        "f": 10.8,
+        "kcal": 192
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 166,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "lentils-cooked",
+      "name": "Lentils, cooked",
+      "fdcId": 172421,
+      "usda": "Lentils, mature seeds, cooked, boiled, without salt",
+      "aliases": [
+        "lentils"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 9.02,
+        "c": 20.13,
+        "f": 0.38,
+        "kcal": 116
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 198,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 12.3,
+          "kind": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "black-beans-cooked",
+      "name": "Black beans, cooked",
+      "fdcId": 173735,
+      "usda": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "aliases": [
+        "black beans"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 8.86,
+        "c": 23.71,
+        "f": 0.54,
+        "kcal": 132
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 172,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "chickpeas-cooked",
+      "name": "Chickpeas, cooked",
+      "fdcId": 173757,
+      "usda": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "aliases": [
+        "chickpeas",
+        "garbanzo"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 8.86,
+        "c": 27.42,
+        "f": 2.59,
+        "kcal": 164
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 164,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "kidney-beans-cooked",
+      "name": "Kidney beans, cooked",
+      "fdcId": 175194,
+      "usda": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+      "aliases": [
+        "kidney beans"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 8.67,
+        "c": 22.8,
+        "f": 0.5,
+        "kcal": 127
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 177,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 11,
+          "kind": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "pinto-beans-cooked",
+      "name": "Pinto beans, cooked",
+      "fdcId": 175200,
+      "usda": "Beans, pinto, mature seeds, cooked, boiled, without salt",
+      "aliases": [
+        "pinto beans"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 9.01,
+        "c": 26.22,
+        "f": 0.65,
+        "kcal": 143
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 171,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 10.6,
+          "kind": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "edamame",
+      "name": "Edamame, cooked",
+      "fdcId": 168411,
+      "usda": "Edamame, frozen, prepared",
+      "aliases": [
+        "edamame"
+      ],
+      "note": "",
+      "per100": {
+        "p": 11.91,
+        "c": 8.91,
+        "f": 5.2,
+        "kcal": 121
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 155,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "rice-white-cooked",
+      "name": "White rice, cooked",
+      "fdcId": 168878,
+      "usda": "Rice, white, long-grain, regular, enriched, cooked",
+      "aliases": [
+        "rice",
+        "white rice"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 2.69,
+        "c": 28.17,
+        "f": 0.28,
+        "kcal": 130
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 158,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "rice-brown-cooked",
+      "name": "Brown rice, cooked",
+      "fdcId": 169704,
+      "usda": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "aliases": [
+        "brown rice"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 2.74,
+        "c": 25.58,
+        "f": 0.97,
+        "kcal": 123
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 202,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "quinoa-cooked",
+      "name": "Quinoa, cooked",
+      "fdcId": 168917,
+      "usda": "Quinoa, cooked",
+      "aliases": [
+        "quinoa"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 4.4,
+        "c": 21.3,
+        "f": 1.92,
+        "kcal": 120
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 185,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "pasta-cooked",
+      "name": "Pasta, cooked",
+      "fdcId": 169737,
+      "usda": "Pasta, cooked, enriched, without added salt",
+      "aliases": [
+        "pasta",
+        "noodles"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 5.8,
+        "c": 30.86,
+        "f": 0.93,
+        "kcal": 158
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup spaghetti not packed",
+          "grams": 124,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup spaghetti packed",
+          "grams": 151,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup elbows not packed",
+          "grams": 120,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-3",
+          "label": "cup elbows packed",
+          "grams": 132,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-4",
+          "label": "cup penne",
+          "grams": 107,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-5",
+          "label": "cup farfalle",
+          "grams": 107,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "couscous-cooked",
+      "name": "Couscous, cooked",
+      "fdcId": 169700,
+      "usda": "Couscous, cooked",
+      "aliases": [
+        "couscous"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 3.79,
+        "c": 23.22,
+        "f": 0.16,
+        "kcal": 112
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, cooked",
+          "grams": 157,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, dry, yields",
+          "grams": 528,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "oz, dry, yields",
+          "grams": 86,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "oats-dry",
+      "name": "Oats, dry",
+      "fdcId": 173904,
+      "usda": "Cereals, oats, regular and quick, not fortified, dry",
+      "aliases": [
+        "oats",
+        "oatmeal"
+      ],
+      "note": "",
+      "per100": {
+        "p": 13.15,
+        "c": 67.7,
+        "f": 6.52,
+        "kcal": 379
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 81,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "oatmeal-cooked",
+      "name": "Oatmeal, cooked",
+      "fdcId": 173905,
+      "usda": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+      "aliases": [
+        "oatmeal cooked"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 2.54,
+        "c": 12,
+        "f": 1.52,
+        "kcal": 71
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 234,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 14.6,
+          "kind": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "potato-baked",
+      "name": "Potato, baked",
+      "fdcId": 170434,
+      "usda": "Potatoes, white, flesh and skin, baked",
+      "aliases": [
+        "potato",
+        "potatoes"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 2.1,
+        "c": 21.08,
+        "f": 0.15,
+        "kcal": 92
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "potato large (3\" to 4-1/4\" dia)",
+          "grams": 299,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "potato medium (2-1/4\" to 3-1/4\" dia)",
+          "grams": 173,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-2",
+          "label": "potato small (1-3/4\" to 2-1/2\" dia)",
+          "grams": 138,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "potato-boiled",
+      "name": "Potato, boiled",
+      "fdcId": 170440,
+      "usda": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "aliases": [
+        "boiled potato"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 1.71,
+        "c": 20.01,
+        "f": 0.1,
+        "kcal": 86
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 78,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "large (3\" to 4-1/4\" dia.)",
+          "grams": 300,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "medium (2-1/4\" to 3-1/4\" dia.)",
+          "grams": 167,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-3",
+          "label": "small (1-3/4\" to 2-1/2\" dia.)",
+          "grams": 125,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "sweet-potato-baked",
+      "name": "Sweet potato, baked",
+      "fdcId": 168483,
+      "usda": "Sweet potato, cooked, baked in skin, flesh, without salt",
+      "aliases": [
+        "sweet potato"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 2.01,
+        "c": 20.71,
+        "f": 0.15,
+        "kcal": 90
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 200,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "large",
+          "grams": 180,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "medium (2\" dia, 5\" long, raw)",
+          "grams": 114,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-3",
+          "label": "small",
+          "grams": 60,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "fdcId": 173944,
+      "usda": "Bananas, raw",
+      "aliases": [
+        "banana"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.09,
+        "c": 22.84,
+        "f": 0.33,
+        "kcal": 89
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, mashed",
+          "grams": 225,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, sliced",
+          "grams": 150,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "extra small (less than 6\" long)",
+          "grams": 81,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "small (6\" to 6-7/8\" long)",
+          "grams": 101,
+          "kind": null
+        },
+        {
+          "id": "piece-4",
+          "label": "medium (7\" to 7-7/8\" long)",
+          "grams": 118,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-5",
+          "label": "large (8\" to 8-7/8\" long)",
+          "grams": 136,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "blueberries",
+      "name": "Blueberries",
+      "fdcId": 171711,
+      "usda": "Blueberries, raw",
+      "aliases": [
+        "blueberries",
+        "berries"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.74,
+        "c": 14.49,
+        "f": 0.33,
+        "kcal": 57
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 148,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "berries",
+          "grams": 68,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "strawberries",
+      "name": "Strawberries",
+      "fdcId": 167762,
+      "usda": "Strawberries, raw",
+      "aliases": [
+        "strawberries"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.67,
+        "c": 7.68,
+        "f": 0.3,
+        "kcal": 32
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, halves",
+          "grams": 152,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, pureed",
+          "grams": 232,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup, sliced",
+          "grams": 166,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-3",
+          "label": "cup, whole",
+          "grams": 144,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-4",
+          "label": "extra large (1-5/8\" dia)",
+          "grams": 27,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "large (1-3/8\" dia)",
+          "grams": 18,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "raspberries",
+      "name": "Raspberries",
+      "fdcId": 167755,
+      "usda": "Raspberries, raw",
+      "aliases": [
+        "raspberries"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.2,
+        "c": 11.94,
+        "f": 0.65,
+        "kcal": 52
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 123,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "pint as purchased, yields",
+          "grams": 312,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "raspberries",
+          "grams": 19,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "blackberries",
+      "name": "Blackberries",
+      "fdcId": 173946,
+      "usda": "Blackberries, raw",
+      "aliases": [
+        "blackberries"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.39,
+        "c": 9.61,
+        "f": 0.49,
+        "kcal": 43
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 144,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "fdcId": 167793,
+      "usda": "Apples, raw, fuji, with skin (Includes foods for USDA's Food Distribution Program)",
+      "aliases": [
+        "apple"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.2,
+        "c": 15.22,
+        "f": 0.18,
+        "kcal": 63
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, sliced",
+          "grams": 109,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "large",
+          "grams": 236,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "medium",
+          "grams": 192,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-3",
+          "label": "small",
+          "grams": 158,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "fdcId": 169097,
+      "usda": "Oranges, raw, all commercial varieties",
+      "aliases": [
+        "orange"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.94,
+        "c": 11.75,
+        "f": 0.12,
+        "kcal": 47
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, sections",
+          "grams": 180,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "large (3-1/16\" dia)",
+          "grams": 184,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "small (2-3/8\" dia)",
+          "grams": 96,
+          "kind": null
+        },
+        {
+          "id": "piece-3",
+          "label": "fruit (2-5/8\" dia)",
+          "grams": 131,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "grapes",
+      "name": "Grapes",
+      "fdcId": 174683,
+      "usda": "Grapes, red or green (European type, such as Thompson seedless), raw",
+      "aliases": [
+        "grapes"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.72,
+        "c": 18.1,
+        "f": 0.16,
+        "kcal": 69
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 151,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "grapes",
+          "grams": 49,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "NLEA serving",
+          "grams": 126,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "fdcId": 169910,
+      "usda": "Mangos, raw",
+      "aliases": [
+        "mango"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.82,
+        "c": 14.98,
+        "f": 0.38,
+        "kcal": 60
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup pieces",
+          "grams": 165,
+          "kind": "cup"
+        },
+        {
+          "id": "piece-1",
+          "label": "fruit without refuse",
+          "grams": 336,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple",
+      "fdcId": 169124,
+      "usda": "Pineapple, raw, all varieties",
+      "aliases": [
+        "pineapple"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.54,
+        "c": 13.12,
+        "f": 0.12,
+        "kcal": 50
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chunks",
+          "grams": 165,
+          "kind": "cup"
+        },
+        {
+          "id": "slice-1",
+          "label": "slice (4-2/3\" dia x 3/4\" thick)",
+          "grams": 166,
+          "kind": "slice"
+        },
+        {
+          "id": "slice-2",
+          "label": "slice (3-1/2\" dia x 3/4\" thick)",
+          "grams": 84,
+          "kind": "slice"
+        },
+        {
+          "id": "slice-3",
+          "label": "slice, thin (3-1/2\" dia x 1/2\" thick)",
+          "grams": 56,
+          "kind": "slice"
+        }
+      ]
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "fdcId": 167765,
+      "usda": "Watermelon, raw",
+      "aliases": [
+        "watermelon"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.61,
+        "c": 7.55,
+        "f": 0.15,
+        "kcal": 30
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, balls",
+          "grams": 154,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, diced",
+          "grams": 152,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "wedge (approx 1/16 of melon)",
+          "grams": 286,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "watermelon balls",
+          "grams": 122,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "NLEA serving",
+          "grams": 280,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pear",
+      "name": "Pear",
+      "fdcId": 169118,
+      "usda": "Pears, raw",
+      "aliases": [
+        "pear"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.36,
+        "c": 15.23,
+        "f": 0.14,
+        "kcal": 57
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, slices",
+          "grams": 140,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, cubes",
+          "grams": 161,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "small",
+          "grams": 148,
+          "kind": null
+        },
+        {
+          "id": "piece-3",
+          "label": "medium",
+          "grams": 178,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-4",
+          "label": "large",
+          "grams": 230,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "NLEA serving",
+          "grams": 166,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "peach",
+      "name": "Peach",
+      "fdcId": 169928,
+      "usda": "Peaches, yellow, raw",
+      "aliases": [
+        "peach"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.91,
+        "c": 9.54,
+        "f": 0.25,
+        "kcal": 39
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup slices",
+          "grams": 154,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "small (2-1/2\" dia)",
+          "grams": 130,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "medium (2-2/3\" dia)",
+          "grams": 150,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-3",
+          "label": "large (2-3/4\" dia)",
+          "grams": 175,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "extra large (3\" dia)",
+          "grams": 224,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "NLEA serving",
+          "grams": 147,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "kiwi",
+      "name": "Kiwi",
+      "fdcId": 168153,
+      "usda": "Kiwifruit, green, raw",
+      "aliases": [
+        "kiwi"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.14,
+        "c": 14.66,
+        "f": 0.52,
+        "kcal": 61
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, sliced",
+          "grams": 180,
+          "kind": "cup"
+        },
+        {
+          "id": "piece-1",
+          "label": "fruit (2\" dia)",
+          "grams": 69,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-2",
+          "label": "NLEA serving",
+          "grams": 148,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "cherries",
+      "name": "Cherries",
+      "fdcId": 171719,
+      "usda": "Cherries, sweet, raw",
+      "aliases": [
+        "cherries"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.06,
+        "c": 16.01,
+        "f": 0.2,
+        "kcal": 63
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, with pits, yields",
+          "grams": 138,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, without pits",
+          "grams": 154,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "cherry",
+          "grams": 8.2,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "NLEA serving",
+          "grams": 140,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "dates",
+      "name": "Dates",
+      "fdcId": 171726,
+      "usda": "Dates, deglet noor",
+      "aliases": [
+        "dates"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.45,
+        "c": 75.03,
+        "f": 0.39,
+        "kcal": 282
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 147,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "date, pitted",
+          "grams": 7.1,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "raisins",
+      "name": "Raisins",
+      "fdcId": 168164,
+      "usda": "Raisins, golden, seedless",
+      "aliases": [
+        "raisins"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.28,
+        "c": 80.02,
+        "f": 0.2,
+        "kcal": 301
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, packed",
+          "grams": 165,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup (not packed)",
+          "grams": 145,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "bread-wheat",
+      "name": "Whole-wheat bread",
+      "fdcId": 172688,
+      "usda": "Bread, whole-wheat, commercially prepared",
+      "aliases": [
+        "bread",
+        "wheat bread"
+      ],
+      "note": "",
+      "per100": {
+        "p": 12.45,
+        "c": 42.71,
+        "f": 3.5,
+        "kcal": 252
+      },
+      "servings": [
+        {
+          "id": "slice-0",
+          "label": "slice",
+          "grams": 32,
+          "kind": "slice"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "bread-white",
+      "name": "White bread",
+      "fdcId": 172818,
+      "usda": "Bread, white, commercially prepared, low sodium, no salt",
+      "aliases": [
+        "white bread"
+      ],
+      "note": "",
+      "per100": {
+        "p": 8.2,
+        "c": 49.6,
+        "f": 3.6,
+        "kcal": 267
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, crumbs",
+          "grams": 45,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup, cubes",
+          "grams": 35,
+          "kind": "cup"
+        },
+        {
+          "id": "slice-3",
+          "label": "slice, large",
+          "grams": 30,
+          "kind": "slice"
+        },
+        {
+          "id": "slice-4",
+          "label": "slice",
+          "grams": 25,
+          "kind": "slice"
+        },
+        {
+          "id": "slice-5",
+          "label": "slice, thin",
+          "grams": 20,
+          "kind": "slice"
+        }
+      ]
+    },
+    {
+      "id": "bagel",
+      "name": "Plain bagel",
+      "fdcId": 174899,
+      "usda": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+      "aliases": [
+        "bagel"
+      ],
+      "note": "",
+      "per100": {
+        "p": 10.56,
+        "c": 52.38,
+        "f": 1.32,
+        "kcal": 264
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "bagel",
+          "grams": 99,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "mini bagel (2-1/2\" dia)",
+          "grams": 26,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "small bagel (3\" dia)",
+          "grams": 69,
+          "kind": null
+        },
+        {
+          "id": "piece-3",
+          "label": "medium bagel (3-1/2\" to 4\" dia)",
+          "grams": 105,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-4",
+          "label": "large bagel (4-1/2\")",
+          "grams": 131,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "english-muffin",
+      "name": "English muffin",
+      "fdcId": 172828,
+      "usda": "English muffins, plain, unenriched, with calcium propionate (includes sourdough)",
+      "aliases": [
+        "english muffin"
+      ],
+      "note": "",
+      "per100": {
+        "p": 7.7,
+        "c": 46,
+        "f": 1.8,
+        "kcal": 235
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "muffin",
+          "grams": 57,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "pita",
+      "name": "Whole-wheat pita",
+      "fdcId": 174916,
+      "usda": "Bread, pita, whole-wheat",
+      "aliases": [
+        "pita"
+      ],
+      "note": "",
+      "per100": {
+        "p": 9.8,
+        "c": 55.89,
+        "f": 1.71,
+        "kcal": 262
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "pita, large (6-1/2\" dia)",
+          "grams": 64,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "pita, small (4\" dia)",
+          "grams": 28,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tortilla-flour",
+      "name": "Flour tortilla",
+      "fdcId": 167535,
+      "usda": "Tortillas, ready-to-bake or -fry, flour, shelf stable",
+      "aliases": [
+        "tortilla"
+      ],
+      "note": "",
+      "per100": {
+        "p": 8.01,
+        "c": 49.27,
+        "f": 7.58,
+        "kcal": 297
+      },
+      "servings": [
+        {
+          "id": "piece-0",
+          "label": "tortilla",
+          "grams": 49,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-1",
+          "label": "package",
+          "grams": 484,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tortilla-corn",
+      "name": "Corn tortilla",
+      "fdcId": 175036,
+      "usda": "Tortillas, ready-to-bake or -fry, corn",
+      "aliases": [
+        "corn tortilla"
+      ],
+      "note": "",
+      "per100": {
+        "p": 5.7,
+        "c": 44.64,
+        "f": 2.85,
+        "kcal": 218
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "enchilada",
+          "grams": 19,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "tortilla",
+          "grams": 24,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "rice-cakes",
+      "name": "Rice cakes, plain",
+      "fdcId": 170250,
+      "usda": "Snacks, rice cakes, brown rice, plain, unsalted",
+      "aliases": [
+        "rice cake",
+        "rice cakes"
+      ],
+      "note": "",
+      "per100": {
+        "p": 8.2,
+        "c": 81.5,
+        "f": 2.8,
+        "kcal": 387
+      },
+      "servings": [
+        {
+          "id": "piece-0",
+          "label": "cake",
+          "grams": 9,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-1",
+          "label": "cakes",
+          "grams": 18,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "popcorn",
+      "name": "Air-popped popcorn",
+      "fdcId": 167959,
+      "usda": "Snacks, popcorn, air-popped",
+      "aliases": [
+        "popcorn"
+      ],
+      "note": "",
+      "per100": {
+        "p": 12.94,
+        "c": 77.78,
+        "f": 4.54,
+        "kcal": 387
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 8,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "granola",
+      "name": "Granola",
+      "fdcId": 171646,
+      "usda": "Cereals ready-to-eat, granola, homemade",
+      "aliases": [
+        "granola"
+      ],
+      "note": "",
+      "per100": {
+        "p": 13.67,
+        "c": 53.88,
+        "f": 24.31,
+        "kcal": 489
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 122,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "fdcId": 169640,
+      "usda": "Honey",
+      "aliases": [
+        "honey"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.3,
+        "c": 82.4,
+        "f": 0,
+        "kcal": 304
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 339,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 21,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-2",
+          "label": "packet (0.5 oz)",
+          "grams": 14,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "olive-oil",
+      "name": "Olive oil",
+      "fdcId": 171413,
+      "usda": "Oil, olive, salad or cooking",
+      "aliases": [
+        "olive oil",
+        "oil"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0,
+        "c": 0,
+        "f": 100,
+        "kcal": 884
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tablespoon",
+          "grams": 13.5,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 216,
+          "kind": "cup"
+        },
+        {
+          "id": "tsp-2",
+          "label": "tsp",
+          "grams": 4.5,
+          "kind": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "avocado-oil",
+      "name": "Avocado oil",
+      "fdcId": 173573,
+      "usda": "Oil, avocado",
+      "aliases": [
+        "avocado oil"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0,
+        "c": 0,
+        "f": 100,
+        "kcal": 884
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 14,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 218,
+          "kind": "cup"
+        },
+        {
+          "id": "tsp-2",
+          "label": "tsp",
+          "grams": 4.5,
+          "kind": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "canola-oil",
+      "name": "Canola oil",
+      "fdcId": 172336,
+      "usda": "Oil, canola",
+      "aliases": [
+        "canola"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0,
+        "c": 0,
+        "f": 100,
+        "kcal": 884
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 14,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 218,
+          "kind": "cup"
+        },
+        {
+          "id": "tsp-2",
+          "label": "tsp",
+          "grams": 4.5,
+          "kind": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "fdcId": 173430,
+      "usda": "Butter, without salt",
+      "aliases": [
+        "butter"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.85,
+        "c": 0.06,
+        "f": 81.11,
+        "kcal": 717
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "pat (1\" sq, 1/3\" high)",
+          "grams": 5,
+          "kind": null
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 14.2,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup",
+          "grams": 227,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-3",
+          "label": "stick",
+          "grams": 113,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "avocado",
+      "name": "Avocado",
+      "fdcId": 171705,
+      "usda": "Avocados, raw, all commercial varieties",
+      "aliases": [
+        "avocado"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2,
+        "c": 8.53,
+        "f": 14.66,
+        "kcal": 160
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, cubes",
+          "grams": 150,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, pureed",
+          "grams": 230,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup, sliced",
+          "grams": 146,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-3",
+          "label": "avocado, NS as to Florida or California",
+          "grams": 201,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "NLEA Serving",
+          "grams": 50,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "peanut-butter",
+      "name": "Peanut butter",
+      "fdcId": 172470,
+      "usda": "Peanut butter, smooth style, without salt",
+      "aliases": [
+        "peanut butter",
+        "pb"
+      ],
+      "note": "",
+      "per100": {
+        "p": 22.21,
+        "c": 22.31,
+        "f": 51.36,
+        "kcal": 598
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 32,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 258,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "almond-butter",
+      "name": "Almond butter",
+      "fdcId": 168588,
+      "usda": "Nuts, almond butter, plain, without salt added",
+      "aliases": [
+        "almond butter"
+      ],
+      "note": "",
+      "per100": {
+        "p": 20.96,
+        "c": 18.82,
+        "f": 55.5,
+        "kcal": 614
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 16,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 250,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "almonds",
+      "name": "Almonds",
+      "fdcId": 170567,
+      "usda": "Nuts, almonds",
+      "aliases": [
+        "almonds"
+      ],
+      "note": "",
+      "per100": {
+        "p": 21.15,
+        "c": 21.55,
+        "f": 49.93,
+        "kcal": 579
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, whole",
+          "grams": 143,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, sliced",
+          "grams": 92,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup, slivered",
+          "grams": 108,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-3",
+          "label": "cup, ground",
+          "grams": 95,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-4",
+          "label": "oz (23 whole kernels)",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "almond",
+          "grams": 1.2,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "walnuts",
+      "name": "Walnuts",
+      "fdcId": 170187,
+      "usda": "Nuts, walnuts, english",
+      "aliases": [
+        "walnuts"
+      ],
+      "note": "",
+      "per100": {
+        "p": 15.23,
+        "c": 13.71,
+        "f": 65.21,
+        "kcal": 654
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 117,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, ground",
+          "grams": 80,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup, in shell, edible yield (7 nuts)",
+          "grams": 28,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-3",
+          "label": "cup shelled (50 halves)",
+          "grams": 100,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-4",
+          "label": "cup pieces or chips",
+          "grams": 120,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-5",
+          "label": "oz (14 halves)",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "cashews",
+      "name": "Cashews",
+      "fdcId": 170162,
+      "usda": "Nuts, cashew nuts, raw",
+      "aliases": [
+        "cashews"
+      ],
+      "note": "",
+      "per100": {
+        "p": 18.22,
+        "c": 30.19,
+        "f": 43.85,
+        "kcal": 553
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "peanuts",
+      "name": "Peanuts",
+      "fdcId": 173806,
+      "usda": "Peanuts, all types, dry-roasted, without salt",
+      "aliases": [
+        "peanuts"
+      ],
+      "note": "",
+      "per100": {
+        "p": 24.35,
+        "c": 21.26,
+        "f": 49.66,
+        "kcal": 587
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 146,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "peanut",
+          "grams": 1,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pistachios",
+      "name": "Pistachios",
+      "fdcId": 170184,
+      "usda": "Nuts, pistachio nuts, raw",
+      "aliases": [
+        "pistachios"
+      ],
+      "note": "",
+      "per100": {
+        "p": 20.16,
+        "c": 27.17,
+        "f": 45.32,
+        "kcal": 560
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 123,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz (49 kernels)",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "kernel",
+          "grams": 0.7,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pumpkin-seeds",
+      "name": "Pumpkin seeds",
+      "fdcId": 170557,
+      "usda": "Seeds, pumpkin and squash seed kernels, roasted, without salt",
+      "aliases": [
+        "pumpkin seeds"
+      ],
+      "note": "",
+      "per100": {
+        "p": 29.84,
+        "c": 14.71,
+        "f": 49.05,
+        "kcal": 574
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 118,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "chia",
+      "name": "Chia seeds",
+      "fdcId": 170554,
+      "usda": "Seeds, chia seeds, dried",
+      "aliases": [
+        "chia"
+      ],
+      "note": "",
+      "per100": {
+        "p": 16.54,
+        "c": 42.12,
+        "f": 30.74,
+        "kcal": 486
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "flax",
+      "name": "Ground flaxseed",
+      "fdcId": 169414,
+      "usda": "Seeds, flaxseed",
+      "aliases": [
+        "flax"
+      ],
+      "note": "",
+      "per100": {
+        "p": 18.29,
+        "c": 28.88,
+        "f": 42.16,
+        "kcal": 534
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp, whole",
+          "grams": 10.3,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, whole",
+          "grams": 168,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-2",
+          "label": "tbsp, ground",
+          "grams": 7,
+          "kind": "tbsp"
+        },
+        {
+          "id": "tsp-3",
+          "label": "tsp, whole",
+          "grams": 3.4,
+          "kind": "tsp"
+        },
+        {
+          "id": "tsp-4",
+          "label": "tsp, ground",
+          "grams": 2.5,
+          "kind": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "green-beans",
+      "name": "Green beans, cooked",
+      "fdcId": 169141,
+      "usda": "Beans, snap, green, cooked, boiled, drained, without salt",
+      "aliases": [
+        "green beans"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 1.89,
+        "c": 7.88,
+        "f": 0.28,
+        "kcal": 35
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 125,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli, cooked",
+      "fdcId": 169967,
+      "usda": "Broccoli, cooked, boiled, drained, without salt",
+      "aliases": [
+        "broccoli"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.38,
+        "c": 7.18,
+        "f": 0.41,
+        "kcal": 35
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 78,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "stalk, large (11\"-12\" long)",
+          "grams": 280,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "stalk, medium (7-1/2\" - 8\" long)",
+          "grams": 180,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-3",
+          "label": "stalk, small (5\" long)",
+          "grams": 140,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "spear (about 5\" long)",
+          "grams": 37,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "spinach-raw",
+      "name": "Spinach, raw",
+      "fdcId": 168462,
+      "usda": "Spinach, raw",
+      "aliases": [
+        "spinach"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.86,
+        "c": 3.63,
+        "f": 0.39,
+        "kcal": 23
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 30,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "bunch",
+          "grams": 340,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "leaf",
+          "grams": 10,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "package (10 oz)",
+          "grams": 284,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "kale-raw",
+      "name": "Kale, raw",
+      "fdcId": 168421,
+      "usda": "Kale, raw",
+      "aliases": [
+        "kale"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.92,
+        "c": 4.42,
+        "f": 1.49,
+        "kcal": 35
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 21,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "asparagus",
+      "name": "Asparagus, cooked",
+      "fdcId": 168390,
+      "usda": "Asparagus, cooked, boiled, drained",
+      "aliases": [
+        "asparagus"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.4,
+        "c": 4.11,
+        "f": 0.22,
+        "kcal": 22
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 90,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "spears (1/2\" base)",
+          "grams": 60,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "bell-pepper",
+      "name": "Bell pepper",
+      "fdcId": 170108,
+      "usda": "Peppers, sweet, red, raw",
+      "aliases": [
+        "pepper",
+        "bell pepper"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.99,
+        "c": 6.03,
+        "f": 0.3,
+        "kcal": 26
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 149,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, sliced",
+          "grams": 92,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-2",
+          "label": "tablespoon",
+          "grams": 9.3,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-3",
+          "label": "large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)",
+          "grams": 164,
+          "kind": null
+        },
+        {
+          "id": "piece-4",
+          "label": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+          "grams": 119,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-5",
+          "label": "small",
+          "grams": 74,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "fdcId": 168409,
+      "usda": "Cucumber, with peel, raw",
+      "aliases": [
+        "cucumber"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.65,
+        "c": 3.63,
+        "f": 0.11,
+        "kcal": 15
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup slices",
+          "grams": 52,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "cucumber (8-1/4\")",
+          "grams": 301,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "fdcId": 170457,
+      "usda": "Tomatoes, red, ripe, raw, year round average",
+      "aliases": [
+        "tomato"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.88,
+        "c": 3.89,
+        "f": 0.2,
+        "kcal": 18
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup cherry tomatoes",
+          "grams": 149,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, chopped or sliced",
+          "grams": 180,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "Italian tomato",
+          "grams": 62,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "cherry",
+          "grams": 17,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "large whole (3\" dia)",
+          "grams": 182,
+          "kind": null
+        },
+        {
+          "id": "piece-5",
+          "label": "medium whole (2-3/5\" dia)",
+          "grams": 123,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "romaine",
+      "name": "Romaine lettuce",
+      "fdcId": 169247,
+      "usda": "Lettuce, cos or romaine, raw",
+      "aliases": [
+        "lettuce",
+        "romaine"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.23,
+        "c": 3.29,
+        "f": 0.3,
+        "kcal": 17
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup shredded",
+          "grams": 47,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "leaf inner",
+          "grams": 6,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "leaf outer",
+          "grams": 28,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "head",
+          "grams": 626,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "NLEA serving",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "carrot",
+      "name": "Carrots, raw",
+      "fdcId": 170393,
+      "usda": "Carrots, raw",
+      "aliases": [
+        "carrot"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.93,
+        "c": 9.58,
+        "f": 0.24,
+        "kcal": 41
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup chopped",
+          "grams": 128,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup grated",
+          "grams": 110,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup strips or slices",
+          "grams": 122,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-3",
+          "label": "large (7-1/4\" to 8-/1/2\" long)",
+          "grams": 72,
+          "kind": null
+        },
+        {
+          "id": "piece-4",
+          "label": "medium",
+          "grams": 61,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-5",
+          "label": "small (5-1/2\" long)",
+          "grams": 50,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "zucchini",
+      "name": "Zucchini, cooked",
+      "fdcId": 169292,
+      "usda": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+      "aliases": [
+        "zucchini"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.14,
+        "c": 2.69,
+        "f": 0.36,
+        "kcal": 15
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, sliced",
+          "grams": 180,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, mashed",
+          "grams": 120,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "cauliflower",
+      "name": "Cauliflower, cooked",
+      "fdcId": 170397,
+      "usda": "Cauliflower, cooked, boiled, drained, without salt",
+      "aliases": [
+        "cauliflower"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.84,
+        "c": 4.11,
+        "f": 0.45,
+        "kcal": 23
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup (1\" pieces)",
+          "grams": 62,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "flowerets",
+          "grams": 54,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "brussels",
+      "name": "Brussels sprouts, cooked",
+      "fdcId": 169971,
+      "usda": "Brussels sprouts, cooked, boiled, drained, without salt",
+      "aliases": [
+        "brussels sprouts"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.55,
+        "c": 7.1,
+        "f": 0.5,
+        "kcal": 36
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "sprout",
+          "grams": 21,
+          "kind": null
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 78,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "mushrooms",
+      "name": "Mushrooms, raw",
+      "fdcId": 169251,
+      "usda": "Mushrooms, white, raw",
+      "aliases": [
+        "mushrooms"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.09,
+        "c": 3.26,
+        "f": 0.34,
+        "kcal": 22
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, pieces or slices",
+          "grams": 70,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, whole",
+          "grams": 96,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "large",
+          "grams": 23,
+          "kind": null
+        },
+        {
+          "id": "piece-3",
+          "label": "medium",
+          "grams": 18,
+          "kind": "piece"
+        },
+        {
+          "id": "slice-4",
+          "label": "slice",
+          "grams": 6,
+          "kind": "slice"
+        },
+        {
+          "id": "srv-5",
+          "label": "small",
+          "grams": 10,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "fdcId": 170000,
+      "usda": "Onions, raw",
+      "aliases": [
+        "onion"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.1,
+        "c": 9.34,
+        "f": 0.1,
+        "kcal": 40
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 160,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, sliced",
+          "grams": 115,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-2",
+          "label": "tbsp chopped",
+          "grams": 10,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-3",
+          "label": "large",
+          "grams": 150,
+          "kind": null
+        },
+        {
+          "id": "slice-4",
+          "label": "slice, large (1/4\" thick)",
+          "grams": 38,
+          "kind": "slice"
+        },
+        {
+          "id": "piece-5",
+          "label": "medium (2-1/2\" dia)",
+          "grams": 110,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage, raw",
+      "fdcId": 169975,
+      "usda": "Cabbage, raw",
+      "aliases": [
+        "cabbage"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.28,
+        "c": 5.8,
+        "f": 0.1,
+        "kcal": 25
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 89,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, shredded",
+          "grams": 70,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "leaf, large",
+          "grams": 33,
+          "kind": null
+        },
+        {
+          "id": "piece-3",
+          "label": "leaf, medium",
+          "grams": 23,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-4",
+          "label": "head, small (about 4-1/2\" dia)",
+          "grams": 714,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "leaf",
+          "grams": 15,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "celery",
+      "name": "Celery",
+      "fdcId": 169988,
+      "usda": "Celery, raw",
+      "aliases": [
+        "celery"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.69,
+        "c": 2.97,
+        "f": 0.17,
+        "kcal": 14
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup chopped",
+          "grams": 101,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "NLEA serving",
+          "grams": 110,
+          "kind": null
+        },
+        {
+          "id": "tbsp-2",
+          "label": "tbsp",
+          "grams": 7.5,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-3",
+          "label": "stalk, large (11\"-12\" long)",
+          "grams": 64,
+          "kind": null
+        },
+        {
+          "id": "piece-4",
+          "label": "stalk, medium (7-1/2\" - 8\" long)",
+          "grams": 40,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-5",
+          "label": "stalk, small (5\" long)",
+          "grams": 17,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "corn-cooked",
+      "name": "Corn, cooked",
+      "fdcId": 169999,
+      "usda": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+      "aliases": [
+        "corn"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 3.41,
+        "c": 20.98,
+        "f": 1.5,
+        "kcal": 96
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "ear small (5-1/2\" to 6-1/2\" long)",
+          "grams": 89,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "ear medium (6-3/4\" to 7-1/2\" long)",
+          "grams": 103,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-2",
+          "label": "ear large (7-3/4\" to 9\" long)",
+          "grams": 118,
+          "kind": null
+        },
+        {
+          "id": "cup-3",
+          "label": "cup cut",
+          "grams": 149,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-4",
+          "label": "baby ear",
+          "grams": 8,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "peas-cooked",
+      "name": "Peas, cooked",
+      "fdcId": 170420,
+      "usda": "Peas, green, cooked, boiled, drained, without salt",
+      "aliases": [
+        "peas"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 5.36,
+        "c": 15.63,
+        "f": 0.22,
+        "kcal": 84
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 160,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "hummus",
+      "name": "Hummus",
+      "fdcId": 174289,
+      "usda": "Hummus, commercial",
+      "aliases": [
+        "hummus"
+      ],
+      "note": "",
+      "per100": {
+        "p": 7.78,
+        "c": 15,
+        "f": 17.82,
+        "kcal": 237
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 15,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 246,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "salsa",
+      "name": "Salsa",
+      "fdcId": 174524,
+      "usda": "Sauce, salsa, ready-to-serve",
+      "aliases": [
+        "salsa"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.52,
+        "c": 6.64,
+        "f": 0.17,
+        "kcal": 29
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 36,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 130,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "fdcId": 168556,
+      "usda": "Catsup",
+      "aliases": [
+        "ketchup"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.04,
+        "c": 27.4,
+        "f": 0.1,
+        "kcal": 101
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 17,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-1",
+          "label": "packet",
+          "grams": 9,
+          "kind": null
+        },
+        {
+          "id": "cup-2",
+          "label": "cup",
+          "grams": 240,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "mustard",
+      "name": "Yellow mustard",
+      "fdcId": 172234,
+      "usda": "Mustard, prepared, yellow",
+      "aliases": [
+        "mustard"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.74,
+        "c": 5.83,
+        "f": 3.34,
+        "kcal": 60
+      },
+      "servings": [
+        {
+          "id": "tsp-0",
+          "label": "tsp or 1 packet",
+          "grams": 5,
+          "kind": "tsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 249,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "mayo",
+      "name": "Mayonnaise",
+      "fdcId": 171009,
+      "usda": "Salad dressing, mayonnaise, regular",
+      "aliases": [
+        "mayo",
+        "mayonnaise"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.96,
+        "c": 0.57,
+        "f": 74.85,
+        "kcal": 680
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 13.8,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 220,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "packet",
+          "grams": 10,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "soy-sauce",
+      "name": "Soy sauce",
+      "fdcId": 174277,
+      "usda": "Soy sauce made from soy and wheat (shoyu)",
+      "aliases": [
+        "soy sauce"
+      ],
+      "note": "",
+      "per100": {
+        "p": 8.14,
+        "c": 4.93,
+        "f": 0.57,
+        "kcal": 53
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 16,
+          "kind": "tbsp"
+        },
+        {
+          "id": "tsp-1",
+          "label": "tsp",
+          "grams": 5.3,
+          "kind": "tsp"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup",
+          "grams": 255,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-3",
+          "label": "individual packet",
+          "grams": 8.9,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "beef-jerky",
+      "name": "Beef jerky",
+      "fdcId": 167536,
+      "usda": "Snacks, beef jerky, chopped and formed",
+      "aliases": [
+        "jerky"
+      ],
+      "note": "",
+      "per100": {
+        "p": 33.2,
+        "c": 11,
+        "f": 25.6,
+        "kcal": 410
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "piece, large",
+          "grams": 20,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "dark-chocolate",
+      "name": "Dark chocolate, 70–85%",
+      "fdcId": 170273,
+      "usda": "Chocolate, dark, 70-85% cacao solids",
+      "aliases": [
+        "chocolate"
+      ],
+      "note": "",
+      "per100": {
+        "p": 7.79,
+        "c": 45.9,
+        "f": 42.63,
+        "kcal": 598
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "bar",
+          "grams": 101,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "applesauce",
+      "name": "Applesauce, unsweetened",
+      "fdcId": 171695,
+      "usda": "Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA's Food Distribution Program)",
+      "aliases": [
+        "applesauce"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.17,
+        "c": 11.27,
+        "f": 0.1,
+        "kcal": 42
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 244,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "orange-juice",
+      "name": "Orange juice",
+      "fdcId": 169098,
+      "usda": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+      "aliases": [
+        "orange juice"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.7,
+        "c": 10.4,
+        "f": 0.2,
+        "kcal": 45
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 248,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "fl oz",
+          "grams": 31,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "fruit yields",
+          "grams": 86,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee, brewed",
+      "fdcId": 171890,
+      "usda": "Beverages, coffee, brewed, prepared with tap water",
+      "aliases": [
+        "coffee"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.12,
+        "c": 0,
+        "f": 0.02,
+        "kcal": 1
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "fl oz",
+          "grams": 29.6,
+          "kind": null
+        },
+        {
+          "id": "cup-1",
+          "label": "cup (8 fl oz)",
+          "grams": 237,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "saltines",
+      "name": "Saltine crackers",
+      "fdcId": 172746,
+      "usda": "Crackers, saltines (includes oyster, soda, soup)",
+      "aliases": [
+        "crackers",
+        "saltines"
+      ],
+      "note": "",
+      "per100": {
+        "p": 9.46,
+        "c": 74.05,
+        "f": 8.64,
+        "kcal": 418
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "crackers",
+          "grams": 14.9,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 14.2,
+          "kind": null
+        },
+        {
+          "id": "cup-2",
+          "label": "cup, crushed",
+          "grams": 70,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-3",
+          "label": "crackers square (1 serving)",
+          "grams": 15,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "cracker square",
+          "grams": 3,
+          "kind": null
+        },
+        {
+          "id": "srv-5",
+          "label": "cracker, round large",
+          "grams": 10,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pretzels",
+      "name": "Pretzels",
+      "fdcId": 167555,
+      "usda": "Snacks, pretzels, hard, plain, salted",
+      "aliases": [
+        "pretzels"
+      ],
+      "note": "",
+      "per100": {
+        "p": 10.04,
+        "c": 80.39,
+        "f": 2.93,
+        "kcal": 384
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "twists",
+          "grams": 60,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "barley-cooked",
+      "name": "Barley, cooked",
+      "fdcId": 170285,
+      "usda": "Barley, pearled, cooked",
+      "aliases": [
+        "barley"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 2.26,
+        "c": 28.22,
+        "f": 0.44,
+        "kcal": 123
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 157,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "polenta-cooked",
+      "name": "Cornmeal, cooked",
+      "fdcId": 168867,
+      "usda": "Cornmeal, degermed, enriched, yellow",
+      "aliases": [
+        "polenta",
+        "grits"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 7.11,
+        "c": 79.45,
+        "f": 1.75,
+        "kcal": 370
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 157,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "plantain-cooked",
+      "name": "Plantain, cooked",
+      "fdcId": 168200,
+      "usda": "Plantains, yellow, fried, Latino restaurant",
+      "aliases": [
+        "plantain"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.42,
+        "c": 40.77,
+        "f": 7.51,
+        "kcal": 236
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 169,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "dried-cranberries",
+      "name": "Dried cranberries",
+      "fdcId": 171723,
+      "usda": "Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)",
+      "aliases": [
+        "cranberries"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.17,
+        "c": 82.8,
+        "f": 1.09,
+        "kcal": 308
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 40,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "coconut-oil",
+      "name": "Coconut oil",
+      "fdcId": 171412,
+      "usda": "Oil, coconut",
+      "aliases": [
+        "coconut oil"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0,
+        "c": 0,
+        "f": 99.06,
+        "kcal": 892
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 13.6,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 218,
+          "kind": "cup"
+        },
+        {
+          "id": "tsp-2",
+          "label": "tsp",
+          "grams": 4.5,
+          "kind": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "sesame-oil",
+      "name": "Sesame oil",
+      "fdcId": 171016,
+      "usda": "Oil, sesame, salad or cooking",
+      "aliases": [
+        "sesame oil"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0,
+        "c": 0,
+        "f": 100,
+        "kcal": 884
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tablespoon",
+          "grams": 13.6,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 218,
+          "kind": "cup"
+        },
+        {
+          "id": "tsp-2",
+          "label": "tsp",
+          "grams": 4.5,
+          "kind": "tsp"
+        }
+      ]
+    },
+    {
+      "id": "sunflower-seeds",
+      "name": "Sunflower seeds",
+      "fdcId": 170563,
+      "usda": "Seeds, sunflower seed kernels, dry roasted, without salt",
+      "aliases": [
+        "sunflower seeds"
+      ],
+      "note": "",
+      "per100": {
+        "p": 19.33,
+        "c": 24.07,
+        "f": 49.8,
+        "kcal": 582
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 128,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "macadamia",
+      "name": "Macadamia nuts",
+      "fdcId": 170178,
+      "usda": "Nuts, macadamia nuts, raw",
+      "aliases": [
+        "macadamia"
+      ],
+      "note": "",
+      "per100": {
+        "p": 7.91,
+        "c": 13.82,
+        "f": 75.77,
+        "kcal": 718
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, whole or halves",
+          "grams": 134,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz (10-12 kernels)",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "hemp",
+      "name": "Hemp seeds",
+      "fdcId": 170148,
+      "usda": "Seeds, hemp seed, hulled",
+      "aliases": [
+        "hemp"
+      ],
+      "note": "",
+      "per100": {
+        "p": 31.56,
+        "c": 8.67,
+        "f": 48.75,
+        "kcal": 553
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 30,
+          "kind": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "refried-beans",
+      "name": "Refried beans",
+      "fdcId": 172438,
+      "usda": "Refried beans, canned, traditional style",
+      "aliases": [
+        "refried beans"
+      ],
+      "note": "",
+      "per100": {
+        "p": 4.98,
+        "c": 13.55,
+        "f": 2.01,
+        "kcal": 90
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 238,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "can",
+          "grams": 442,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "roll",
+      "name": "Dinner roll",
+      "fdcId": 172796,
+      "usda": "Rolls, hamburger or hotdog, plain",
+      "aliases": [
+        "bun",
+        "roll"
+      ],
+      "note": "",
+      "per100": {
+        "p": 9.77,
+        "c": 50.12,
+        "f": 3.91,
+        "kcal": 279
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "roll 1 serving",
+          "grams": 44,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pancake",
+      "name": "Pancake",
+      "fdcId": 175009,
+      "usda": "Pancakes, plain, prepared from recipe",
+      "aliases": [
+        "pancake"
+      ],
+      "note": "",
+      "per100": {
+        "p": 6.4,
+        "c": 28.3,
+        "f": 9.7,
+        "kcal": 227
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "pancake (4\" dia)",
+          "grams": 38,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "pancake (6\" dia)",
+          "grams": 77,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "maple",
+      "name": "Maple syrup",
+      "fdcId": 169661,
+      "usda": "Syrups, maple",
+      "aliases": [
+        "maple syrup",
+        "syrup"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.04,
+        "c": 67.04,
+        "f": 0.06,
+        "kcal": 260
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 20,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "serving 1/4 cup",
+          "grams": 83,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup",
+          "grams": 315,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "jam",
+      "name": "Strawberry jam",
+      "fdcId": 169058,
+      "usda": "Jams and preserves, no sugar (with sodium saccharin), any flavor",
+      "aliases": [
+        "jam"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.3,
+        "c": 53.42,
+        "f": 0.3,
+        "kcal": 132
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 224,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 14,
+          "kind": "tbsp"
+        }
+      ]
+    },
+    {
+      "id": "cream",
+      "name": "Half and half",
+      "fdcId": 171255,
+      "usda": "Cream, fluid, half and half",
+      "aliases": [
+        "half and half",
+        "cream"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.13,
+        "c": 4.3,
+        "f": 11.5,
+        "kcal": 131
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "fl oz",
+          "grams": 30.2,
+          "kind": null
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 15,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup",
+          "grams": 242,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-3",
+          "label": "container, individual (.5 fl oz)",
+          "grams": 15,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "sour-cream",
+      "name": "Sour cream",
+      "fdcId": 171257,
+      "usda": "Cream, sour, cultured",
+      "aliases": [
+        "sour cream"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.44,
+        "c": 4.63,
+        "f": 19.35,
+        "kcal": 198
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 12,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 230,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan",
+      "fdcId": 171247,
+      "usda": "Cheese, parmesan, grated",
+      "aliases": [
+        "parmesan"
+      ],
+      "note": "",
+      "per100": {
+        "p": 28.42,
+        "c": 13.91,
+        "f": 27.84,
+        "kcal": 420
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 100,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 5,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-2",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "provolone",
+      "name": "Provolone",
+      "fdcId": 170850,
+      "usda": "Cheese, provolone",
+      "aliases": [
+        "provolone"
+      ],
+      "note": "",
+      "per100": {
+        "p": 25.58,
+        "c": 2.14,
+        "f": 26.62,
+        "kcal": 351
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, diced",
+          "grams": 132,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "cubic inch",
+          "grams": 17,
+          "kind": null
+        },
+        {
+          "id": "slice-3",
+          "label": "slice (1 oz)",
+          "grams": 28,
+          "kind": "slice"
+        },
+        {
+          "id": "srv-4",
+          "label": "package (6 oz)",
+          "grams": 170,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "turkey-deli",
+      "name": "Turkey breast, deli",
+      "fdcId": 172941,
+      "usda": "Turkey breast, sliced, prepackaged",
+      "aliases": [
+        "deli turkey"
+      ],
+      "note": "",
+      "per100": {
+        "p": 14.81,
+        "c": 2.2,
+        "f": 3.77,
+        "kcal": 106
+      },
+      "servings": [
+        {
+          "id": "slice-0",
+          "label": "slice",
+          "grams": 16,
+          "kind": "slice"
+        }
+      ]
+    },
+    {
+      "id": "rotisserie",
+      "name": "Chicken, rotisserie, breast",
+      "fdcId": 171518,
+      "usda": "Chicken, broilers or fryers, rotisserie, original seasoning, breast, meat only, cooked",
+      "aliases": [
+        "rotisserie"
+      ],
+      "note": "",
+      "per100": {
+        "p": 28,
+        "c": 0,
+        "f": 2.79,
+        "kcal": 137
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "breast breast with skin and bone",
+          "grams": 483,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "canned-chicken",
+      "name": "Chicken, canned",
+      "fdcId": 171099,
+      "usda": "Chicken, canned, meat only, with broth",
+      "aliases": [
+        "canned chicken"
+      ],
+      "note": "",
+      "per100": {
+        "p": 21.77,
+        "c": 0,
+        "f": 7.95,
+        "kcal": 165
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "can (5 oz)",
+          "grams": 142,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "name": "Duck, cooked",
+      "fdcId": 172411,
+      "usda": "Duck, domesticated, meat only, cooked, roasted",
+      "aliases": [
+        "duck"
+      ],
+      "note": "",
+      "per100": {
+        "p": 23.48,
+        "c": 0,
+        "f": 11.2,
+        "kcal": 201
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped or diced",
+          "grams": 140,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "unit (yield from 1 lb ready-to-cook duck)",
+          "grams": 100,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "duck",
+          "grams": 221,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "venison",
+      "name": "Venison, cooked",
+      "fdcId": 175085,
+      "usda": "Game meat, deer, cooked, roasted",
+      "aliases": [
+        "venison",
+        "deer"
+      ],
+      "note": "",
+      "per100": {
+        "p": 30.21,
+        "c": 0,
+        "f": 3.19,
+        "kcal": 158
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "piece-1",
+          "label": "piece, cooked (yield from 1 lb raw meat, boneless)",
+          "grams": 340,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "halibut",
+      "name": "Halibut, cooked",
+      "fdcId": 174201,
+      "usda": "Fish, halibut, Atlantic and Pacific, cooked, dry heat",
+      "aliases": [
+        "halibut"
+      ],
+      "note": "",
+      "per100": {
+        "p": 22.54,
+        "c": 0,
+        "f": 1.61,
+        "kcal": 111
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "fillet",
+          "grams": 159,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "trout",
+      "name": "Trout, cooked",
+      "fdcId": 173718,
+      "usda": "Fish, trout, rainbow, farmed, cooked, dry heat",
+      "aliases": [
+        "trout"
+      ],
+      "note": "",
+      "per100": {
+        "p": 23.8,
+        "c": 0,
+        "f": 7.38,
+        "kcal": 168
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "fillet",
+          "grams": 71,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "crab",
+      "name": "Crab, cooked",
+      "fdcId": 174205,
+      "usda": "Crustaceans, crab, blue, cooked, moist heat",
+      "aliases": [
+        "crab"
+      ],
+      "note": "",
+      "per100": {
+        "p": 17.88,
+        "c": 0,
+        "f": 0.74,
+        "kcal": 83
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, flaked and pieces",
+          "grams": 118,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup (not packed)",
+          "grams": 135,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "mussels",
+      "name": "Mussels, cooked",
+      "fdcId": 174217,
+      "usda": "Mollusks, mussel, blue, cooked, moist heat",
+      "aliases": [
+        "mussels"
+      ],
+      "note": "",
+      "per100": {
+        "p": 23.8,
+        "c": 7.39,
+        "f": 4.48,
+        "kcal": 172
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "lobster",
+      "name": "Lobster, cooked",
+      "fdcId": 174209,
+      "usda": "Crustaceans, lobster, northern, cooked, moist heat",
+      "aliases": [
+        "lobster"
+      ],
+      "note": "",
+      "per100": {
+        "p": 19,
+        "c": 0,
+        "f": 0.86,
+        "kcal": 89
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 145,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "octopus",
+      "name": "Octopus, cooked",
+      "fdcId": 174249,
+      "usda": "Mollusks, octopus, common, cooked, moist heat",
+      "aliases": [
+        "octopus"
+      ],
+      "note": "",
+      "per100": {
+        "p": 29.82,
+        "c": 4.4,
+        "f": 2.08,
+        "kcal": 164
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "oz",
+          "grams": 85,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "egg-raw",
+      "name": "Egg, raw",
+      "fdcId": 171287,
+      "usda": "Egg, whole, raw, fresh",
+      "aliases": [
+        "raw egg"
+      ],
+      "note": "",
+      "per100": {
+        "p": 12.56,
+        "c": 0.72,
+        "f": 9.51,
+        "kcal": 143
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "large",
+          "grams": 50,
+          "kind": null
+        },
+        {
+          "id": "srv-1",
+          "label": "extra large",
+          "grams": 56,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "jumbo",
+          "grams": 63,
+          "kind": null
+        },
+        {
+          "id": "cup-3",
+          "label": "cup (4.86 large eggs)",
+          "grams": 243,
+          "kind": "cup"
+        },
+        {
+          "id": "piece-4",
+          "label": "medium",
+          "grams": 44,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-5",
+          "label": "small",
+          "grams": 38,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "beets",
+      "name": "Beets, cooked",
+      "fdcId": 169146,
+      "usda": "Beets, cooked, boiled, drained",
+      "aliases": [
+        "beets"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.68,
+        "c": 9.96,
+        "f": 0.18,
+        "kcal": 44
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup slices",
+          "grams": 85,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "beets (2\" dia, sphere)",
+          "grams": 100,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "squash",
+      "name": "Butternut squash, cooked",
+      "fdcId": 169296,
+      "usda": "Squash, winter, butternut, cooked, baked, without salt",
+      "aliases": [
+        "butternut",
+        "squash"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 0.9,
+        "c": 10.49,
+        "f": 0.09,
+        "kcal": 40
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, cubes",
+          "grams": 205,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin, cooked",
+      "fdcId": 168449,
+      "usda": "Pumpkin, cooked, boiled, drained, without salt",
+      "aliases": [
+        "pumpkin"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.72,
+        "c": 4.9,
+        "f": 0.07,
+        "kcal": 20
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, mashed",
+          "grams": 245,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "artichoke",
+      "name": "Artichoke, cooked",
+      "fdcId": 168386,
+      "usda": "Artichokes, (globe or french), cooked, boiled, drained, without salt",
+      "aliases": [
+        "artichoke"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.89,
+        "c": 11.95,
+        "f": 0.34,
+        "kcal": 53
+      },
+      "servings": [
+        {
+          "id": "piece-0",
+          "label": "artichoke, medium",
+          "grams": 120,
+          "kind": "piece"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup hearts",
+          "grams": 84,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "eggplant",
+      "name": "Eggplant, cooked",
+      "fdcId": 169229,
+      "usda": "Eggplant, cooked, boiled, drained, without salt",
+      "aliases": [
+        "eggplant"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.83,
+        "c": 8.73,
+        "f": 0.23,
+        "kcal": 35
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup (1\" cubes)",
+          "grams": 99,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "green-onion",
+      "name": "Green onion",
+      "fdcId": 170005,
+      "usda": "Onions, spring or scallions (includes tops and bulb), raw",
+      "aliases": [
+        "scallion",
+        "green onion"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.83,
+        "c": 7.34,
+        "f": 0.19,
+        "kcal": 32
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 100,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp chopped",
+          "grams": 6,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-2",
+          "label": "large",
+          "grams": 25,
+          "kind": null
+        },
+        {
+          "id": "piece-3",
+          "label": "medium (4-1/8\" long)",
+          "grams": 15,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-4",
+          "label": "small (3\" long)",
+          "grams": 5,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "fdcId": 169230,
+      "usda": "Garlic, raw",
+      "aliases": [
+        "garlic"
+      ],
+      "note": "",
+      "per100": {
+        "p": 6.36,
+        "c": 33.06,
+        "f": 0.5,
+        "kcal": 149
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 136,
+          "kind": "cup"
+        },
+        {
+          "id": "tsp-1",
+          "label": "tsp",
+          "grams": 2.8,
+          "kind": "tsp"
+        },
+        {
+          "id": "srv-2",
+          "label": "clove",
+          "grams": 3,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "cloves",
+          "grams": 9,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger",
+      "fdcId": 169231,
+      "usda": "Ginger root, raw",
+      "aliases": [
+        "ginger"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.82,
+        "c": 17.77,
+        "f": 0.75,
+        "kcal": 80
+      },
+      "servings": [
+        {
+          "id": "tsp-0",
+          "label": "tsp",
+          "grams": 2,
+          "kind": "tsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup slices (1\" dia)",
+          "grams": 24,
+          "kind": "cup"
+        },
+        {
+          "id": "slice-2",
+          "label": "slices (1\" dia)",
+          "grams": 11,
+          "kind": "slice"
+        }
+      ]
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon juice",
+      "fdcId": 167747,
+      "usda": "Lemon juice, raw",
+      "aliases": [
+        "lemon"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.35,
+        "c": 6.9,
+        "f": 0.24,
+        "kcal": 22
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 244,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "fl oz",
+          "grams": 30.5,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "lemon yields",
+          "grams": 48,
+          "kind": null
+        },
+        {
+          "id": "srv-3",
+          "label": "wedge yields",
+          "grams": 5.9,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "lime",
+      "name": "Lime juice",
+      "fdcId": 168156,
+      "usda": "Lime juice, raw",
+      "aliases": [
+        "lime"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.42,
+        "c": 8.42,
+        "f": 0.07,
+        "kcal": 25
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 242,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "fl oz",
+          "grams": 30.8,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "lime yields",
+          "grams": 44,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "coconut-water",
+      "name": "Coconut water",
+      "fdcId": 170174,
+      "usda": "Nuts, coconut water (liquid from coconuts)",
+      "aliases": [
+        "coconut water"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.72,
+        "c": 3.71,
+        "f": 0.2,
+        "kcal": 19
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 240,
+          "kind": "cup"
+        },
+        {
+          "id": "tbsp-1",
+          "label": "tbsp",
+          "grams": 15,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-2",
+          "label": "coconut yields",
+          "grams": 206,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "almonds-roasted",
+      "name": "Almonds, dry roasted",
+      "fdcId": 170158,
+      "usda": "Nuts, almonds, dry roasted, without salt added",
+      "aliases": [
+        "roasted almonds"
+      ],
+      "note": "",
+      "per100": {
+        "p": 20.96,
+        "c": 21.01,
+        "f": 52.54,
+        "kcal": 598
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup whole kernels",
+          "grams": 138,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz (22 whole kernels)",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pecans",
+      "name": "Pecans",
+      "fdcId": 170182,
+      "usda": "Nuts, pecans",
+      "aliases": [
+        "pecans"
+      ],
+      "note": "",
+      "per100": {
+        "p": 9.17,
+        "c": 13.86,
+        "f": 71.97,
+        "kcal": 691
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 109,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, halves",
+          "grams": 99,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "oz (19 halves)",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "hazelnuts",
+      "name": "Hazelnuts",
+      "fdcId": 170581,
+      "usda": "Nuts, hazelnuts or filberts",
+      "aliases": [
+        "hazelnuts"
+      ],
+      "note": "",
+      "per100": {
+        "p": 14.95,
+        "c": 16.7,
+        "f": 60.75,
+        "kcal": 628
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 115,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, ground",
+          "grams": 75,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-2",
+          "label": "cup, whole",
+          "grams": 135,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-3",
+          "label": "oz (21 whole kernels)",
+          "grams": 28.4,
+          "kind": null
+        },
+        {
+          "id": "srv-4",
+          "label": "nuts",
+          "grams": 14,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil nuts",
+      "fdcId": 170569,
+      "usda": "Nuts, brazilnuts, dried, unblanched",
+      "aliases": [
+        "brazil nuts"
+      ],
+      "note": "",
+      "per100": {
+        "p": 14.32,
+        "c": 11.74,
+        "f": 67.1,
+        "kcal": 659
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, whole",
+          "grams": 133,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "kernel",
+          "grams": 5,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "oz (6 kernels)",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tahini",
+      "name": "Tahini",
+      "fdcId": 170189,
+      "usda": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+      "aliases": [
+        "tahini"
+      ],
+      "note": "",
+      "per100": {
+        "p": 17,
+        "c": 21.19,
+        "f": 53.76,
+        "kcal": 595
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 15,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-1",
+          "label": "oz",
+          "grams": 28.4,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "olives",
+      "name": "Black olives",
+      "fdcId": 169094,
+      "usda": "Olives, ripe, canned (small-extra large)",
+      "aliases": [
+        "olives"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.84,
+        "c": 6.04,
+        "f": 10.9,
+        "kcal": 116
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 8.4,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-1",
+          "label": "large",
+          "grams": 4.4,
+          "kind": null
+        },
+        {
+          "id": "srv-2",
+          "label": "small",
+          "grams": 3.2,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "pickles",
+      "name": "Dill pickle",
+      "fdcId": 168558,
+      "usda": "Pickles, cucumber, dill or kosher dill",
+      "aliases": [
+        "pickle"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.5,
+        "c": 2.41,
+        "f": 0.3,
+        "kcal": 12
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "spear, small",
+          "grams": 35,
+          "kind": null
+        },
+        {
+          "id": "slice-1",
+          "label": "slice",
+          "grams": 7,
+          "kind": "slice"
+        },
+        {
+          "id": "srv-2",
+          "label": "large (4\" long)",
+          "grams": 135,
+          "kind": null
+        },
+        {
+          "id": "cup-3",
+          "label": "cup, chopped or diced",
+          "grams": 143,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-4",
+          "label": "cup (about 23 slices)",
+          "grams": 155,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "sauerkraut",
+      "name": "Sauerkraut",
+      "fdcId": 169279,
+      "usda": "Sauerkraut, canned, solids and liquids",
+      "aliases": [
+        "sauerkraut"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.91,
+        "c": 4.28,
+        "f": 0.14,
+        "kcal": 19
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 142,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, undrained",
+          "grams": 236,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "kimchi",
+      "name": "Kimchi",
+      "fdcId": 170392,
+      "usda": "Cabbage, kimchi",
+      "aliases": [
+        "kimchi"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.1,
+        "c": 2.4,
+        "f": 0.5,
+        "kcal": 15
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 150,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "miso",
+      "name": "Miso",
+      "fdcId": 172442,
+      "usda": "Miso",
+      "aliases": [
+        "miso"
+      ],
+      "note": "",
+      "per100": {
+        "p": 12.79,
+        "c": 25.37,
+        "f": 6.01,
+        "kcal": 198
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "tbsp",
+          "grams": 17,
+          "kind": "tbsp"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 275,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "protein-pea",
+      "name": "Pea protein",
+      "fdcId": 173177,
+      "usda": "Beverages, Whey protein powder isolate",
+      "aliases": [
+        "pea protein"
+      ],
+      "note": "",
+      "per100": {
+        "p": 58.14,
+        "c": 29.07,
+        "f": 1.16,
+        "kcal": 359
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "scoop",
+          "grams": 86,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "collagen",
+      "name": "Gelatin, dry",
+      "fdcId": 169599,
+      "usda": "Gelatins, dry powder, unsweetened",
+      "aliases": [
+        "gelatin",
+        "collagen"
+      ],
+      "note": "",
+      "per100": {
+        "p": 85.6,
+        "c": 0,
+        "f": 0.1,
+        "kcal": 335
+      },
+      "servings": [
+        {
+          "id": "tbsp-0",
+          "label": "envelope (1 tbsp)",
+          "grams": 7,
+          "kind": "tbsp"
+        },
+        {
+          "id": "srv-1",
+          "label": "package (1 oz)",
+          "grams": 28,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "rice-noodles",
+      "name": "Rice noodles, cooked",
+      "fdcId": 168914,
+      "usda": "Rice noodles, cooked",
+      "aliases": [
+        "rice noodles"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 1.79,
+        "c": 24.01,
+        "f": 0.2,
+        "kcal": 108
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 176,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "soba",
+      "name": "Soba noodles, cooked",
+      "fdcId": 168907,
+      "usda": "Noodles, japanese, soba, cooked",
+      "aliases": [
+        "soba"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 5.06,
+        "c": 21.44,
+        "f": 0.1,
+        "kcal": 99
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 114,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "gnocchi",
+      "name": "Potato gnocchi",
+      "fdcId": 169307,
+      "usda": "Sweet potato, frozen, cooked, baked, without salt",
+      "aliases": [
+        "gnocchi"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 1.71,
+        "c": 23.4,
+        "f": 0.12,
+        "kcal": 100
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, cubes",
+          "grams": 176,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "corn-raw",
+      "name": "Corn, raw",
+      "fdcId": 169998,
+      "usda": "Corn, sweet, yellow, raw",
+      "aliases": [
+        "raw corn"
+      ],
+      "note": "",
+      "per100": {
+        "p": 3.27,
+        "c": 18.7,
+        "f": 1.35,
+        "kcal": 86
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 145,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "ear, large (7-3/4\" to 9\" long) yields",
+          "grams": 143,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "ear, medium (6-3/4\" to 7-1/2\" long) yields",
+          "grams": 102,
+          "kind": "piece"
+        },
+        {
+          "id": "srv-3",
+          "label": "ear, small (5-1/2\" to 6-1/2\" long)",
+          "grams": 73,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "cabbage-cooked",
+      "name": "Cabbage, cooked",
+      "fdcId": 169976,
+      "usda": "Cabbage, cooked, boiled, drained, without salt",
+      "aliases": [
+        "cooked cabbage"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.27,
+        "c": 5.51,
+        "f": 0.06,
+        "kcal": 23
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, shredded",
+          "grams": 75,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "snap-peas",
+      "name": "Snap peas",
+      "fdcId": 170010,
+      "usda": "Peas, edible-podded, raw",
+      "aliases": [
+        "snap peas",
+        "snow peas"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.8,
+        "c": 7.55,
+        "f": 0.2,
+        "kcal": 42
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, chopped",
+          "grams": 98,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, whole",
+          "grams": 63,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-2",
+          "label": "pea pods",
+          "grams": 34,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "jicama",
+      "name": "Jicama",
+      "fdcId": 170073,
+      "usda": "Yambean (jicama), raw",
+      "aliases": [
+        "jicama"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.72,
+        "c": 8.82,
+        "f": 0.09,
+        "kcal": 38
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup slices",
+          "grams": 120,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 130,
+          "kind": "cup"
+        },
+        {
+          "id": "piece-2",
+          "label": "medium",
+          "grams": 659,
+          "kind": "piece"
+        },
+        {
+          "id": "slice-3",
+          "label": "slice",
+          "grams": 6,
+          "kind": "slice"
+        },
+        {
+          "id": "srv-4",
+          "label": "small",
+          "grams": 365,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "radish",
+      "name": "Radishes",
+      "fdcId": 169276,
+      "usda": "Radishes, raw",
+      "aliases": [
+        "radish"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.68,
+        "c": 3.4,
+        "f": 0.1,
+        "kcal": 16
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup slices",
+          "grams": 116,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "large (1\" to 1-1/4\" dia)",
+          "grams": 9,
+          "kind": null
+        },
+        {
+          "id": "piece-2",
+          "label": "medium (3/4\" to 1\" dia)",
+          "grams": 4.5,
+          "kind": "piece"
+        },
+        {
+          "id": "slice-3",
+          "label": "slice",
+          "grams": 1,
+          "kind": "slice"
+        },
+        {
+          "id": "srv-4",
+          "label": "small",
+          "grams": 2,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "turnip",
+      "name": "Turnips, cooked",
+      "fdcId": 170058,
+      "usda": "Turnips, cooked, boiled, drained, without salt",
+      "aliases": [
+        "turnip"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.71,
+        "c": 5.06,
+        "f": 0.08,
+        "kcal": 22
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, cubes",
+          "grams": 156,
+          "kind": "cup"
+        },
+        {
+          "id": "cup-1",
+          "label": "cup, mashed",
+          "grams": 230,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "parsnip",
+      "name": "Parsnips, cooked",
+      "fdcId": 170009,
+      "usda": "Parsnips, cooked, boiled, drained, without salt",
+      "aliases": [
+        "parsnip"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 1.32,
+        "c": 17.01,
+        "f": 0.3,
+        "kcal": 71
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup slices",
+          "grams": 78,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "parsnip (9\" long)",
+          "grams": 160,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "beet-greens",
+      "name": "Swiss chard",
+      "fdcId": 169991,
+      "usda": "Chard, swiss, raw",
+      "aliases": [
+        "chard",
+        "swiss chard"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.8,
+        "c": 3.74,
+        "f": 0.2,
+        "kcal": 19
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 36,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "leaf",
+          "grams": 48,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "arugula",
+      "name": "Arugula",
+      "fdcId": 169387,
+      "usda": "Arugula, raw",
+      "aliases": [
+        "arugula"
+      ],
+      "note": "",
+      "per100": {
+        "p": 2.58,
+        "c": 3.65,
+        "f": 0.66,
+        "kcal": 25
+      },
+      "servings": [
+        {
+          "id": "srv-0",
+          "label": "leaf",
+          "grams": 2,
+          "kind": null
+        },
+        {
+          "id": "cup-1",
+          "label": "cup",
+          "grams": 10,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "bok-choy",
+      "name": "Bok choy, cooked",
+      "fdcId": 170391,
+      "usda": "Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
+      "aliases": [
+        "bok choy"
+      ],
+      "note": "",
+      "per100": {
+        "p": 1.56,
+        "c": 1.78,
+        "f": 0.16,
+        "kcal": 12
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, shredded",
+          "grams": 170,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "spaghetti-squash",
+      "name": "Spaghetti squash, cooked",
+      "fdcId": 169299,
+      "usda": "Squash, winter, spaghetti, cooked, boiled, drained, or baked, without salt",
+      "aliases": [
+        "spaghetti squash"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 0.66,
+        "c": 6.46,
+        "f": 0.26,
+        "kcal": 27
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 155,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "acorn-squash",
+      "name": "Acorn squash, cooked",
+      "fdcId": 169293,
+      "usda": "Squash, winter, acorn, cooked, baked, without salt",
+      "aliases": [
+        "acorn squash"
+      ],
+      "note": "Values are for cooked weight.",
+      "per100": {
+        "p": 1.12,
+        "c": 14.58,
+        "f": 0.14,
+        "kcal": 56
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup, cubes",
+          "grams": 205,
+          "kind": "cup"
+        }
+      ]
+    },
+    {
+      "id": "mango-frozen",
+      "name": "Mango, frozen",
+      "fdcId": 169910,
+      "usda": "Mangos, raw",
+      "aliases": [
+        "frozen mango"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.82,
+        "c": 14.98,
+        "f": 0.38,
+        "kcal": 60
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup pieces",
+          "grams": 165,
+          "kind": "cup"
+        },
+        {
+          "id": "piece-1",
+          "label": "fruit without refuse",
+          "grams": 336,
+          "kind": "piece"
+        }
+      ]
+    },
+    {
+      "id": "mixed-berries",
+      "name": "Mixed berries use blueberries as the default berry",
+      "fdcId": 171711,
+      "usda": "Blueberries, raw",
+      "aliases": [
+        "mixed berries"
+      ],
+      "note": "",
+      "per100": {
+        "p": 0.74,
+        "c": 14.49,
+        "f": 0.33,
+        "kcal": 57
+      },
+      "servings": [
+        {
+          "id": "cup-0",
+          "label": "cup",
+          "grams": 148,
+          "kind": "cup"
+        },
+        {
+          "id": "srv-1",
+          "label": "berries",
+          "grams": 68,
+          "kind": null
+        }
+      ]
+    },
+    {
+      "id": "tj-chicken-shawarma",
+      "name": "Trader Joe's chicken shawarma",
+      "fdcId": null,
+      "usda": "Open Food Facts: Shawarma Chicken Thighs, Trader Joe's",
+      "aliases": [
+        "shawarma",
+        "trader joe's chicken shawarma",
+        "tj shawarma"
+      ],
+      "note": "Trader Joe's shawarma chicken thighs.",
+      "per100": {
+        "p": 18.75,
+        "c": 2.68,
+        "f": 6.25,
+        "kcal": 143
+      },
+      "servings": [
+        {
+          "id": "piece-0",
+          "label": "1 thigh",
+          "grams": 112,
+          "kind": "piece"
+        }
+      ]
+    }
+  ]
+}

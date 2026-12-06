@@ -32,7 +32,7 @@ export function Train() {
   const groups = query.trim() ? [{ label: `${filtered.length} results`, items: filtered }] : groupMonths(filtered);
   const sugarCount = workouts.filter((workout) => workout.origin === "sugarwod").length;
   const month = seed.months?.[0];
-  const prs = seed.prs.filter((pr) => {
+  const prs = [...seed.prs, ...(state.prs || [])].filter((pr, index, list) => list.findIndex((item) => item.name === pr.name && item.date === pr.date && item.result === pr.result) === index).filter((pr) => {
     const needle = prQuery.trim().toLowerCase();
     if (!needle) return true;
     return `${pr.name} ${pr.notes} ${pr.result}`.toLowerCase().includes(needle);

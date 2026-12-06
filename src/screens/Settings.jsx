@@ -24,7 +24,7 @@ function NumField({ label, value, min, max, onCommit }) {
 
 export function Settings() {
   const {
-    state, commit, loadSugarwod, importHealth, exportData, importJson, confirmReset, healthJob, healthSummary,
+    state, commit, loadSugarwod, importHealth, exportData, importJson, confirmReset, healthJob, healthSummary, openImport,
   } = useCut();
   const { settings } = state;
   const healthRef = useRef(null);
@@ -79,6 +79,12 @@ export function Settings() {
         </div>
       </section>
 
+      <section className="card">
+        <div className="card-title">Import data</div>
+        <p className="fine">SugarWOD, Apple Health, MyFitnessPal, a spreadsheet, or a Cut Tracker backup. Files open from the iPhone Files picker. Parsing stays on this phone.</p>
+        <button type="button" className="btn primary wide" onClick={openImport}>Open import</button>
+      </section>
+
       <section className="card" id="health-import">
         <div className="card-title">Apple Health</div>
         <p className="fine">On iPhone: Health → profile photo → Export All Health Data. Then upload the zip or the export.xml inside it. The file is parsed on this phone and never uploaded.</p>
@@ -104,6 +110,21 @@ export function Settings() {
             {healthSummary.from ? <p>{healthSummary.from} through {healthSummary.to}</p> : null}
           </div>
         ) : null}
+      </section>
+
+      <section className="card">
+        <div className="card-title">USDA FoodData Central</div>
+        <p className="fine">Food search uses the shared DEMO_KEY unless you paste your own key from fdc.nal.usda.gov. The key stays on this phone.</p>
+        <label className="field">
+          <span>API key</span>
+          <input
+            value={settings.usdaApiKey || ""}
+            autoComplete="off"
+            spellCheck="false"
+            placeholder="Optional"
+            onChange={(event) => commit({ type: "patch-settings", patch: { usdaApiKey: event.target.value } })}
+          />
+        </label>
       </section>
 
       <section className="card">
